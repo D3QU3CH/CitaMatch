@@ -1,6 +1,6 @@
 <?php
 define('GEO_NOMINATIM_URL', 'https://nominatim.openstreetmap.org/reverse');
-define('GEO_USER_AGENT', 'CitaMatch/1.0 (UbicacionAutomatica; matchlove@una.cr)');
+define('GEO_USER_AGENT', 'CitaMatch/1.0 (UbicacionAutomatica)');
 define('GEO_TIMEOUT_SEGUNDOS', 8);
 
 function normalizarTextoUbicacion($texto)

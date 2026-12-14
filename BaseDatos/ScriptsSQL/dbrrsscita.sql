@@ -18,8 +18,8 @@ create table IF NOT EXISTS `tbperfil` (
 INSERT INTO `tbperfil`
   (`tbperfilid`, `tbubicacionid`, `tbperfilnombre`, `tbperfilcontra`, `tbperfilcorreo`, `tbperfilcambiocontra`, `tbperfilrol`, `tbperfilactivo`)
 VALUES
-  (1, 1, 'admin', 'B7K2M9R4', 'admin@unamatch.com', 1, 'admin', TRUE),
-  (2, 2, 'cliente', 'B7K2M9R4', 'cliente@unamatch.com', 1, 'cliente', TRUE);
+  (1, 1, 'admin', 'B7K2M9R4', 'admin@citamatch.com', 1, 'admin', TRUE),
+  (2, 2, 'cliente', 'B7K2M9R4', 'cliente@citamatch.com', 1, 'cliente', TRUE);
 
 CREATE TABLE IF NOT EXISTS `tbubicacion` (
   `tbubicacionid` int NOT NULL AUTO_INCREMENT,

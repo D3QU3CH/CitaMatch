@@ -4,11 +4,12 @@ $vistaActual = $_GET['vista'] ?? '';
 $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Admin';
 $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilreproducciones', 'perfilubicaciones'], true);
 ?>
-<nav class="navbar navbar-expand-lg navbar-admin sticky-top" id="navbarAdmin">
-    <div class="container-fluid px-lg-4">
+<nav class="navbar navbar-expand-xl navbar-admin sticky-top" id="navbarAdmin">
+    <div class="container-fluid px-xl-4">
         <a class="navbar-brand" href="index.php?vista=perfiles">
-            <span class="marca-emblema">M</span>
-            <span>Match<span class="marca-suave">Admin</span></span>
+            <span class="marca-logo" aria-hidden="true"></span>
+            <span class="marca-texto">CitaMatch</span>
+            <span class="marca-suave">Admin</span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
@@ -16,9 +17,12 @@ $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilr
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-lg-4 me-auto gap-lg-1">
+            <ul class="navbar-nav ms-xl-4 me-auto gap-xl-1">
                 <li class="nav-item">
                     <a class="nav-link <?= $esVistaPerfiles ? 'activo' : '' ?>" href="index.php?vista=perfiles">Perfiles</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= $vistaActual === 'analisisdiscurso' ? 'activo' : '' ?>" href="index.php?vista=analisisdiscurso">Análisis de discurso</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link <?= $vistaActual === 'canciones' ? 'activo' : '' ?>" href="index.php?vista=canciones">Canciones</a>
@@ -26,7 +30,6 @@ $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilr
                 <li class="nav-item">
                     <a class="nav-link <?= $vistaActual === 'generos' ? 'activo' : '' ?>" href="index.php?vista=generos">Géneros</a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link <?= $vistaActual === 'eventos' ? 'activo' : '' ?>" href="index.php?vista=eventos">Eventos</a>
                 </li>
@@ -36,12 +39,9 @@ $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilr
                 <li class="nav-item">
                     <a class="nav-link <?= $vistaActual === 'deportes' ? 'activo' : '' ?>" href="index.php?vista=deportes">Deportes</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link <?= $vistaActual === 'analisisdiscurso' ? 'activo' : '' ?>" href="index.php?vista=analisisdiscurso">Análisis de Discurso</a>
-                </li>
             </ul>
 
-            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+            <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
                 <li class="nav-item">
                     <span class="usuario-pill"><?= htmlspecialchars($usuarioActivo) ?></span>
                 </li>

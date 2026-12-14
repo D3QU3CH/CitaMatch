@@ -13,7 +13,7 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnaMatch - Inicio</title>
+    <title>CitaMatch - Inicio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -24,14 +24,26 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
 
     <main>
         <section class="bienvenida">
-            <h2>Hola, <?= htmlspecialchars($usuarioActivo) ?></h2>
-            <p>Bienvenido de nuevo a UnaMatch. La música también dice mucho de ti.</p>
+            <div class="bienvenida-texto">
+                <h1>Hola, <?= htmlspecialchars($usuarioActivo) ?></h1>
+                <p>Tus gustos te conectan con otras personas. Empieza por quienes ya tienen algo en común contigo.</p>
+                <div class="bienvenida-acciones">
+                    <a class="btn btn-primary btn-lg" href="index.php?vista=chat">Ver personas afines</a>
+                    <a class="btn btn-claro" href="index.php?vista=descubrircomida">Descubrir comida</a>
+                    <a class="btn btn-claro" href="index.php?vista=descubrirdeporte">Descubrir deporte</a>
+                </div>
+            </div>
+            <div class="bienvenida-venn" aria-hidden="true">
+                <span class="venn-circulo venn-tu">Tus gustos</span>
+                <span class="venn-circulo venn-otro">Sus gustos</span>
+                <span class="venn-centro">Match</span>
+            </div>
         </section>
 
         <section class="musica-seccion" id="seccionMusica">
             <div class="musica-cabecera">
-                <h3>La banda sonora de tu próxima cita</h3>
-                <p>Haz clic en un género para explorar sus canciones.</p>
+                <h2>La banda sonora de tu próxima cita</h2>
+                <p>Elige un género y escucha. Lo que reproduces también cuenta para encontrar afinidades.</p>
             </div>
 
             <div id="contenedorGeneros" class="grid-generos">

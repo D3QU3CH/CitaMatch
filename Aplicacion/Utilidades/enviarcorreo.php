@@ -3,15 +3,15 @@
 
 
 function enviarContrasenaTemporal($correoDestino, $nombre, $contraTemporal) {
-    if (!defined('BREVO_API_KEY') || BREVO_API_KEY === '') {
+    if (!defined('BREVO_API_KEY') || BREVO_API_KEY === '' || BREVO_REMITENTE === '') {
         error_log("Brevo: BREVO_API_KEY no configurada");
         return false;
     }
 
     $cuerpo = [
         'sender' => [
-            'name' => 'Sistema de Perfiles',
-            'email' => 'unamatch2026@gmail.com'
+            'name' => 'CitaMatch',
+            'email' => BREVO_REMITENTE
         ],
         'to' => [
             [

@@ -13,7 +13,7 @@ $retoSeleccionadoId = (int) ($_GET['reto'] ?? 0);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnaMatch - Club de Fotografía</title>
+    <title>CitaMatch - Club de Fotografía</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
     <style>
@@ -95,7 +95,7 @@ $retoSeleccionadoId = (int) ($_GET['reto'] ?? 0);
         .nav-pills-fotografia .nav-link.active {
             background-color: var(--color-primario);
             color: #ffffff;
-            box-shadow: 0 4px 12px rgba(124, 41, 72, 0.25);
+            box-shadow: 0 4px 12px rgba(232, 64, 95, 0.25);
         }
 
         .badge-podio-1 {

@@ -2,58 +2,56 @@
 
 $vistaActual = $_GET['vista'] ?? '';
 $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
+
+// Orden por importancia: conocer gente primero, luego descubrir gustos y, al final, la vida social.
+$enlacesCliente = [
+    'cliente' => 'Inicio',
+    'chat' => 'Chat',
+    'descubrircomida' => 'Comida',
+    'descubrirdeporte' => 'Deporte',
+    'comunidades' => 'Comunidades',
+    'grupos' => 'Grupos',
+    'fotografia' => 'Retos de foto',
+];
 ?>
-<nav class="navbar navbar-expand-lg navbar-cliente sticky-top" id="navCliente">
-    <div class="container-fluid px-lg-4">
-        <a class="navbar-brand" href="index.php?vista=cliente">
-            <span class="marca-corazon">U</span>
-            <span class="marca-texto">UnaMatch</span>
+<nav class="navbar navbar-expand-xl navbar-cliente sticky-top" id="navCliente">
+    <div class="container-fluid px-xl-4">
+        <a class="navbar-brand" href="index.php?vista=<?= $usuarioActivo ? 'cliente' : 'login' ?>">
+            <span class="marca-logo" aria-hidden="true"></span>
+            <span class="marca-texto">CitaMatch</span>
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegación">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">
             <span class="navbar-toggler-icon"></span>
         </button>
 
         <div class="collapse navbar-collapse" id="navbarNav">
             <?php if ($usuarioActivo): ?>
-                <ul class="navbar-nav ms-lg-4 me-auto gap-lg-1">
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'cliente' ? 'activo' : '' ?>" href="index.php?vista=cliente">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'descubrircomida' ? 'activo' : '' ?>" href="index.php?vista=descubrircomida">Comida</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'descubrirdeporte' ? 'activo' : '' ?>" href="index.php?vista=descubrirdeporte">Deporte</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'chat' ? 'activo' : '' ?>" href="index.php?vista=chat">Chat</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'comunidades' ? 'activo' : '' ?>" href="index.php?vista=comunidades">Comunidades</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'grupos' ? 'activo' : '' ?>" href="index.php?vista=grupos">Grupos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'fotografia' ? 'activo' : '' ?>" href="index.php?vista=fotografia">Fotografía</a>
-                    </li>
+                <ul class="navbar-nav ms-xl-4 me-auto gap-xl-1">
+                    <?php foreach ($enlacesCliente as $vista => $texto): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= $vistaActual === $vista ? 'activo' : '' ?>" href="index.php?vista=<?= $vista ?>" <?= $vistaActual === $vista ? 'aria-current="page"' : '' ?>><?= $texto ?></a>
+                        </li>
+                    <?php endforeach; ?>
                 </ul>
 
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
                     <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'ayuda' ? 'activo' : '' ?>" href="index.php?vista=ayuda" aria-label="Ayuda" title="Ayuda y Guía">
-                            <span aria-hidden="true">&#10067;</span> Ayuda
+                        <a class="nav-link nav-icono <?= $vistaActual === 'ayuda' ? 'activo' : '' ?>" href="index.php?vista=ayuda" title="Ayuda">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
+                            <span class="d-xl-none">Ayuda</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-campana position-relative" href="index.php?vista=notificaciones" aria-label="Notificaciones">
-                            <span aria-hidden="true">&#128276;</span>
+                        <a class="nav-link nav-icono nav-campana position-relative" href="index.php?vista=notificaciones" title="Notificaciones">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                            <span class="d-xl-none">Notificaciones</span>
                             <span class="badge rounded-pill bg-danger position-absolute top-0 start-100 translate-middle d-none" id="campanaBadge">0</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="usuario-pill" href="index.php?vista=miperfil" style="text-decoration:none;">
+                        <a class="usuario-pill" href="index.php?vista=miperfil" title="Mi perfil">
+                            <span class="usuario-inicial" aria-hidden="true"><?= htmlspecialchars(mb_strtoupper(mb_substr($usuarioActivo, 0, 1))) ?></span>
                             <?= htmlspecialchars($usuarioActivo) ?>
                         </a>
                     </li>
@@ -62,11 +60,9 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
                     </li>
                 </ul>
             <?php else: ?>
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-2">
                     <li class="nav-item">
-                        <a class="nav-link <?= $vistaActual === 'ayuda' ? 'activo' : '' ?>" href="index.php?vista=ayuda" aria-label="Ayuda" title="Ayuda y Guía">
-                            <span aria-hidden="true">&#10067;</span> Ayuda
-                        </a>
+                        <a class="nav-link <?= $vistaActual === 'ayuda' ? 'activo' : '' ?>" href="index.php?vista=ayuda">Ayuda</a>
                     </li>
                     <li class="nav-item">
                         <a class="btn btn-sm btn-outline-primary" href="index.php?vista=login">Iniciar sesión</a>

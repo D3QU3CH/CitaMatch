@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnaMatch - Guía y Ayuda</title>
+    <title>CitaMatch - Guía y Ayuda</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
     <style>
@@ -106,14 +106,14 @@
 
             <!-- Cabecera -->
             <div class="ayuda-publica-header">
-                <div class="marca">UnaMatch</div>
+                <div class="marca">CitaMatch</div>
                 <div class="subtitulo">Guía de uso</div>
             </div>
 
             <!-- 1. Registro y contraseña temporal -->
             <div class="ayuda-publica-card">
                 <h2>1. Registro y contraseña temporal</h2>
-                <p>Al registrarte, UnaMatch genera una contraseña temporal segura y te la envía a tu correo electrónico.</p>
+                <p>Al registrarte, CitaMatch genera una contraseña temporal segura y te la envía a tu correo electrónico.</p>
                 <p class="mb-0 small text-secondary">En tu primer inicio de sesión, el sistema te solicitará obligatoriamente cambiar tu contraseña por una personalizada que cumpla con los requisitos de seguridad.</p>
             </div>
 

@@ -1,6 +1,4 @@
-<?php
-
-?>
 <footer id="footerCliente">
-    <p>UnaMatch &copy; 2026 &middot; Hecho con <span class="corazoncito">&hearts;</span> para encontrar el amor verdadero.</p>
+    <span class="marca-logo marca-logo-pequena" aria-hidden="true"></span>
+    <p><strong>CitaMatch</strong> 2026. Encuentra a alguien que comparta tus gustos.</p>
 </footer>

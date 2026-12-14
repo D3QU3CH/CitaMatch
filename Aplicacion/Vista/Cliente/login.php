@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnaMatch - Iniciar sesión</title>
+    <title>CitaMatch - Iniciar sesión</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -12,21 +12,19 @@
 <body id="bodyLogin">
     <main>
         <div class="container-fluid min-vh-100 d-flex flex-column align-items-center justify-content-center p-4" id="contenedorPrincipal">
-            <div class="marca-login">UnaMatch</div>
-            <div class="slogan-login">El lugar donde las historias comienzan</div>
+            <div class="marca-login"><span class="marca-logo marca-logo-grande" aria-hidden="true"></span>CitaMatch</div>
+            <p class="slogan-login">Conoce a gente que escucha tu música, come lo que te gusta y entrena como tú.</p>
 
             <div class="contenedorFormulario w-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h1 class="mb-0">Iniciar sesión</h1>
-                    <a href="index.php?vista=ayudapublica" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="font-size: 0.8rem; border-radius: var(--radio-control);" title="Guía y Ayuda">
-                        <span aria-hidden="true">&#10067;</span> Ayuda
-                    </a>
+                    <a href="index.php?vista=ayudapublica" class="btn btn-sm btn-ayuda">Ayuda</a>
                 </div>
                 <div id="alertaLogin" class="mt-3"></div>
                 <form id="loginForm" class="mt-3">
-                    <input type="text" id="nombre" class="form-control" placeholder="Sobrenombre" required>
-                    <input type="password" id="contra" class="form-control" placeholder="Contraseña" required>
-                    <button type="submit" class="btn btn-primary btn-lg w-100">Iniciar Sesión</button>
+                    <input type="text" id="nombre" class="form-control" placeholder="Sobrenombre" aria-label="Sobrenombre" required>
+                    <input type="password" id="contra" class="form-control" placeholder="Contraseña" aria-label="Contraseña" required>
+                    <button type="submit" class="btn btn-primary btn-lg w-100">Iniciar sesión</button>
                     <div>
                         <a href="index.php?vista=registro" class="btn btn-link p-0">¿Aún no tienes cuenta? Regístrate</a>
                     </div>

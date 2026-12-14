@@ -11,7 +11,7 @@ if (!isset($_SESSION['perfil'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UnaMatch - Cambiar contraseña</title>
+    <title>CitaMatch - Cambiar contraseña</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/estilos.css">
@@ -20,16 +20,14 @@ if (!isset($_SESSION['perfil'])) {
 <body id="bodyLogin">
     <main>
         <div class="container-fluid min-vh-100 d-flex flex-column align-items-center justify-content-center p-4" id="contenedorPrincipal">
-            <div class="marca-login">UnaMatch</div>
-            <div class="slogan-login">Crea tu contraseña segura</div>
+            <div class="marca-login"><span class="marca-logo marca-logo-grande" aria-hidden="true"></span>CitaMatch</div>
+            <p class="slogan-login">Elige una contraseña que solo tú conozcas.</p>
 
             <div class="contenedorFormulario w-100">
 
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <h1 class="mb-0">Cambiar contraseña</h1>
-                    <a href="index.php?vista=ayudapublica" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1" style="font-size: 0.8rem; border-radius: var(--radio-control);" title="Guía y Ayuda">
-                        <span aria-hidden="true">&#10067;</span> Ayuda
-                    </a>
+                    <a href="index.php?vista=ayudapublica" class="btn btn-sm btn-ayuda">Ayuda</a>
                 </div>
 
                 <div id="alertaContra" class="mt-2"></div>

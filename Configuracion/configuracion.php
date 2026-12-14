@@ -72,6 +72,8 @@ define('APP_PATH', BASE_PATH . '/Aplicacion');
 define('CURL_SSL_OPCIONES', PHP_OS_FAMILY === 'Windows' ? CURLSSLOPT_NATIVE_CA : 0);
 
 define('BREVO_API_KEY', getenv('BREVO_API_KEY') ?: '');
+// Correo remitente verificado en tu cuenta de Brevo.
+define('BREVO_REMITENTE', getenv('BREVO_REMITENTE') ?: '');
 
 // Reconocimiento facial: API de Face++ (plan gratuito en https://console.faceplusplus.com).
 define('FACEPP_API_KEY', getenv('FACEPP_API_KEY') ?: '');
