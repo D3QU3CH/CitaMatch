@@ -1,0 +1,18 @@
+# Control de versiones
+.git
+.gitattributes
+
+# Dependencias (se instalan en el build con Composer)
+vendor
+
+# Configuración y artefactos locales que no deben ir al contenedor
+_config.yml
+cookies.txt
+Comando para Compilar.txt
+
+# Pruebas y documentación (solo desarrollo/local)
+Pruebas
+Documentación
+
+# Marcador de throttle del modulo de afinidad (no debe ir al contenedor)
+BaseDatos/Temas/.afinidad_ultima

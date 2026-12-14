@@ -1,0 +1,13 @@
+COMPILAR EL PROYECTO:
+    php -S localhost:8000 -t Publico
+
+CREAR USUARIO CON PRIVILEGIOS EN MYSQL:
+    GRANT ALL PRIVILEGES ON *.* TO 'key'@'localhost' WITH GRANT OPTION;
+    FLUSH PRIVILEGES;
+
+LEVANTAR APACHE Y MARIA DB
+    sudo systemctl start apache2
+    sudo systemctl start mariadb
+
+NAVEGADOR
+    http://localhost/phpmyadmin
