@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/entorno.php';
+
 date_default_timezone_set('America/Costa_Rica');
 
 session_start();

@@ -6,3 +6,5 @@ BaseDatos/Temas/.afinidad_ultima
 cookies.txt
 tmp/
 /tmp/
+
+.env

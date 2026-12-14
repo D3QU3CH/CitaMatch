@@ -1641,7 +1641,7 @@ CREATE TABLE IF NOT EXISTS `tbcancionchat` (
   `tbcancionchatscore` decimal(6,4) DEFAULT NULL,
   PRIMARY KEY (`tbcancionchatid`),
   KEY `idx_cancionchat_cancion` (`tbcancionid`, `tbcancionchatid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `tbmicrolinkcontrol` (
   `tbmicrolinkcontrolid` int NOT NULL AUTO_INCREMENT,

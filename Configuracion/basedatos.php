@@ -1,25 +1,28 @@
 <?php
 
+require_once __DIR__ . '/entorno.php';
+
 class Basedatos {
 private static $conexion = null;
 
 public static function conectar() {
 if (self::$conexion === null) {
     try {
-        $host = getenv('DB_HOST') ?: 'mysqlmatchlove-matchloveweb.k.aivencloud.com';
-        $port = (int) (getenv('DB_PORT') ?: 12589);
+        // Por defecto: MySQL/MariaDB local de XAMPP en Windows (root sin contraseña).
+        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $port = (int) (getenv('DB_PORT') ?: 3306);
         $dbname = getenv('DB_NAME') ?: 'dbrrsscita';
-        $usuario = getenv('DB_USER') ?: 'avnadmin';
-        $password = getenv('DB_PASS') ?: 'CAMBIAR_EN_ENV';
+        $usuario = getenv('DB_USER') ?: 'root';
+        $password = getenv('DB_PASS') ?: '';
+
+        // Bases en la nube (Aiven, etc.) exigen TLS: activar con DB_SSL=1 en .env.
+        $opciones = getenv('DB_SSL') === '1' ? [PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false] : [];
 
         self::$conexion = new PDO(
             "mysql:host=" . $host . ";port=" . $port . ";dbname=" . $dbname . ";charset=utf8mb4",
             $usuario,
             $password,
-            [
-                // Aiven exige TLS; sin certificado CA local se acepta la conexión sin verificar el servidor.
-                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => false
-            ]
+            $opciones
         );
 
         // Configurar PDO
