@@ -113,6 +113,10 @@
         el.tarjeta.style.transition = 'none';
         el.tarjeta.style.transform = '';
         el.tarjeta.style.opacity = '';
+        // Reinicia la animación de entrada de la tarjeta (definida en estilos.css)
+        el.tarjeta.classList.remove('carta-entra');
+        void el.tarjeta.offsetWidth;
+        el.tarjeta.classList.add('carta-entra');
 
         if (el.nombre) el.nombre.textContent = item.nombre;
         if (el.tipo) el.tipo.textContent = item.tipoNombre;
@@ -172,6 +176,7 @@
         protegido = true;
 
         estado.racha = gusto === 'like' ? estado.racha + 1 : 0;
+        if (gusto === 'like' && window.lanzarCorazones) window.lanzarCorazones(el.btnLike || el.tarjeta);
         actualizarBarra();
 
         enviarSwipe(item.id, gusto)

@@ -2181,3 +2181,212 @@ h1, h2, h3, h4, h5,
         animation: none !important;
     }
 }
+
+/* ================================================================
+   Animaciones
+   ================================================================ */
+
+/* Entre páginas (Chrome, Edge y Safari): la página se funde y la píldora
+   activa del menú se desliza hasta la nueva sección. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: pagina-sale 160ms ease-in both;
+}
+
+::view-transition-new(root) {
+    animation: pagina-entra 340ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.navbar-cliente,
+.navbar-admin {
+    view-transition-name: barra;
+}
+
+.navbar-cliente .nav-link.activo {
+    view-transition-name: menu-activo;
+}
+
+.navbar-admin .nav-link.activo {
+    view-transition-name: menu-activo-admin;
+}
+
+::view-transition-group(menu-activo),
+::view-transition-group(menu-activo-admin) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+/* El logo de acceso se queda quieto mientras cambia el formulario */
+.marca-login {
+    view-transition-name: logo-acceso;
+}
+
+@keyframes pagina-sale {
+    to { opacity: 0; transform: scale(0.985); }
+}
+
+@keyframes pagina-entra {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Navegadores sin transiciones entre páginas: solo la entrada del contenido */
+@supports not (view-transition-name: none) {
+    main {
+        animation: pagina-entra 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+}
+
+/* Onda al pulsar (la crea js/animaciones.js) */
+.btn,
+.tarjeta-genero,
+.tarjeta-cancion,
+.nav-link:not(.nav-campana),
+.usuario-pill,
+.chat-conversacion-boton {
+    position: relative;
+    overflow: hidden;
+}
+
+.onda {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.22;
+    transform: scale(0);
+    pointer-events: none;
+    animation: onda 560ms ease-out forwards;
+}
+
+@keyframes onda {
+    to { transform: scale(1); opacity: 0; }
+}
+
+/* Lo que se puede pulsar se hunde un poco */
+.btn:active,
+.tarjeta-genero:active,
+.tarjeta-cancion:active,
+.usuario-pill:active {
+    transform: scale(0.96);
+}
+
+.btn,
+.usuario-pill {
+    transition: transform 0.15s ease, background-position 0.25s ease, box-shadow 0.25s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Corazones al dar "me gusta" */
+.corazon-vuela {
+    position: fixed;
+    z-index: 2000;
+    font-size: 1.6rem;
+    line-height: 1;
+    pointer-events: none;
+    animation: corazon-vuela 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes corazon-vuela {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--giro)) scale(1.25); }
+}
+
+/* Cada tarjeta nueva del juego entra con un rebote */
+.juego-tarjeta.carta-entra {
+    animation: carta-entra 420ms cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+@keyframes carta-entra {
+    from { opacity: 0; transform: scale(0.85) translateY(24px); }
+}
+
+/* El logo late al pasar por encima */
+.navbar-brand:hover .marca-logo {
+    animation: latido 800ms ease-in-out;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.18); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+}
+
+/* Inicio: los dos círculos se juntan y aparece el match */
+.venn-tu {
+    animation: venn-izquierda 900ms cubic-bezier(0.2, 0.9, 0.2, 1) 150ms both;
+}
+
+.venn-otro {
+    animation: venn-derecha 900ms cubic-bezier(0.2, 0.9, 0.2, 1) 150ms both;
+}
+
+.venn-centro {
+    animation: match-aparece 600ms cubic-bezier(0.34, 1.6, 0.5, 1) 950ms both;
+}
+
+@keyframes venn-izquierda {
+    from { opacity: 0; transform: translateX(-40%); }
+}
+
+@keyframes venn-derecha {
+    from { opacity: 0; transform: translateX(40%); }
+}
+
+@keyframes match-aparece {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+}
+
+/* Las tarjetas de géneros aparecen una tras otra */
+.tarjeta-genero {
+    animation: tarjeta-aparece 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.tarjeta-genero:nth-child(2) { animation-delay: 40ms; }
+.tarjeta-genero:nth-child(3) { animation-delay: 80ms; }
+.tarjeta-genero:nth-child(4) { animation-delay: 120ms; }
+.tarjeta-genero:nth-child(5) { animation-delay: 160ms; }
+.tarjeta-genero:nth-child(6) { animation-delay: 200ms; }
+.tarjeta-genero:nth-child(7) { animation-delay: 240ms; }
+.tarjeta-genero:nth-child(8) { animation-delay: 280ms; }
+.tarjeta-genero:nth-child(n+9) { animation-delay: 320ms; }
+
+@keyframes tarjeta-aparece {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+}
+
+/* Avisos: aparecen suave; los errores además se sacuden */
+.alert {
+    animation: aviso-aparece 280ms ease-out both;
+}
+
+.alert-danger {
+    animation: aviso-aparece 280ms ease-out both, sacudir 420ms ease-in-out 120ms;
+}
+
+@keyframes aviso-aparece {
+    from { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes sacudir {
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+/* Mensajes nuevos del chat */
+.chat-fila,
+.cc-fila {
+    animation: mensaje-llega 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes mensaje-llega {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}

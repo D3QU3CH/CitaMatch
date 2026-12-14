@@ -36,6 +36,7 @@ $labelTipo = $tiposDisponibles[$tipo]['label'];
           crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
+    <script src="js/animaciones.js" defer></script>
 </head>
 <body class="cuerpoAdmin">
 

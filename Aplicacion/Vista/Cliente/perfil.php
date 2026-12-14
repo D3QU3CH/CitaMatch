@@ -19,6 +19,7 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
+    <script src="js/animaciones.js" defer></script>
 </head>
 
 <body class="cuerpoCliente">
