@@ -1,9 +1,45 @@
-// Animaciones de interacción de CitaMatch: onda al pulsar y corazones al dar "me gusta".
-// Si el sistema pide reducir el movimiento, no se crea ninguna.
+// Animaciones de CitaMatch: salida entre páginas, posición de la píldora del menú,
+// onda al pulsar y corazones al dar "me gusta".
+// Si el sistema pide reducir el movimiento, no se anima nada.
 (function () {
     var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var CON_ONDA = '.btn, .tarjeta-genero, .tarjeta-cancion, .nav-link:not(.nav-campana), .usuario-pill, .chat-conversacion-boton';
+    var CON_ONDA = '.btn, .tarjeta-genero, .tarjeta-cancion, .usuario-pill, .chat-conversacion-boton';
     var COLORES = ['#FF512F', '#DD2476', '#B81E78', '#7A1FA2'];
+    var CLAVE_PILDORA = 'citamatch-pildora';
+
+    function pildoraActiva() {
+        var a = document.querySelector('.navbar-cliente .nav-link.activo');
+        return a && a.offsetWidth ? a : null; // en el menú plegado del móvil no se ve
+    }
+
+    // La llegada de la píldora (el deslizamiento) está en navbar.php, para que ocurra antes de pintar.
+
+    // Al salir por un enlace interno: guardar la píldora y desvanecer el contenido antes de navegar.
+    document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest('a[href]');
+        if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.hasAttribute('data-bs-toggle')) return;
+        var href = a.getAttribute('href');
+        if (href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+        var url = new URL(a.href, location.href);
+        if (url.origin !== location.origin) return;
+
+        var p = pildoraActiva();
+        if (p) {
+            var r = p.getBoundingClientRect();
+            sessionStorage.setItem(CLAVE_PILDORA, JSON.stringify({ left: r.left, width: r.width }));
+        }
+        if (reducido.matches) return;
+
+        e.preventDefault();
+        document.body.classList.add('saliendo');
+        setTimeout(function () { location.href = url.href; }, 150);
+    });
+
+    // Al volver con "Atrás", el navegador puede restaurar la página tal como quedó: quitar el desvanecido.
+    window.addEventListener('pageshow', function () {
+        document.body.classList.remove('saliendo');
+    });
 
     document.addEventListener('pointerdown', function (e) {
         if (reducido.matches) return;

@@ -75,6 +75,22 @@ $enlacesCliente = [
         </div>
     </div>
 </nav>
+<script>
+    // Va justo después del menú (y no al final) para que la píldora empiece a deslizarse antes de pintar la página.
+    (function () {
+        var guardada = sessionStorage.getItem('citamatch-pildora');
+        sessionStorage.removeItem('citamatch-pildora');
+        var a = document.querySelector('.navbar-cliente .nav-link.activo');
+        if (!guardada || !a || !a.offsetWidth || !a.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var antes = JSON.parse(guardada), ahora = a.getBoundingClientRect(), dx = antes.left - ahora.left;
+        if (Math.abs(dx) > 1) {
+            a.animate(
+                [{ transform: 'translateX(' + dx + 'px) scaleX(' + (antes.width / ahora.width) + ')' }, { transform: 'none' }],
+                { duration: 460, easing: 'cubic-bezier(0.34, 1.4, 0.5, 1)', pseudoElement: '::before' }
+            );
+        }
+    })();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/peticiones.js"></script>
 <script src="js/notificaciones.js"></script>
