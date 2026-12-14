@@ -8,3 +8,5 @@ tmp/
 /tmp/
 
 .env
+Publico/imagenes/retos/*
+!Publico/imagenes/retos/.gitkeep

@@ -1,6 +1,0 @@
-{
-    "require": {
-        "rubix/ml": "^2.5",
-        "cloudinary/cloudinary_php": "^3.3"
-    }
-}

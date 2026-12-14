@@ -7,7 +7,7 @@ require_once __DIR__ . '/../Modelo/perfilmodelo.php';
 require_once __DIR__ . '/../Modelo/perfilmusicalmodelo.php';
 require_once __DIR__ . '/../Utilidades/autenticacion.php';
 require_once __DIR__ . '/../Utilidades/validacion.php';
-require_once __DIR__ . '/../Utilidades/qdrantcliente.php';
+require_once __DIR__ . '/../Utilidades/perfiladoalmacen.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -33,10 +33,10 @@ switch ($accion) {
         }
 
         $perfilId = (int) $_SESSION['perfil']['tbperfilid'];
-        $qdrant = new QdrantCliente();
-        $punto = $qdrant->obtenerPunto($perfilId);
+        $almacen = new PerfiladoAlmacen('musica');
+        $punto = $almacen->obtener((int) $perfilId);
 
-        if ($punto === null || !isset($punto['vector'])) {
+        if ($punto === null || empty($punto['preferencias'])) {
             $musicalModelo = new PerfilMusicalModelo();
             $perfilado = $musicalModelo->generarPerfilado($perfilId);
             if (empty($perfilado['exito'])) {
@@ -46,8 +46,8 @@ switch ($accion) {
                 ]);
                 break;
             }
-            $punto = $qdrant->obtenerPunto($perfilId);
-            if ($punto === null || !isset($punto['vector'])) {
+            $punto = $almacen->obtener((int) $perfilId);
+            if ($punto === null || empty($punto['preferencias'])) {
                 echo json_encode([
                     "exito" => false,
                     "mensaje" => "No tienes un perfil musical calculado. Escucha más canciones para generar afinidad."
@@ -56,12 +56,7 @@ switch ($accion) {
             }
         }
 
-        $similares = $qdrant->buscarSimilares($punto['vector'], 5);
-
-        if ($similares === null) {
-            echo json_encode(["exito" => false, "mensaje" => "No se pudo consultar el servicio de recomendaciones."]);
-            break;
-        }
+        $similares = $almacen->buscarSimilares((int) $perfilId, 5);
 
         $ids = array_values(array_unique(array_map('intval', array_column($similares, 'tbperfilid'))));
         $ids = array_values(array_filter($ids, fn($id) => $id !== $perfilId));

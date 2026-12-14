@@ -42,6 +42,7 @@ function reverseGeocodificar($latitud, $longitud)
 
     $ch = curl_init(GEO_NOMINATIM_URL . '?' . $query);
     curl_setopt_array($ch, [
+        CURLOPT_SSL_OPTIONS => CURL_SSL_OPCIONES,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 4,
         CURLOPT_TIMEOUT => GEO_TIMEOUT_SEGUNDOS,

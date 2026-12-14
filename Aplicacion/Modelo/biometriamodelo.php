@@ -1,76 +1,98 @@
 <?php
 
 require_once __DIR__ . '/../../Configuracion/basedatos.php';
-require_once __DIR__ . '/../Utilidades/qdrantcliente.php';
 
+// Reconocimiento facial con la API de Face++ (https://console.faceplusplus.com, plan gratuito).
+// Cada rostro registrado se guarda en un FaceSet de Face++ con user_id = tbperfilid;
+// en MySQL solo se guarda el face_token (tbperfil.tbperfilrostrotoken).
 class BiometriaModelo
 {
-    const COLECCION = 'biometria';
-    const TAMANIO_VECTOR = 128;
+    const FACESET = 'citamatch';
+    const TAMANIO_MAXIMO = 2 * 1024 * 1024;
 
-    protected function crearQdrantCliente()
+    public function disponible()
     {
-        return new QdrantCliente(null, null, self::COLECCION);
+        return FACEPP_API_KEY !== '' && FACEPP_API_SECRET !== '';
     }
 
-    public function guardarVectorPerfil($tbperfilid, array $vector)
+    // Respuesta JSON de Face++ o null si falló.
+    private function llamar($ruta, array $campos)
     {
-        $qdrant = $this->crearQdrantCliente();
+        $ch = curl_init(rtrim(FACEPP_URL, '/') . '/' . $ruta);
+        curl_setopt_array($ch, [
+            CURLOPT_SSL_OPTIONS => CURL_SSL_OPCIONES,
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $campos + ['api_key' => FACEPP_API_KEY, 'api_secret' => FACEPP_API_SECRET],
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 15,
+            CURLOPT_CONNECTTIMEOUT => 5
+        ]);
+        $respuesta = curl_exec($ch);
+        curl_close($ch);
 
-        if (!$qdrant->crearColeccionSiNoExiste(self::TAMANIO_VECTOR)) {
-            error_log("Qdrant: no se pudo garantizar la colección " . self::COLECCION);
+        $datos = $respuesta === false ? null : json_decode($respuesta, true);
+        if (!is_array($datos) || isset($datos['error_message'])) {
+            error_log("Face++ {$ruta}: " . ($datos['error_message'] ?? 'sin respuesta'));
+            return is_array($datos) ? $datos : null;
+        }
+        return $datos;
+    }
+
+    // Devuelve el JPEG/PNG en base64 sin el prefijo "data:", o null si no es una imagen válida.
+    public function validarImagen($imagen)
+    {
+        if (!is_string($imagen)) {
+            return null;
+        }
+        $base64 = preg_replace('~^data:image/[a-z]+;base64,~', '', $imagen);
+        $binario = base64_decode($base64, true);
+        if ($binario === false || strlen($binario) > self::TAMANIO_MAXIMO || !@getimagesizefromstring($binario)) {
+            return null;
+        }
+        return $base64;
+    }
+
+    public function guardarRostroPerfil($tbperfilid, $imagenBase64)
+    {
+        $deteccion = $this->llamar('detect', ['image_base64' => $imagenBase64]);
+        $token = $deteccion['faces'][0]['face_token'] ?? null;
+        if ($token === null) {
             return false;
         }
 
-        $hashdatos = substr(hash('sha256', json_encode($vector)), 0, 16);
+        // Crea el FaceSet la primera vez; si ya existe Face++ responde FACESET_EXIST y se ignora.
+        $this->llamar('faceset/create', ['outer_id' => self::FACESET]);
 
-        $guardado = $qdrant->guardarVector((int) $tbperfilid, $vector, $hashdatos);
-
-        if (!$guardado) {
-            error_log("Qdrant: no se pudo guardar el vector biométrico del perfil {$tbperfilid}");
+        $conexion = Basedatos::conectar();
+        $stmt = $conexion->prepare("SELECT tbperfilrostrotoken FROM tbperfil WHERE tbperfilid = :id");
+        $stmt->execute([':id' => (int) $tbperfilid]);
+        $anterior = $stmt->fetchColumn();
+        if ($anterior) {
+            $this->llamar('faceset/removeface', ['outer_id' => self::FACESET, 'face_tokens' => $anterior]);
         }
 
-        return $guardado;
-    }
-
-    public function buscarRostro(array $vector, $umbral)
-    {
-        $qdrant = $this->crearQdrantCliente();
-
-        if (!$qdrant->crearColeccionSiNoExiste(self::TAMANIO_VECTOR)) {
-            error_log("Qdrant: no se pudo garantizar la colección " . self::COLECCION);
-            return null;
-        }
-
-        $resultados = $qdrant->buscarSimilares($vector, 1, $umbral);
-
-        if ($resultados === null) {
-            error_log("Qdrant: fallo al buscar similitud biométrica");
-            return null;
-        }
-
-        if (empty($resultados)) {
-            return null;
-        }
-
-        return [
-            'tbperfilid' => (int) $resultados[0]['tbperfilid'],
-            'score' => (float) $resultados[0]['score']
-        ];
-    }
-
-    public function validarVector(array $vector)
-    {
-        if (count($vector) !== self::TAMANIO_VECTOR) {
+        $agregado = $this->llamar('faceset/addface', ['outer_id' => self::FACESET, 'face_tokens' => $token]);
+        if (empty($agregado['face_added'])) {
             return false;
         }
+        $this->llamar('face/setuserid', ['face_token' => $token, 'user_id' => (string) (int) $tbperfilid]);
 
-        foreach ($vector as $v) {
-            if (!is_numeric($v) || !is_finite((float) $v)) {
-                return false;
-            }
+        $stmt = $conexion->prepare("UPDATE tbperfil SET tbperfilrostrotoken = :token WHERE tbperfilid = :id");
+        return $stmt->execute([':token' => $token, ':id' => (int) $tbperfilid]);
+    }
+
+    // ['tbperfilid', 'score'] del rostro registrado que coincide, o null si nadie coincide.
+    public function buscarRostro($imagenBase64)
+    {
+        $busqueda = $this->llamar('search', ['outer_id' => self::FACESET, 'image_base64' => $imagenBase64]);
+        $mejor = $busqueda['results'][0] ?? null;
+        // Umbral de Face++ para 1 falso positivo cada 100 000 comparaciones.
+        $umbral = $busqueda['thresholds']['1e-5'] ?? null;
+
+        if ($mejor === null || $umbral === null || $mejor['confidence'] < $umbral || $mejor['user_id'] === '') {
+            return null;
         }
 
-        return true;
+        return ['tbperfilid' => (int) $mejor['user_id'], 'score' => $mejor['confidence'] / 100];
     }
 }

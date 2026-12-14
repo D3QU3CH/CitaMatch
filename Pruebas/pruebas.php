@@ -4,7 +4,9 @@ require_once __DIR__ . '/../Configuracion/configuracion.php';
 require_once APP_PATH . '/Modelo/perfilmodelo.php';
 require_once APP_PATH . '/Modelo/ubicacionmodelo.php';
 require_once APP_PATH . '/Modelo/perfil.php';
-require_once APP_PATH . '/Utilidades/qdrantcliente.php';
+require_once APP_PATH . '/Utilidades/perfiladoalmacen.php';
+require_once APP_PATH . '/Modelo/temasmodelo.php';
+require_once APP_PATH . '/Modelo/moderacionmodelo.php';
 require_once APP_PATH . '/Modelo/perfilmusicalmodelo.php';
 require_once APP_PATH . '/Modelo/reproduccionmodelo.php';
 require_once APP_PATH . '/Modelo/cancionchatmodelo.php';
@@ -44,48 +46,8 @@ function seccion($titulo)
 
 
 
-class QdrantClienteFalso
-{
-    public $punto = null;
-    public $contadorGuardar = 0;
-    public $contadorCrearColeccion = 0;
-
-    public function crearColeccionSiNoExiste($tamanioVector)
-    {
-        $this->contadorCrearColeccion++;
-        return true;
-    }
-
-    public function guardarVector($tbperfilid, array $vector, $hashdatos, array $payloadExtra = [])
-    {
-        $this->contadorGuardar++;
-        return true;
-    }
-
-    public function obtenerPunto($tbperfilid)
-    {
-        if ($this->punto === null || (int) $tbperfilid !== (int) ($this->punto['id'] ?? null)) {
-            return null;
-        }
-
-        return $this->punto;
-    }
-
-    public function buscarSimilares($vector, $limite = 5)
-    {
-        return [];
-    }
-}
-
 class PerfilMusicalModeloPrueba extends PerfilMusicalModelo
 {
-    public $qdrantPrueba;
-
-    protected function crearQdrantCliente()
-    {
-        return $this->qdrantPrueba;
-    }
-
     public function calcularHashDatosPublico($perfilId)
     {
         return $this->calcularHashDatos($perfilId);
@@ -151,7 +113,7 @@ function probarCalcularHashDatos($perfilModelo)
 
 function probarGenerarPerfiladoCache()
 {
-    seccion('PerfilMusicalModelo::generarPerfilado (hit de caché en Qdrant)');
+    seccion('PerfilMusicalModelo::generarPerfilado (caché en tbperfilado)');
 
     $conexion = Basedatos::conectar();
 
@@ -161,69 +123,82 @@ function probarGenerarPerfiladoCache()
 
     assertTrue($perfilId > 0, 'Precondición: existe al menos un perfil activo en la BD');
 
-    $resultadosGuardados = [
-        [
-            'tipo' => 'especifico',
-            'dia' => 'Lun',
-            'franja' => 'Noche',
-            'genero' => 'Pop',
-            'confianza' => 92.5,
-            'soporte' => 10,
-            'texto' => 'Me gusta escuchar Pop los lunes en la noche'
-        ]
-    ];
+    $resultadosGuardados = [[
+        'tipo' => 'especifico', 'dia' => 'Lun', 'franja' => 'Noche', 'genero' => 'Pop',
+        'confianza' => 92.5, 'soporte' => 10, 'texto' => 'Me gusta escuchar Pop los lunes en la noche'
+    ]];
 
     $modelo = new PerfilMusicalModeloPrueba();
     $hash = $modelo->calcularHashDatosPublico($perfilId);
+    $almacen = new PerfiladoAlmacen('musica');
+    $anterior = $almacen->obtener($perfilId);
 
-    $falso = new QdrantClienteFalso();
-    $falso->punto = [
-        'id' => $perfilId,
-        'vector' => [0.9, 0.1, 0.0],
-        'payload' => [
-            'hashdatos' => $hash,
-            'totalEventos' => 12,
-            'resultados' => $resultadosGuardados
-        ]
-    ];
-    $modelo->qdrantPrueba = $falso;
-
+    $almacen->guardar($perfilId, $hash, ['totalEventos' => 12, 'resultados' => $resultadosGuardados], ['Pop' => 3]);
     $res = $modelo->generarPerfilado($perfilId);
 
     assertTrue(($res['exito'] ?? false) === true, 'generarPerfilado() con hash coincidente responde exito = true');
-    assertTrue(($res['desdeCache'] ?? false) === true, 'generarPerfilado() entrega desdeCache = true sin reentrenar');
-    assertEquals(12, ($res['totalEventos'] ?? null), 'generarPerfilado() reusa el totalEventos guardado en Qdrant');
-    assertEquals(count($resultadosGuardados), count($res['resultados'] ?? []), 'generarPerfilado() devuelve los resultados guardados en Qdrant');
-    assertEquals(0, $falso->contadorGuardar, 'generarPerfilado() no volvió a entrenar (guardarVector no fue llamado)');
-    assertEquals(0, $falso->contadorCrearColeccion, 'generarPerfilado() no volvió a crear la colección');
+    assertTrue(($res['desdeCache'] ?? false) === true, 'generarPerfilado() entrega desdeCache = true sin recalcular');
+    assertEquals(12, ($res['totalEventos'] ?? null), 'generarPerfilado() reusa el totalEventos guardado');
+    assertEquals(count($resultadosGuardados), count($res['resultados'] ?? []), 'generarPerfilado() devuelve los resultados guardados');
+
+    $conexion->prepare("DELETE FROM tbperfilado WHERE tbperfilid = :id AND tbperfiladotipo = 'musica'")->execute([':id' => $perfilId]);
+    if ($anterior !== null) {
+        $preferencias = $anterior['preferencias'];
+        $hashAnterior = $anterior['hashdatos'];
+        unset($anterior['preferencias'], $anterior['hashdatos']);
+        $almacen->guardar($perfilId, $hashAnterior, $anterior, $preferencias);
+    }
 }
 
-function probarQdrantClienteApagado()
+function probarPerfiladoEstadistico()
 {
-    seccion('QdrantCliente con servicio apagado');
+    seccion('PerfiladoAlmacen (estadísticas sin vectores)');
 
-    $archivoLog = tempnam(sys_get_temp_dir(), 'qdrant_prueba_');
-    ini_set('error_log', $archivoLog);
+    $eventos = [
+        ['dia' => 'Lun', 'franja' => 'Noche', 'genero' => 'Salsa', 'peso' => 1],
+        ['dia' => 'Lun', 'franja' => 'Noche', 'genero' => 'Salsa', 'peso' => 1],
+        ['dia' => 'Lun', 'franja' => 'Noche', 'genero' => 'Rock', 'peso' => 1],
+        ['dia' => 'Sab', 'franja' => 'Tarde', 'genero' => 'Rock', 'peso' => 1],
+    ];
+    $probs = PerfiladoAlmacen::probabilidades($eventos, ['Lun', 'Sab'], ['Noche', 'Tarde'], 'genero', true);
 
-    $cliente = new QdrantCliente('127.0.0.1', 1);
+    assertTrue($probs['Lun|Noche']['Salsa'] > $probs['Lun|Noche']['Rock'], 'el género más escuchado en una franja tiene mayor probabilidad');
+    assertTrue(abs(array_sum($probs['Lun|Noche']) - 1) < 1e-9, 'las probabilidades de una franja suman 1');
+    assertEquals(0.5, $probs['Sab|Noche']['Salsa'], 'una franja sin datos usa el promedio general del usuario');
 
-    $guardado = $cliente->guardarVector(999, [1.0, 0.0], 'hashdeprueba');
-    assertTrue($guardado === false, 'guardarVector() devuelve false sin lanzar excepción cuando Qdrant no responde');
+    $conexion = Basedatos::conectar();
+    $ids = $conexion->query("SELECT tbperfilid FROM tbperfil ORDER BY tbperfilid LIMIT 2")->fetchAll(PDO::FETCH_COLUMN);
+    if (count($ids) < 2) {
+        echo "  [AVISO] Se necesitan 2 perfiles para probar buscarSimilares().\n";
+        return;
+    }
 
-    $punto = $cliente->obtenerPunto(999);
-    assertTrue($punto === null, 'obtenerPunto() devuelve null sin lanzar excepción cuando Qdrant no responde');
+    $almacen = new PerfiladoAlmacen('prueba');
+    $almacen->guardar($ids[0], 'h', [], ['Salsa' => 3, 'Rock' => 1]);
+    $almacen->guardar($ids[1], 'h', [], ['Salsa' => 1, 'Rock' => 1]);
+    $similares = $almacen->buscarSimilares($ids[0]);
 
-    $similares = $cliente->buscarSimilares([1.0, 0.0]);
-    assertTrue($similares === null, 'buscarSimilares() devuelve null sin lanzar excepción cuando Qdrant no responde');
+    assertEquals((int) $ids[1], $similares[0]['tbperfilid'] ?? null, 'buscarSimilares() encuentra al otro perfil');
+    assertEquals(0.75, $similares[0]['score'] ?? null, 'score = porcentaje de gustos en común (0.5 Salsa + 0.25 Rock)');
 
-    $coleccion = $cliente->crearColeccionSiNoExiste(2);
-    assertTrue($coleccion === false, 'crearColeccionSiNoExiste() devuelve false sin lanzar excepción cuando Qdrant no responde');
+    $conexion->exec("DELETE FROM tbperfilado WHERE tbperfiladotipo = 'prueba'");
+}
 
-    $contenidoLog = file_get_contents($archivoLog);
-    assertTrue(strpos($contenidoLog, 'Qdrant') !== false, 'el error queda registrado vía error_log()');
+function probarTemasYModeracion()
+{
+    seccion('TemasModelo y ModeracionModelo (tablas en BD + API)');
 
-    ini_restore('error_log');
-    @unlink($archivoLog);
+    $temas = new TemasModelo();
+    $r = $temas->clasificarTema('anoche fui a bailar bachata con mis amigas');
+    assertEquals('Bachata', $r['tema'] ?? null, 'clasificarTema() detecta Bachata por palabra clave');
+    $r = $temas->clasificarTema('hola, ¿cómo estás?');
+    assertTrue(empty($r['clasificado']), 'clasificarTema() no clasifica un saludo');
+
+    $moderacion = new ModeracionModelo();
+    $r = $moderacion->evaluar('mae quien me tira un gramo de mota');
+    assertTrue($r['bloqueado'] && $r['categoria'] === 'drogas', 'evaluar() bloquea jerga de drogas desde tbmoderacionpalabra');
+    $r = $moderacion->evaluar('¿vamos por un café mañana?');
+    assertTrue($r['exito'] && !$r['bloqueado'], 'evaluar() permite un mensaje normal');
 }
 
 
@@ -604,7 +579,8 @@ try {
 
     probarCalcularHashDatos($perfilModelo);
     probarGenerarPerfiladoCache();
-    probarQdrantClienteApagado();
+    probarPerfiladoEstadistico();
+    probarTemasYModeracion();
     probarCancionChatModelo();
 
 } catch (Throwable $e) {

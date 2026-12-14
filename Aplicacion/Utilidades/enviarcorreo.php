@@ -1,7 +1,6 @@
 <?php
 
 
-require_once __DIR__ . '/../../vendor/autoload.php';
 
 function enviarContrasenaTemporal($correoDestino, $nombre, $contraTemporal) {
     if (!defined('BREVO_API_KEY') || BREVO_API_KEY === '') {
@@ -33,6 +32,7 @@ function enviarContrasenaTemporal($correoDestino, $nombre, $contraTemporal) {
     $ch = curl_init('https://api.brevo.com/v3/smtp/email');
 
     $opciones = [
+        CURLOPT_SSL_OPTIONS => CURL_SSL_OPCIONES,
         CURLOPT_POST => true,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 4,

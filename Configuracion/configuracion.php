@@ -68,22 +68,17 @@ if (PHP_SAPI !== 'cli') {
 define('BASE_PATH', dirname(__DIR__));
 define('APP_PATH', BASE_PATH . '/Aplicacion');
 
-define('QDRANT_HOST', getenv('QDRANT_HOST') ?: 'c3023b3b-8305-41f6-bce5-61f701dbe408.sa-east-1-0.aws.cloud.qdrant.io');
-define('QDRANT_PORT', getenv('QDRANT_PORT') ?: 6333);
-define('QDRANT_API_KEY', getenv('QDRANT_API_KEY') ?: 'CAMBIAR_EN_ENV');
+// PHP en Windows no trae certificados raíz: usar los de Windows para las llamadas HTTPS a las APIs.
+define('CURL_SSL_OPCIONES', PHP_OS_FAMILY === 'Windows' ? CURLSSLOPT_NATIVE_CA : 0);
 
 define('BREVO_API_KEY', getenv('BREVO_API_KEY') ?: '');
 
-define('BIOMETRIA_UMBRAL', (float) (getenv('BIOMETRIA_UMBRAL') ?: 0.93));
-
-define('MODERACION_UMBRAL', (float) (getenv('MODERACION_UMBRAL') ?: 0.65));
-
-define('MODERACION_UMBRAL_APRENDIZAJE', (float) (getenv('MODERACION_UMBRAL_APRENDIZAJE') ?: 0.90));
+// Reconocimiento facial: API de Face++ (plan gratuito en https://console.faceplusplus.com).
+define('FACEPP_API_KEY', getenv('FACEPP_API_KEY') ?: '');
+define('FACEPP_API_SECRET', getenv('FACEPP_API_SECRET') ?: '');
+define('FACEPP_URL', getenv('FACEPP_URL') ?: 'https://api-us.faceplusplus.com/facepp/v3');
 
 define('MODERACION_TEXTO_BLOQUEADO', '[Mensaje bloqueado por contenido inapropiado]');
-
-// Clasificador de temas de interes (musica/comida/deporte)
-define('TEMAS_UMBRAL', (float) (getenv('TEMAS_UMBRAL') ?: 0.35));
 
 // Senales minimas de un usuario en un tema para considerarlo afinidad.
 define('TEMAS_MINIMO_MENSAJES', (int) (getenv('TEMAS_MINIMO_MENSAJES') ?: 3));
@@ -94,7 +89,7 @@ define('AFINIDAD_MAX_DIARIAS', (int) (getenv('AFINIDAD_MAX_DIARIAS') ?: 5));
 // Dias de enfriamiento antes de volver a proponer una afinidad rechazada.
 define('AFINIDAD_ENFRIAMIENTO_DIAS', (int) (getenv('AFINIDAD_ENFRIAMIENTO_DIAS') ?: 7));
 
-define('MICROLINK_API_KEY', getenv('MICROLINK_API_KEY') ?: 'CAMBIAR_EN_ENV');
+define('MICROLINK_API_KEY', getenv('MICROLINK_API_KEY') ?: '');
 define('MICROLINK_TOPE_DIARIO_GLOBAL', (int) (getenv('MICROLINK_TOPE_DIARIO_GLOBAL') ?: 0));
 define('COMIDA_LINK_TOPE_DIARIO_USUARIO', (int) (getenv('COMIDA_LINK_TOPE_DIARIO_USUARIO') ?: 0));
 define('COMIDA_DOMINIOS_PERMITIDOS', [
@@ -102,12 +97,4 @@ define('COMIDA_DOMINIOS_PERMITIDOS', [
     'kiwilimon.com'
 ]);
 
-define('SIGHTENGINE_API_USER', getenv('SIGHTENGINE_API_USER') ?: '848621621');
-define('SIGHTENGINE_API_SECRET', getenv('SIGHTENGINE_API_SECRET') ?: 'NMaJXjZZE2mSWHgEendQN4a7niU5cxgB');
-
-define('CLOUDINARY_CLOUD_NAME', getenv('CLOUDINARY_CLOUD_NAME') ?: 'hqcc3hno');
-define('CLOUDINARY_API_KEY',    getenv('CLOUDINARY_API_KEY')    ?: '569515558751674');
-define('CLOUDINARY_API_SECRET', getenv('CLOUDINARY_API_SECRET') ?: 'ACRB3nBmwkDDevHu7w1VPZecY_Q');
-
-require_once BASE_PATH . '/vendor/autoload.php';
 require_once __DIR__ . '/basedatos.php';

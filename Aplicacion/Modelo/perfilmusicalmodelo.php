@@ -1,16 +1,9 @@
 <?php
 require_once __DIR__ . '/../../Configuracion/basedatos.php';
 require_once __DIR__ . '/../Utilidades/feriados.php';
-require_once __DIR__ . '/../Utilidades/qdrantcliente.php';
+require_once __DIR__ . '/../Utilidades/perfiladoalmacen.php';
 require_once __DIR__ . '/perfilaccesomodelo.php';
 
-use Rubix\ML\Datasets\Labeled;
-use Rubix\ML\Datasets\Unlabeled;
-use Rubix\ML\Classifiers\MultilayerPerceptron;
-use Rubix\ML\NeuralNet\Layers\Dense;
-use Rubix\ML\NeuralNet\Layers\Activation;
-use Rubix\ML\NeuralNet\ActivationFunctions\ReLU;
-use Rubix\ML\NeuralNet\Optimizers\Adam;
 
 class PerfilMusicalModelo
 {
@@ -65,18 +58,6 @@ class PerfilMusicalModelo
         return $lineas;
     }
 
-    private function vectorizar($dia, $franja)
-    {
-        $vector = [];
-        foreach ($this->diasSemana as $d) {
-            $vector[] = ($d === $dia) ? 1.0 : 0.0;
-        }
-        foreach ($this->franjas as $f) {
-            $vector[] = ($f === $franja) ? 1.0 : 0.0;
-        }
-        return $vector;
-    }
-
     private function obtenerEventos($perfilId)
     {
         $franjasPersonalizadas = $this->calcularFranjasPersonalizadas($perfilId);
@@ -115,28 +96,6 @@ class PerfilMusicalModelo
             }
         }
         return $eventos;
-    }
-
-    private function evaluarGrid($estimator)
-    {
-        $combos = [];
-        $samplesGrid = [];
-        foreach ($this->diasSemana as $dia) {
-            foreach ($this->franjas as $franja) {
-                $combos[] = ['dia' => $dia, 'franja' => $franja];
-                $samplesGrid[] = $this->vectorizar($dia, $franja);
-            }
-        }
-
-        $gridDataset = new Unlabeled($samplesGrid);
-        $probabilidades = $estimator->proba($gridDataset);
-
-        $probPorCombo = [];
-        foreach ($combos as $i => $combo) {
-            $clave = $combo['dia'] . '|' . $combo['franja'];
-            $probPorCombo[$clave] = $probabilidades[$i];
-        }
-        return $probPorCombo;
     }
 
     private function generarCandidatosEspecificos($probPorCombo, $conteoPorCombo, $pesoPorCombo)
@@ -285,18 +244,18 @@ class PerfilMusicalModelo
 
     public function generarPerfilado($perfilId)
     {
-        $qdrant = $this->crearQdrantCliente();
+        $almacen = new PerfiladoAlmacen('musica');
         $hashdatos = $this->calcularHashDatos($perfilId);
 
-        $punto = $qdrant->obtenerPunto((int) $perfilId);
+        $punto = $almacen->obtener((int) $perfilId);
         if ($punto !== null
-            && isset($punto['payload']['hashdatos'], $punto['payload']['resultados'])
-            && $punto['payload']['hashdatos'] === $hashdatos) {
+            && isset($punto['hashdatos'], $punto['resultados'])
+            && $punto['hashdatos'] === $hashdatos) {
             return [
                 'exito' => true,
                 'desdeCache' => true,
-                'totalEventos' => $punto['payload']['totalEventos'] ?? 0,
-                'resultados' => $punto['payload']['resultados']
+                'totalEventos' => $punto['totalEventos'] ?? 0,
+                'resultados' => $punto['resultados']
             ];
         }
 
@@ -315,8 +274,6 @@ class PerfilMusicalModelo
         $usarPesoUniforme = $sumaTiempos <= 0;
         $pesoPromedio = $usarPesoUniforme ? 1 : ($sumaTiempos / $totalEventos);
 
-        $samples = [];
-        $labels = [];
         $conteoPorCombo = [];
         $pesoPorCombo = [];
         $pesoPorGenero = [];
@@ -325,11 +282,6 @@ class PerfilMusicalModelo
         foreach ($eventos as $evento) {
             $peso = $usarPesoUniforme ? 1 : $evento['peso'];
 
-            $repeticiones = max(1, min(5, (int) round($peso / $pesoPromedio)));
-            for ($i = 0; $i < $repeticiones; $i++) {
-                $samples[] = $this->vectorizar($evento['dia'], $evento['franja']);
-                $labels[] = $evento['genero'];
-            }
 
             $clave = $evento['dia'] . '|' . $evento['franja'];
             $conteoPorCombo[$clave] = ($conteoPorCombo[$clave] ?? 0) + 1;
@@ -339,42 +291,7 @@ class PerfilMusicalModelo
             $pesoTotalGeneral += $peso;
         }
 
-        $dataset = new Labeled($samples, $labels);
-
-        $holdOut = count($samples) >= 30 ? 0.1 : 0.0;
-
-        srand(42);
-        mt_srand(42);
-
-        $estimator = new MultilayerPerceptron(
-            [
-                new Dense(16),
-                new Activation(new ReLU()),
-                new Dense(8),
-                new Activation(new ReLU()),
-            ],
-            16,
-            new Adam(0.001),
-            1e-4,
-            200,
-            1e-4,
-            3,
-            $holdOut
-        );
-
-        try {
-            $estimator->train($dataset);
-        } catch (\Throwable $e) {
-            error_log('perfilmusicalmodelo entrenar: ' . $e->getMessage());
-            return [
-                'exito' => false,
-                'tipo' => 'servidor',
-                'mensaje' => 'No se pudo generar el perfilado en este momento. Intente nuevamente.',
-                'totalEventos' => $totalEventos
-            ];
-        }
-
-        $probPorCombo = $this->evaluarGrid($estimator);
+        $probPorCombo = PerfiladoAlmacen::probabilidades($eventos, $this->diasSemana, $this->franjas, 'genero', $usarPesoUniforme);
 
         $especificos = $this->generarCandidatosEspecificos($probPorCombo, $conteoPorCombo, $pesoPorCombo);
         $porFranja = $this->generarCandidatosPorFranja($probPorCombo, $conteoPorCombo, $pesoPorCombo, $especificos);
@@ -409,19 +326,13 @@ class PerfilMusicalModelo
         }
         unset($r);
 
-        $vector = $this->construirVectorPerfil($probPorCombo, $pesoPorCombo);
-
-        if (!$qdrant->crearColeccionSiNoExiste(count($vector))) {
-            error_log("Qdrant: no se pudo garantizar la colección perfiles");
-        }
-
-        $guardado = $qdrant->guardarVector((int) $perfilId, $vector, $hashdatos, [
+        $guardado = $almacen->guardar((int) $perfilId, $hashdatos, [
             'resultados' => $top3,
             'totalEventos' => $totalEventos
-        ]);
+        ], $pesoPorGenero);
 
         if (!$guardado) {
-            error_log("Qdrant: no se pudo guardar el vector del perfil {$perfilId}");
+            error_log("Perfilado: no se pudo guardar el vector del perfil {$perfilId}");
         }
 
         return [
@@ -429,11 +340,6 @@ class PerfilMusicalModelo
             'totalEventos' => $totalEventos,
             'resultados' => $top3
         ];
-    }
-
-    protected function crearQdrantCliente()
-    {
-        return new QdrantCliente();
     }
 
     protected function calcularHashDatos($perfilId)
@@ -449,39 +355,6 @@ class PerfilMusicalModelo
         $stmt->execute();
 
         return hash('sha256', serialize($stmt->fetchAll()));
-    }
-
-    private function construirVectorPerfil(array $probPorCombo, array $pesoPorCombo)
-    {
-        $sql = "SELECT tbgeneroid, tbgeneronombre FROM tbgenero WHERE tbgeneroestado = 1 ORDER BY tbgeneroid";
-        $stmt = $this->conexion->prepare($sql);
-        $stmt->execute();
-        $generosActivos = $stmt->fetchAll();
-
-        $indice = [];
-        $vector = [];
-        foreach ($generosActivos as $i => $genero) {
-            $indice[$genero['tbgeneronombre']] = (int) $i;
-            $vector[$i] = 0.0;
-        }
-
-        foreach ($probPorCombo as $clave => $probs) {
-            $pesoCombo = $pesoPorCombo[$clave] ?? 1.0;
-            foreach ($probs as $genero => $probabilidad) {
-                if (isset($indice[$genero])) {
-                    $vector[$indice[$genero]] += $probabilidad * $pesoCombo;
-                }
-            }
-        }
-
-        $norma = sqrt(array_sum(array_map(fn($v) => $v * $v, $vector)));
-        if ($norma > 0) {
-            $vector = array_map(fn($v) => $v / $norma, $vector);
-        } else {
-            $vector[0] = 1.0;
-        }
-
-        return array_values($vector);
     }
 
     private function calcularPriorGeneros($pesoPorGenero, $pesoTotalGeneral)

@@ -334,23 +334,30 @@ switch ($accion) {
         }
 
         $datos = json_decode(file_get_contents('php://input'), true);
-        $vector = $datos['vector'] ?? null;
+        $imagen = $datos['imagen'] ?? null;
 
-        if (!is_array($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico no proporcionado"]);
+        if (!is_string($imagen)) {
+            echo json_encode(["exito" => false, "mensaje" => "Foto del rostro no proporcionada"]);
             break;
         }
 
         $biometriaModelo = new BiometriaModelo();
 
-        if (!$biometriaModelo->validarVector($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico inválido"]);
+        if (!$biometriaModelo->disponible()) {
+            echo json_encode(["exito" => false, "mensaje" => "El reconocimiento facial no está configurado en el servidor (falta FACEPP_API_KEY en .env)."]);
+            break;
+        }
+
+        $imagen = $biometriaModelo->validarImagen($imagen);
+
+        if ($imagen === null) {
+            echo json_encode(["exito" => false, "mensaje" => "La foto del rostro no es válida"]);
             break;
         }
 
         $id = (int) $_SESSION['perfil']['tbperfilid'];
 
-        if ($biometriaModelo->guardarVectorPerfil($id, $vector)) {
+        if ($biometriaModelo->guardarRostroPerfil($id, $imagen)) {
             echo json_encode(["exito" => true, "mensaje" => "Biometría configurada correctamente"]);
         } else {
             echo json_encode(["exito" => false, "mensaje" => "Error al guardar la biometría. Intente más tarde."]);
@@ -362,15 +369,15 @@ switch ($accion) {
         $datos = json_decode(file_get_contents('php://input'), true);
         $id = (int) ($datos['tbperfilid'] ?? 0);
         $token = trim((string) ($datos['token'] ?? ''));
-        $vector = $datos['vector'] ?? null;
+        $imagen = $datos['imagen'] ?? null;
 
         if ($id <= 0 || $token === '') {
             echo json_encode(["exito" => false, "mensaje" => "Solicitud de registro incompleta"]);
             break;
         }
 
-        if (!is_array($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico no proporcionado"]);
+        if (!is_string($imagen)) {
+            echo json_encode(["exito" => false, "mensaje" => "Foto del rostro no proporcionada"]);
             break;
         }
 
@@ -390,12 +397,19 @@ switch ($accion) {
 
         $biometriaModelo = new BiometriaModelo();
 
-        if (!$biometriaModelo->validarVector($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico inválido"]);
+        if (!$biometriaModelo->disponible()) {
+            echo json_encode(["exito" => false, "mensaje" => "El reconocimiento facial no está configurado en el servidor (falta FACEPP_API_KEY en .env)."]);
             break;
         }
 
-        if ($biometriaModelo->guardarVectorPerfil($id, $vector)) {
+        $imagen = $biometriaModelo->validarImagen($imagen);
+
+        if ($imagen === null) {
+            echo json_encode(["exito" => false, "mensaje" => "La foto del rostro no es válida"]);
+            break;
+        }
+
+        if ($biometriaModelo->guardarRostroPerfil($id, $imagen)) {
             echo json_encode(["exito" => true, "mensaje" => "Biometría configurada correctamente"]);
         } else {
             echo json_encode(["exito" => false, "mensaje" => "Error al guardar la biometría. Podrás configurarla después en Mi perfil."]);
@@ -405,24 +419,30 @@ switch ($accion) {
 
     case 'loginBiometrico':
         $datos = json_decode(file_get_contents('php://input'), true);
-        $vector = $datos['vector'] ?? null;
+        $imagen = $datos['imagen'] ?? null;
 
-        if (!is_array($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico no proporcionado"]);
+        if (!is_string($imagen)) {
+            echo json_encode(["exito" => false, "mensaje" => "Foto del rostro no proporcionada"]);
             break;
         }
 
         $biometriaModelo = new BiometriaModelo();
 
-        if (!$biometriaModelo->validarVector($vector)) {
-            echo json_encode(["exito" => false, "mensaje" => "Vector biométrico inválido"]);
+        if (!$biometriaModelo->disponible()) {
+            echo json_encode(["exito" => false, "mensaje" => "El reconocimiento facial no está configurado en el servidor (falta FACEPP_API_KEY en .env)."]);
             break;
         }
 
-        $coincidencia = $biometriaModelo->buscarRostro($vector, BIOMETRIA_UMBRAL);
+        $imagen = $biometriaModelo->validarImagen($imagen);
 
-        $fallaCoincidencia = $coincidencia === null
-            || (($coincidencia['score'] ?? 0) < BIOMETRIA_UMBRAL);
+        if ($imagen === null) {
+            echo json_encode(["exito" => false, "mensaje" => "La foto del rostro no es válida"]);
+            break;
+        }
+
+        $coincidencia = $biometriaModelo->buscarRostro($imagen);
+
+        $fallaCoincidencia = $coincidencia === null;
 
         if ($fallaCoincidencia) {
             echo json_encode(["exito" => false, "mensaje" => "Rostro no reconocido. Intenta de nuevo o usa tu usuario y contraseña."]);

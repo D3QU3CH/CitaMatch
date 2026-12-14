@@ -415,29 +415,15 @@ class RetoModelo
             $ext = 'gif';
         }
 
-        $publicId = 'unamatch/retos/reto_' . $retoId . '_' . $perfilId . '_' . time() . '_' . substr(bin2hex(random_bytes(6)), 0, 8);
+        $nombreArchivo = 'reto_' . $retoId . '_' . $perfilId . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+        $carpeta = BASE_PATH . '/Publico/imagenes/retos';
 
-        try {
-            $cloudinary = new \Cloudinary\Cloudinary([
-                'cloud' => [
-                    'cloud_name' => CLOUDINARY_CLOUD_NAME,
-                    'api_key'    => CLOUDINARY_API_KEY,
-                    'api_secret' => CLOUDINARY_API_SECRET,
-                ],
-                'url' => ['secure' => true],
-            ]);
-
-            $resultado = $cloudinary->uploadApi()->upload($archivoTmp, [
-                'public_id'       => $publicId,
-                'resource_type'   => 'image',
-                'overwrite'       => false,
-            ]);
-
-            $rutaRelativa = $resultado['secure_url'];
-        } catch (\Exception $e) {
-            error_log('[cloudinary] ' . $e->getMessage());
+        if ((!is_dir($carpeta) && !mkdir($carpeta, 0775, true)) || !move_uploaded_file($archivoTmp, $carpeta . '/' . $nombreArchivo)) {
+            error_log('[retos] no se pudo guardar la foto en ' . $carpeta);
             return ['exito' => false, 'mensaje' => 'No se pudo guardar la fotografía en el servidor.'];
         }
+
+        $rutaRelativa = 'imagenes/retos/' . $nombreArchivo;
         $ahora = date('Y-m-d H:i:s');
 
         $sql = "INSERT INTO tbretofoto (
@@ -985,80 +971,8 @@ class RetoModelo
         ];
     }
 
-    private function consultarSightengineModeracion($rutaArchivo, $mime)
-    {
-        $apiUser = defined('SIGHTENGINE_API_USER') ? SIGHTENGINE_API_USER : '';
-        $apiSecret = defined('SIGHTENGINE_API_SECRET') ? SIGHTENGINE_API_SECRET : '';
-
-        if (empty($apiUser) || empty($apiSecret) || !file_exists($rutaArchivo)) {
-            return null;
-        }
-
-        $ch = curl_init('https://api.sightengine.com/1.0/check.json');
-        if (!$ch) {
-            return null;
-        }
-
-        $postFields = [
-            'models' => 'genai,nudity-2.0',
-            'api_user' => $apiUser,
-            'api_secret' => $apiSecret,
-            'media' => new CURLFile($rutaArchivo, $mime ?: 'image/jpeg')
-        ];
-
-        curl_setopt_array($ch, [
-            CURLOPT_POST => true,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_TIMEOUT => 15,
-            CURLOPT_POSTFIELDS => $postFields,
-            CURLOPT_SSL_VERIFYPEER => false
-        ]);
-
-        $response = curl_exec($ch);
-        $err = curl_error($ch);
-        curl_close($ch);
-
-        if ($err || !$response) {
-            return null;
-        }
-
-        $json = json_decode($response, true);
-        if (!isset($json['status']) || $json['status'] !== 'success') {
-            return null;
-        }
-
-        $scoreIA = (float) ($json['type']['ai_generated'] ?? 0.0);
-        $sexualActivity = (float) ($json['nudity']['sexual_activity'] ?? 0.0);
-        $sexualDisplay = (float) ($json['nudity']['sexual_display'] ?? 0.0);
-        $erotica = (float) ($json['nudity']['erotica'] ?? 0.0);
-        $sextoy = (float) ($json['nudity']['sextoy'] ?? 0.0);
-
-        $scoreDesnudez = max($sexualActivity, $sexualDisplay, $erotica, $sextoy);
-
-        return [
-            'scoreIA' => $scoreIA,
-            'esIA' => ($scoreIA >= 0.50),
-            'scoreDesnudez' => $scoreDesnudez,
-            'esDesnudez' => ($scoreDesnudez >= 0.40)
-        ];
-    }
-
     private function detectarImagenIA($rutaArchivo, $textoAsociado, $mime = null)
     {
-        $resSight = $this->consultarSightengineModeracion($rutaArchivo, $mime);
-        if ($resSight !== null) {
-            if ($resSight['esIA']) {
-                return [
-                    'esIA' => true,
-                    'motivo' => 'La imagen fue identificada como generada por Inteligencia Artificial mediante Sightengine AI (' . round($resSight['scoreIA'] * 100, 1) . '% de certeza).'
-                ];
-            }
-            return [
-                'esIA' => false,
-                'motivo' => ''
-            ];
-        }
-
         if ($mime) {
             $analisisVisual = $this->analizarPatronesVisualesIA($rutaArchivo, $mime);
             if ($analisisVisual['esIA']) {
@@ -1167,31 +1081,6 @@ class RetoModelo
                     'score' => 0.95
                 ];
             }
-        }
-
-        $resSight = $this->consultarSightengineModeracion($rutaArchivo, $mime);
-        if ($resSight !== null) {
-            if ($resSight['esIA']) {
-                return [
-                    'aprobada' => false,
-                    'motivo' => 'La imagen fue identificada como generada por Inteligencia Artificial (' . round($resSight['scoreIA'] * 100, 1) . '% de certeza).',
-                    'score' => $resSight['scoreIA']
-                ];
-            }
-
-            if ($resSight['esDesnudez']) {
-                return [
-                    'aprobada' => false,
-                    'motivo' => 'La imagen contiene desnudez o contenido sexual no permitido (' . round($resSight['scoreDesnudez'] * 100, 1) . '% de detección).',
-                    'score' => $resSight['scoreDesnudez']
-                ];
-            }
-
-            return [
-                'aprobada' => true,
-                'motivo' => null,
-                'score' => 0.0
-            ];
         }
 
         $analisisIA = $this->detectarImagenIA($rutaArchivo, $textoAsociado, $mime);

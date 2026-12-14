@@ -1,17 +1,10 @@
 <?php
 require_once __DIR__ . '/../../Configuracion/basedatos.php';
-require_once __DIR__ . '/../Utilidades/qdrantcliente.php';
+require_once __DIR__ . '/../Utilidades/perfiladoalmacen.php';
 require_once __DIR__ . '/../Utilidades/feriados.php';
 require_once __DIR__ . '/perfilmodelo.php';
 require_once __DIR__ . '/perfilaccesomodelo.php';
 
-use Rubix\ML\Datasets\Labeled;
-use Rubix\ML\Datasets\Unlabeled;
-use Rubix\ML\Classifiers\MultilayerPerceptron;
-use Rubix\ML\NeuralNet\Layers\Dense;
-use Rubix\ML\NeuralNet\Layers\Activation;
-use Rubix\ML\NeuralNet\ActivationFunctions\ReLU;
-use Rubix\ML\NeuralNet\Optimizers\Adam;
 
 class PerfilComidaModelo
 {
@@ -48,11 +41,6 @@ class PerfilComidaModelo
         $this->conexion = Basedatos::conectar();
     }
 
-    protected function crearQdrantCliente()
-    {
-        return new QdrantCliente(null, null, $this->coleccion);
-    }
-
     protected function calcularHashDatos($perfilId)
     {
         $sql = "SELECT tbcomidaid, tbcomidaswipelike, tbcomidaswipefecha
@@ -80,43 +68,6 @@ class PerfilComidaModelo
         $stmt->bindValue(':perfilId', $perfilId, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll();
-    }
-
-    private function construirVectorPerfil(array $conteoPorTipo, $totalLikes)
-    {
-        $sql = "SELECT tbtipocomidaid FROM tbtipocomida WHERE tbtipocomidaestado = 1 ORDER BY tbtipocomidaid";
-        $stmt = $this->conexion->prepare($sql);
-        $stmt->execute();
-        $tipos = $stmt->fetchAll();
-
-        $likesPorTipo = [];
-        foreach ($conteoPorTipo as $fila) {
-            $likesPorTipo[(int) $fila['tbtipocomidaid']] = (int) $fila['likes'];
-        }
-
-        $vector = [];
-        foreach ($tipos as $tipo) {
-            $vector[] = $totalLikes > 0 ? ($likesPorTipo[(int) $tipo['tbtipocomidaid']] ?? 0) / $totalLikes : 0.0;
-        }
-
-        $norma = sqrt(array_sum(array_map(fn($v) => $v * $v, $vector)));
-        if ($norma > 0) {
-            $vector = array_map(fn($v) => $v / $norma, $vector);
-        }
-
-        return array_values($vector);
-    }
-
-    private function vectorizar($dia, $franja)
-    {
-        $vector = [];
-        foreach ($this->diasSemana as $d) {
-            $vector[] = ($d === $dia) ? 1.0 : 0.0;
-        }
-        foreach ($this->franjas as $f) {
-            $vector[] = ($f === $franja) ? 1.0 : 0.0;
-        }
-        return $vector;
     }
 
     private function obtenerEventos($perfilId)
@@ -150,28 +101,6 @@ class PerfilComidaModelo
             ];
         }
         return $eventos;
-    }
-
-    private function evaluarGrid($estimator)
-    {
-        $combos = [];
-        $samplesGrid = [];
-        foreach ($this->diasSemana as $dia) {
-            foreach ($this->franjas as $franja) {
-                $combos[] = ['dia' => $dia, 'franja' => $franja];
-                $samplesGrid[] = $this->vectorizar($dia, $franja);
-            }
-        }
-
-        $gridDataset = new Unlabeled($samplesGrid);
-        $probabilidades = $estimator->proba($gridDataset);
-
-        $probPorCombo = [];
-        foreach ($combos as $i => $combo) {
-            $clave = $combo['dia'] . '|' . $combo['franja'];
-            $probPorCombo[$clave] = $probabilidades[$i];
-        }
-        return $probPorCombo;
     }
 
     private function generarCandidatosEspecificos($probPorCombo, $conteoPorCombo, $pesoPorCombo)
@@ -326,8 +255,6 @@ class PerfilComidaModelo
         $usarPesoUniforme = $sumaPesos <= 0;
         $pesoPromedio = $usarPesoUniforme ? 1 : ($sumaPesos / $totalEventos);
 
-        $samples = [];
-        $labels = [];
         $conteoPorCombo = [];
         $pesoPorCombo = [];
         $pesoPorTipo = [];
@@ -336,11 +263,6 @@ class PerfilComidaModelo
         foreach ($eventos as $evento) {
             $peso = $usarPesoUniforme ? 1 : $evento['peso'];
 
-            $repeticiones = max(1, min(5, (int) round($peso / $pesoPromedio)));
-            for ($i = 0; $i < $repeticiones; $i++) {
-                $samples[] = $this->vectorizar($evento['dia'], $evento['franja']);
-                $labels[] = $evento['tipo'];
-            }
 
             $clave = $evento['dia'] . '|' . $evento['franja'];
             $conteoPorCombo[$clave] = ($conteoPorCombo[$clave] ?? 0) + 1;
@@ -350,32 +272,7 @@ class PerfilComidaModelo
             $pesoTotalGeneral += $peso;
         }
 
-        $dataset = new Labeled($samples, $labels);
-
-        $holdOut = count($samples) >= 30 ? 0.1 : 0.0;
-
-        srand(42);
-        mt_srand(42);
-
-        $estimator = new MultilayerPerceptron(
-            [
-                new Dense(16),
-                new Activation(new ReLU()),
-                new Dense(8),
-                new Activation(new ReLU()),
-            ],
-            16,
-            new Adam(0.001),
-            1e-4,
-            200,
-            1e-4,
-            3,
-            $holdOut
-        );
-
-        $estimator->train($dataset);
-
-        $probPorCombo = $this->evaluarGrid($estimator);
+        $probPorCombo = PerfiladoAlmacen::probabilidades($eventos, $this->diasSemana, $this->franjas, 'tipo', $usarPesoUniforme);
 
         $especificos = $this->generarCandidatosEspecificos($probPorCombo, $conteoPorCombo, $pesoPorCombo);
         $porFranja = $this->generarCandidatosPorFranja($probPorCombo, $conteoPorCombo, $pesoPorCombo, $especificos);
@@ -494,19 +391,19 @@ class PerfilComidaModelo
 
     public function generarPerfilado($perfilId)
     {
-        $qdrant = $this->crearQdrantCliente();
+        $almacen = new PerfiladoAlmacen($this->coleccion);
         $hashdatos = $this->calcularHashDatos($perfilId);
 
-        $punto = $qdrant->obtenerPunto((int) $perfilId);
+        $punto = $almacen->obtener((int) $perfilId);
         if ($punto !== null
-            && isset($punto['payload']['hashdatos'], $punto['payload']['resultados'])
-            && $punto['payload']['hashdatos'] === $hashdatos) {
+            && isset($punto['hashdatos'], $punto['resultados'])
+            && $punto['hashdatos'] === $hashdatos) {
             return [
                 'exito' => true,
                 'desdeCache' => true,
-                'totalSwipes' => (int) ($punto['payload']['totalSwipes'] ?? 0),
-                'modoResultado' => $punto['payload']['modoResultado'] ?? 'basico',
-                'resultados' => $punto['payload']['resultados']
+                'totalSwipes' => (int) ($punto['totalSwipes'] ?? 0),
+                'modoResultado' => $punto['modoResultado'] ?? 'basico',
+                'resultados' => $punto['resultados']
             ];
         }
 
@@ -557,20 +454,14 @@ class PerfilComidaModelo
             }
         }
 
-        $vector = $this->construirVectorPerfil($conteoPorTipo, $totalLikes);
-
-        if (!$qdrant->crearColeccionSiNoExiste(count($vector))) {
-            error_log("Qdrant: no se pudo garantizar la colección {$this->coleccion}");
-        }
-
-        $guardado = $qdrant->guardarVector((int) $perfilId, $vector, $hashdatos, [
+        $guardado = $almacen->guardar((int) $perfilId, $hashdatos, [
             'resultados' => $resultados,
             'totalSwipes' => $totalSwipes,
             'modoResultado' => $modoResultado
-        ]);
+        ], array_map('floatval', array_column($conteoPorTipo, 'likes', 'tbtipocomidanombre')));
 
         if (!$guardado) {
-            error_log("Qdrant: no se pudo guardar el vector de comida del perfil {$perfilId}");
+            error_log("Perfilado: no se pudo guardar el vector de comida del perfil {$perfilId}");
         }
 
         return [
@@ -583,10 +474,10 @@ class PerfilComidaModelo
 
     public function buscarCoincidencias($perfilId)
     {
-        $qdrant = $this->crearQdrantCliente();
-        $punto = $qdrant->obtenerPunto((int) $perfilId);
+        $almacen = new PerfiladoAlmacen($this->coleccion);
+        $punto = $almacen->obtener((int) $perfilId);
 
-        if ($punto === null || !isset($punto['vector'])) {
+        if ($punto === null || empty($punto['preferencias'])) {
             $perfilado = $this->generarPerfilado($perfilId);
             if (empty($perfilado['exito'])) {
                 return [
@@ -594,8 +485,8 @@ class PerfilComidaModelo
                     'mensaje' => $perfilado['mensaje'] ?? 'Aún no has registrado suficientes swipes en Comida para encontrar afinidades.'
                 ];
             }
-            $punto = $qdrant->obtenerPunto((int) $perfilId);
-            if ($punto === null || !isset($punto['vector'])) {
+            $punto = $almacen->obtener((int) $perfilId);
+            if ($punto === null || empty($punto['preferencias'])) {
                 return [
                     'exito' => false,
                     'mensaje' => 'Aún no tienes un perfil de comida calculado.'
@@ -603,11 +494,7 @@ class PerfilComidaModelo
             }
         }
 
-        $similares = $qdrant->buscarSimilares($punto['vector'], 5);
-
-        if ($similares === null) {
-            return ['exito' => false, 'mensaje' => 'No se pudo consultar Qdrant (servicio no disponible)'];
-        }
+        $similares = $almacen->buscarSimilares((int) $perfilId, 5);
 
         $ids = array_values(array_unique(array_map('intval', array_column($similares, 'tbperfilid'))));
         $ids = array_values(array_filter($ids, fn($id) => $id !== (int) $perfilId));

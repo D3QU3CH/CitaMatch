@@ -248,6 +248,7 @@ class ComidaLinkModelo
         }
 
         curl_setopt_array($ch, [
+            CURLOPT_SSL_OPTIONS => CURL_SSL_OPCIONES,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_TIMEOUT => 15,
@@ -283,6 +284,7 @@ class ComidaLinkModelo
     {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
+            CURLOPT_SSL_OPTIONS => CURL_SSL_OPCIONES,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_TIMEOUT => 10,

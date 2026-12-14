@@ -96,12 +96,6 @@ class CancionChatModelo
         $categoria = $moderacion['categoria'];
         $score = (float) $moderacion['score'];
 
-        if ($bloqueado && $score > MODERACION_UMBRAL_APRENDIZAJE && $categoria !== null) {
-            $aprendido = $this->moderacionModelo->aprenderDeConfirmado($texto, $categoria);
-            if (!$aprendido['exito']) {
-                error_log('Moderacion: no se pudo aprender el bloqueado - ' . $aprendido['mensaje']);
-            }
-        }
 
         $textoGuardado = $bloqueado ? $moderacion['textoEnmascarado'] : $texto;
         $categoriaGuardada = $bloqueado ? $categoria : null;

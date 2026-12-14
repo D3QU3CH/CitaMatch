@@ -38,11 +38,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     try {
-        await Promise.all([
-            faceapi.nets.tinyFaceDetector.loadFromUri(RUTA_MODELOS),
-            faceapi.nets.faceLandmark68Net.loadFromUri(RUTA_MODELOS),
-            faceapi.nets.faceRecognitionNet.loadFromUri(RUTA_MODELOS)
-        ]);
+        // Solo se detecta la cara en el navegador; el reconocimiento lo hace la API de Face++ en el servidor.
+        await faceapi.nets.tinyFaceDetector.loadFromUri(RUTA_MODELOS);
     } catch (err) {
         console.error('Error al cargar los modelos de biometría:', err);
     }
@@ -244,9 +241,7 @@ async function capturarRostro() {
         }
 
         try {
-            const det = await faceapi.detectSingleFace(video, opciones)
-                .withFaceLandmarks()
-                .withFaceDescriptor();
+            const det = await faceapi.detectSingleFace(video, opciones);
 
             if (!det) {
                 await new Promise(r => requestAnimationFrame(r));
@@ -254,7 +249,7 @@ async function capturarRostro() {
             }
 
             algunaCaraDetectada = true;
-            const box = det.detection.box;
+            const box = det.box;
 
             if (box.width < 100) {
                 mostrarMensaje('warning', 'Acércate un poco a la cámara.');
@@ -265,8 +260,8 @@ async function capturarRostro() {
             const pReal = await probabilidadReal(video, box);
             muestras.push({
                 pReal,
-                score: det.detection.score || 0,
-                descriptor: Array.from(det.descriptor)
+                score: det.score || 0,
+                imagen: capturarFoto(video)
             });
             mostrarMensaje('primary', `Verificando que seas una persona real... ${muestras.length}/${6}`);
 
@@ -291,26 +286,36 @@ async function capturarRostro() {
 
     const mejor = muestras.reduce((a, m) => (m.score > a.score ? m : a), muestras[0]);
     mostrarMensaje('success', '¡Verificación de vida correcta! Identificando rostro...');
-    enviarVector(mejor.descriptor);
+    enviarImagen(mejor.imagen);
 }
 
-function enviarVector(vector) {
+// Foto JPEG del cuadro actual de la cámara, en base64, para enviarla a la API de reconocimiento facial.
+function capturarFoto(video) {
+    const lienzo = document.createElement('canvas');
+    const escala = Math.min(1, 640 / video.videoWidth);
+    lienzo.width = Math.round(video.videoWidth * escala);
+    lienzo.height = Math.round(video.videoHeight * escala);
+    lienzo.getContext('2d').drawImage(video, 0, 0, lienzo.width, lienzo.height);
+    return lienzo.toDataURL('image/jpeg', 0.9);
+}
+
+function enviarImagen(imagen) {
     let accion;
     let cuerpo;
 
     if (modoActual === 'configurar') {
         accion = 'guardarBiometria';
-        cuerpo = { vector: vector };
+        cuerpo = { imagen: imagen };
     } else if (modoActual === 'registro') {
         accion = 'guardarBiometriaRegistro';
         cuerpo = {
-            vector: vector,
+            imagen: imagen,
             tbperfilid: parseInt(document.getElementById('biometriaId').value),
             token: document.getElementById('biometriaToken').value
         };
     } else {
         accion = 'loginBiometrico';
-        cuerpo = { vector: vector };
+        cuerpo = { imagen: imagen };
     }
 
     peticion(`${URL_CONTROLADOR_BIOMETRIA}?accion=${accion}`, {

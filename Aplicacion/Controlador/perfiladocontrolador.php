@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . '/../Utilidades/autenticacion.php';
+require_once __DIR__ . '/../Utilidades/perfiladoalmacen.php';
+require_once __DIR__ . '/../Modelo/perfilmodelo.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -47,20 +49,15 @@ switch ($accion) {
             break;
         }
 
-        $qdrant = new QdrantCliente();
-        $punto = $qdrant->obtenerPunto((int) $perfilId);
+        $almacen = new PerfiladoAlmacen('musica');
+        $punto = $almacen->obtener((int) $perfilId);
 
-        if ($punto === null || !isset($punto['vector'])) {
-            echo json_encode(["exito" => false, "mensaje" => "El perfil no tiene un vector guardado en Qdrant (genera primero su perfilado)"]);
+        if ($punto === null || empty($punto['preferencias'])) {
+            echo json_encode(["exito" => false, "mensaje" => "El perfil aún no tiene perfilado musical (genéralo primero)"]);
             break;
         }
 
-        $similares = $qdrant->buscarSimilares($punto['vector'], 5);
-
-        if ($similares === null) {
-            echo json_encode(["exito" => false, "mensaje" => "No se pudo consultar Qdrant (servicio no disponible)"]);
-            break;
-        }
+        $similares = $almacen->buscarSimilares((int) $perfilId, 5);
 
         $ids = array_values(array_unique(array_map('intval', array_column($similares, 'tbperfilid'))));
         $ids = array_values(array_filter($ids, fn($id) => $id !== (int) $perfilId));
