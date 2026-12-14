@@ -7,8 +7,8 @@ $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilr
 <nav class="navbar navbar-expand-xl navbar-admin sticky-top" id="navbarAdmin">
     <div class="container-fluid px-xl-4">
         <a class="navbar-brand" href="index.php?vista=perfiles">
-            <span class="marca-logo" aria-hidden="true"></span>
-            <span class="marca-texto">CitaMatch</span>
+            <img class="marca-logo" src="imagenes/logo-icono-blanco.png" alt="" width="38" height="38">
+            <span class="marca-texto">Cita<span class="marca-match">Match</span></span>
             <span class="marca-suave">Admin</span>
         </a>
 

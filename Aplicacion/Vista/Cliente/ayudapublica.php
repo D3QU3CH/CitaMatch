@@ -7,22 +7,11 @@
     <title>CitaMatch - Guía y Ayuda</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <style>
         #bodyAyudaPublica {
-            background-image: url('../imagenes/Fondo1.png');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
+            background: var(--degradado) fixed;
             min-height: 100vh;
-        }
-
-        #bodyAyudaPublica::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(160deg, rgba(94, 30, 54, 0.55), rgba(23, 30, 43, 0.65));
-            z-index: 0;
         }
 
         #bodyAyudaPublica main {
@@ -35,13 +24,13 @@
             border-radius: var(--radio-tarjeta, 1rem);
             padding: 1.5rem 1.75rem;
             margin-bottom: 1rem;
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 30px rgba(42, 15, 61, 0.18);
         }
 
         .ayuda-publica-card h2 {
             font-size: 1rem;
             font-weight: 700;
-            color: var(--color-primario, #5e1e36);
+            color: var(--color-primario);
             margin-bottom: 0.5rem;
         }
 
@@ -60,13 +49,9 @@
             margin-bottom: 1.5rem;
         }
 
-        .ayuda-publica-header .marca {
-            font-family: var(--fuente-titulo, 'Georgia', serif);
-            font-size: 2rem;
-            color: #fff;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        .ayuda-publica-header .logo-ayuda {
+            width: 200px;
+            height: auto;
         }
 
         .ayuda-publica-header .subtitulo {
@@ -106,7 +91,7 @@
 
             <!-- Cabecera -->
             <div class="ayuda-publica-header">
-                <div class="marca">CitaMatch</div>
+                <img class="logo-ayuda" src="imagenes/logo-blanco.png" alt="CitaMatch" width="200" height="124">
                 <div class="subtitulo">Guía de uso</div>
             </div>
 

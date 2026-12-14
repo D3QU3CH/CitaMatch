@@ -1,39 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Figtree:wght@400;500;600;700&display=swap');
 
-/* CitaMatch: un match es la intersección de dos gustos (coral + violeta). */
+/* CitaMatch, opción 4: degradado enérgico coral -> magenta -> violeta. */
 :root {
     --alto-barra: 72px;
 
-    --color-coral: #FF5C7A;
-    --color-violeta: #6B5CE7;
-    --color-noche: #24164F;
+    --color-coral: #FF512F;
+    --color-magenta: #DD2476;
+    --color-violeta: #7A1FA2;
+    --color-noche: #2A0F3D;
+    --degradado: linear-gradient(135deg, #FF512F 0%, #DD2476 55%, #7A1FA2 100%);
+    /* Variante más oscura para que el texto blanco de los botones tenga buen contraste */
+    --degradado-boton: linear-gradient(135deg, #D6304F 0%, #B81E78 55%, #7A1FA2 100%);
 
-    --color-primario: #D93155;
-    --color-primario-oscuro: #B42445;
-    --color-primario-claro: #FFEEF1;
-    --color-dorado: #6B5CE7;
-    --color-dorado-claro: #EEECFD;
+    --color-primario: #C81E6A;
+    --color-primario-oscuro: #A0185A;
+    --color-primario-claro: #FFE8F0;
+    --color-dorado: #7A1FA2;
+    --color-dorado-claro: #F3E8FA;
 
-    --color-oscuro: #24164F;
-    --color-oscuro-suave: #33236A;
+    --color-oscuro: #2A0F3D;
+    --color-oscuro-suave: #3A1752;
     --color-oscuro-borde: rgba(255, 255, 255, 0.12);
 
-    --color-fondo: #F5F2FC;
+    --color-fondo: #FFF6F9;
     --color-superficie: #FFFFFF;
-    --color-texto: #24164F;
-    --color-texto-suave: #6A6187;
-    --color-borde: #E4DEF2;
+    --color-texto: #2A0F3D;
+    --color-texto-suave: #745F80;
+    --color-borde: #F2DCE6;
 
     --color-exito: #0F8A6B;
     --color-peligro: #D93A3A;
 
-    --sombra-tarjeta: 0 1px 2px rgba(36, 22, 79, 0.05), 0 8px 24px rgba(36, 22, 79, 0.06);
-    --sombra-flotante: 0 4px 12px rgba(36, 22, 79, 0.08), 0 18px 40px rgba(36, 22, 79, 0.12);
-    --radio-tarjeta: 20px;
-    --radio-control: 12px;
+    --sombra-tarjeta: 0 1px 2px rgba(122, 31, 162, 0.05), 0 10px 28px rgba(221, 36, 118, 0.08);
+    --sombra-flotante: 0 6px 16px rgba(122, 31, 162, 0.1), 0 20px 44px rgba(221, 36, 118, 0.16);
+    --radio-tarjeta: 22px;
+    --radio-control: 14px;
 
     --fuente-texto: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    --fuente-titulo: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+    --fuente-titulo: 'Nunito', 'Figtree', system-ui, sans-serif;
 }
 
 body {
@@ -1702,18 +1706,19 @@ body {
 }
 
 /* ================================================================
-   Identidad CitaMatch
+   Identidad CitaMatch (opción 4: degradado enérgico)
    ================================================================ */
 
 h1, h2, h3, h4, h5,
 .titulo-pagina,
 .titulo-tarjeta {
     font-family: var(--fuente-titulo);
-    letter-spacing: -0.015em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
 }
 
 .titulo-pagina {
-    font-weight: 800;
+    font-weight: 900;
     font-size: clamp(1.7rem, 2.5vw, 2.2rem);
 }
 
@@ -1722,70 +1727,102 @@ h1, h2, h3, h4, h5,
     outline-offset: 2px;
 }
 
-/* Logo: dos gustos que se cruzan; la intersección es el match. */
+/* Botones: píldoras; la acción principal lleva el degradado */
+
+.btn {
+    border-radius: 999px;
+}
+
+.btn-primary,
+.btn-accion {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-active-border-color: transparent;
+    background-image: var(--degradado-boton);
+    background-size: 140% 100%;
+    background-position: 0 0;
+    border: 0;
+    box-shadow: 0 6px 18px rgba(200, 30, 106, 0.28);
+    transition: background-position 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-accion:hover {
+    background-position: 100% 0;
+    box-shadow: 0 8px 22px rgba(122, 31, 162, 0.32);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--color-primario);
+    --bs-btn-border-color: var(--color-primario);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--color-primario);
+    --bs-btn-hover-border-color: var(--color-primario);
+}
+
+/* Logo */
+
 .marca-logo {
-    --tam: 34px;
-    position: relative;
-    display: inline-block;
+    display: block;
     flex: none;
-    width: calc(var(--tam) * 1.55);
-    height: var(--tam);
-    isolation: isolate;
+    height: 38px;
+    width: auto;
 }
 
-.marca-logo::before,
-.marca-logo::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    width: var(--tam);
-    height: var(--tam);
-    border-radius: 50%;
-    mix-blend-mode: multiply;
-}
-
-.marca-logo::before {
-    left: 0;
-    background: var(--color-coral);
-}
-
-.marca-logo::after {
-    right: 0;
-    background: var(--color-violeta);
-}
-
-.marca-logo-pequena { --tam: 18px; }
-.marca-logo-grande { --tam: 46px; }
+.marca-logo-pequena { height: 22px; }
 
 .marca-texto {
     font-family: var(--fuente-titulo);
-    font-weight: 800;
-    font-size: 1.35rem;
-    color: var(--color-noche);
-    letter-spacing: -0.03em;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    color: var(--color-violeta);
 }
 
-/* Barra de navegación */
+.marca-texto .marca-match {
+    background: var(--degradado);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Barra de navegación del cliente */
 
 .navbar-cliente .navbar-brand,
 .navbar-admin .navbar-brand {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
 .navbar-cliente .nav-link {
     color: var(--color-texto-suave);
+    font-weight: 600;
 }
 
 .navbar-cliente .nav-link:hover {
-    color: var(--color-noche);
-    background-color: var(--color-fondo);
+    color: var(--color-primario);
+    background-color: var(--color-primario-claro);
 }
 
 .navbar-cliente .nav-link.activo {
     color: #FFFFFF;
-    background-color: var(--color-noche);
+    background-image: var(--degradado-boton);
+}
+
+.navbar-cliente .navbar-nav,
+.navbar-admin .navbar-nav {
+    align-items: center;
+}
+
+.navbar-cliente .nav-link,
+.navbar-admin .nav-link,
+.btn-cerrar-cliente,
+.btn-cerrar {
+    white-space: nowrap;
 }
 
 .nav-icono {
@@ -1796,14 +1833,14 @@ h1, h2, h3, h4, h5,
 
 .usuario-pill {
     text-decoration: none;
-    background: var(--color-fondo);
-    color: var(--color-noche);
+    background: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
     padding: 0.25rem 0.9rem 0.25rem 0.3rem;
 }
 
 .usuario-pill:hover {
-    background: var(--color-borde);
-    color: var(--color-noche);
+    color: var(--color-primario-oscuro);
+    background: #FFD6E6;
 }
 
 .usuario-inicial {
@@ -1812,7 +1849,7 @@ h1, h2, h3, h4, h5,
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--color-violeta);
+    background-image: var(--degradado-boton);
     color: #FFFFFF;
     font-size: 0.8rem;
     font-weight: 700;
@@ -1821,63 +1858,70 @@ h1, h2, h3, h4, h5,
 .btn-cerrar-cliente {
     --bs-btn-border-color: var(--color-borde);
     --bs-btn-color: var(--color-texto-suave);
-    --bs-btn-hover-bg: var(--color-noche);
-    --bs-btn-hover-border-color: var(--color-noche);
+    --bs-btn-hover-bg: var(--color-texto);
+    --bs-btn-hover-border-color: var(--color-texto);
 }
 
-.navbar-admin .marca-logo::before,
-.navbar-admin .marca-logo::after {
-    mix-blend-mode: screen;
+@media (max-width: 1199.98px) {
+    .navbar-cliente .navbar-nav,
+    .navbar-admin .navbar-nav {
+        align-items: stretch;
+    }
 }
 
-.navbar-admin .marca-texto {
+/* Barra de administración: fondo ciruela con logo blanco */
+
+.navbar-admin .marca-texto,
+.navbar-admin .marca-texto .marca-match {
     color: #FFFFFF;
+    background: none;
 }
 
 .marca-suave {
-    color: rgba(255, 255, 255, 0.55);
-    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 600;
     font-size: 0.95rem;
 }
 
 .navbar-admin .nav-link.activo {
-    box-shadow: inset 0 -2px 0 var(--color-coral);
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 -3px 0 #FF6B95;
 }
 
-/* Botón claro sobre fondos oscuros */
+/* Botones sobre fondos de color */
+
 .btn-claro {
-    --bs-btn-bg: rgba(255, 255, 255, 0.1);
-    --bs-btn-border-color: rgba(255, 255, 255, 0.35);
+    --bs-btn-bg: rgba(255, 255, 255, 0.16);
+    --bs-btn-border-color: rgba(255, 255, 255, 0.55);
     --bs-btn-color: #FFFFFF;
     --bs-btn-hover-bg: #FFFFFF;
     --bs-btn-hover-border-color: #FFFFFF;
-    --bs-btn-hover-color: var(--color-noche);
+    --bs-btn-hover-color: var(--color-primario);
     --bs-btn-active-bg: #FFFFFF;
-    --bs-btn-active-color: var(--color-noche);
+    --bs-btn-active-color: var(--color-primario);
 }
 
 .btn-ayuda {
     --bs-btn-color: var(--color-texto-suave);
     --bs-btn-border-color: var(--color-borde);
-    --bs-btn-hover-bg: var(--color-fondo);
-    --bs-btn-hover-color: var(--color-noche);
+    --bs-btn-hover-bg: var(--color-primario-claro);
+    --bs-btn-hover-color: var(--color-primario);
     --bs-btn-hover-border-color: var(--color-borde);
-    padding: 0.3rem 0.8rem;
+    padding: 0.3rem 0.9rem;
     font-size: 0.82rem;
 }
 
-/* Inicio de sesión, registro y cambio de contraseña: marca a la izquierda, formulario a la derecha */
+/* Inicio de sesión, registro y cambio de contraseña: degradado a la izquierda, formulario a la derecha */
 
 #bodyLogin {
     min-height: 100vh;
-    background: var(--color-fondo);
+    background: var(--color-superficie);
 }
 
 #bodyLogin #contenedorPrincipal {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 0;
     padding: 0 !important;
     align-items: start;
     justify-items: stretch;
@@ -1888,10 +1932,7 @@ h1, h2, h3, h4, h5,
     grid-column: 1;
     grid-row: 1 / -1;
     align-self: stretch;
-    background:
-        radial-gradient(circle at 78% 22%, rgba(107, 92, 231, 0.55), transparent 42%),
-        radial-gradient(circle at 18% 88%, rgba(255, 92, 122, 0.45), transparent 46%),
-        var(--color-noche);
+    background: var(--degradado);
 }
 
 .marca-login,
@@ -1904,30 +1945,23 @@ h1, h2, h3, h4, h5,
 
 .marca-login {
     grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.4rem;
-    font-family: var(--fuente-titulo);
-    font-weight: 800;
-    font-size: clamp(2.8rem, 6vw, 5rem);
-    line-height: 0.95;
-    letter-spacing: -0.045em;
 }
 
-.marca-login .marca-logo::before,
-.marca-login .marca-logo::after {
-    mix-blend-mode: screen;
+.logo-login {
+    display: block;
+    width: clamp(200px, 24vw, 320px);
+    height: auto;
 }
 
 .slogan-login {
     grid-row: 3;
     max-width: 30ch;
-    margin-top: 1.2rem;
+    margin-top: 1.6rem;
     margin-bottom: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    font-weight: 500;
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.92);
 }
 
 #bodyLogin .contenedorFormulario {
@@ -1935,6 +1969,7 @@ h1, h2, h3, h4, h5,
     grid-row: 1 / -1;
     align-self: center;
     justify-self: center;
+    width: 100%;
     max-width: 440px;
     margin: 2.5rem 1.5rem;
     padding: 0;
@@ -1944,13 +1979,15 @@ h1, h2, h3, h4, h5,
 }
 
 .contenedorFormulario h1 {
-    color: var(--color-noche);
-    font-weight: 800;
-    font-size: 2rem;
+    color: var(--color-texto);
+    font-weight: 900;
+    font-size: 2.1rem;
 }
 
 #bodyLogin .form-control {
-    padding: 0.85rem 1rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-fondo);
 }
 
 @media (max-width: 860px) {
@@ -1967,19 +2004,18 @@ h1, h2, h3, h4, h5,
 
     .marca-login {
         grid-row: 1;
-        padding-top: 2.5rem;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.8rem;
-        font-size: 2.4rem;
+        padding-top: 2.2rem;
     }
 
-    .marca-login .marca-logo { --tam: 32px; }
+    .logo-login {
+        width: 190px;
+    }
 
     .slogan-login {
         grid-row: 2;
+        margin-top: 1rem;
         padding-bottom: 2.2rem;
-        font-size: 1rem;
+        font-size: 1.02rem;
     }
 
     #bodyLogin .contenedorFormulario {
@@ -1998,25 +2034,23 @@ h1, h2, h3, h4, h5,
     align-items: center;
     gap: 2rem;
     padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
-    background:
-        radial-gradient(circle at 85% 30%, rgba(107, 92, 231, 0.45), transparent 45%),
-        var(--color-noche);
+    background: var(--degradado);
     color: #FFFFFF;
 }
 
 .bienvenida h1 {
-    font-weight: 800;
-    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    font-weight: 900;
+    font-size: clamp(2.4rem, 5vw, 4rem);
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.03em;
     margin-bottom: 1rem;
 }
 
 .bienvenida p {
     max-width: 46ch;
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.92);
     margin-bottom: 1.8rem;
 }
 
@@ -2027,22 +2061,25 @@ h1, h2, h3, h4, h5,
     gap: 0.7rem;
 }
 
+/* En el degradado el botón principal es blanco con texto de color */
 .bienvenida .btn-primary {
-    --bs-btn-bg: var(--color-coral);
-    --bs-btn-border-color: var(--color-coral);
-    --bs-btn-color: var(--color-noche);
-    --bs-btn-hover-bg: #FFFFFF;
-    --bs-btn-hover-border-color: #FFFFFF;
-    --bs-btn-hover-color: var(--color-noche);
+    background-image: none;
+    background-color: #FFFFFF;
+    color: var(--color-primario);
+    box-shadow: 0 8px 22px rgba(42, 15, 61, 0.22);
 }
 
-/* Diagrama del match: el elemento con más presencia de la app */
+.bienvenida .btn-primary:hover {
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+}
+
+/* Diagrama del match: dos gustos que se cruzan */
 .bienvenida-venn {
     position: relative;
     width: min(100%, 380px);
     aspect-ratio: 1.55;
     justify-self: center;
-    isolation: isolate;
 }
 
 .venn-circulo {
@@ -2051,25 +2088,24 @@ h1, h2, h3, h4, h5,
     width: 64.5%;
     height: 100%;
     border-radius: 50%;
-    mix-blend-mode: screen;
+    background: rgba(255, 255, 255, 0.16);
+    border: 2px solid rgba(255, 255, 255, 0.6);
     display: flex;
     align-items: center;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.92);
+    color: #FFFFFF;
 }
 
 .venn-tu {
     left: 0;
     padding-left: 12%;
-    background: var(--color-coral);
 }
 
 .venn-otro {
     right: 0;
     justify-content: flex-end;
     padding-right: 12%;
-    background: var(--color-violeta);
 }
 
 .venn-centro {
@@ -2078,17 +2114,16 @@ h1, h2, h3, h4, h5,
     top: 50%;
     transform: translate(-50%, -50%);
     font-family: var(--fuente-titulo);
-    font-weight: 800;
-    font-size: 1.35rem;
-    color: var(--color-noche);
-    letter-spacing: -0.02em;
+    font-weight: 900;
+    font-size: 1.45rem;
+    color: #FFFFFF;
     z-index: 1;
 }
 
 .musica-cabecera h2 {
-    font-weight: 800;
-    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
-    color: var(--color-noche);
+    font-weight: 900;
+    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    color: var(--color-texto);
     margin-bottom: 0.3rem;
 }
 
@@ -2103,11 +2138,18 @@ h1, h2, h3, h4, h5,
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-    }
+/* Mensajes propios en los chats */
+
+.chat-fila.mía .chat-burbuja,
+.cc-propia .cc-burbuja {
+    background-image: var(--degradado-boton);
+    color: #FFFFFF;
+    border: 0;
+}
+
+.cc-btn-enviar {
+    background-image: var(--degradado-boton);
+    border-radius: 999px;
 }
 
 /* Pie de página */
@@ -2130,24 +2172,12 @@ h1, h2, h3, h4, h5,
 }
 
 #footerCliente strong {
-    color: var(--color-noche);
+    color: var(--color-texto);
 }
 
-.navbar-cliente .navbar-nav,
-.navbar-admin .navbar-nav {
-    align-items: center;
-}
-
-.navbar-cliente .nav-link,
-.navbar-admin .nav-link,
-.btn-cerrar-cliente,
-.btn-cerrar {
-    white-space: nowrap;
-}
-
-@media (max-width: 1199.98px) {
-    .navbar-cliente .navbar-nav,
-    .navbar-admin .navbar-nav {
-        align-items: stretch;
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
     }
 }

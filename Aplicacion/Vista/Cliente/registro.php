@@ -7,12 +7,13 @@
     <title>CitaMatch - Registro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" href="imagenes/favicon.png" type="image/png">
 </head>
 
 <body id="bodyLogin">
     <main>
         <div class="container-fluid min-vh-100 d-flex flex-column align-items-center justify-content-center p-4" id="contenedorPrincipal">
-            <div class="marca-login"><span class="marca-logo marca-logo-grande" aria-hidden="true"></span>CitaMatch</div>
+            <div class="marca-login"><img class="logo-login" src="imagenes/logo-blanco.png" alt="CitaMatch" width="320" height="198"></div>
             <p class="slogan-login">Cuéntanos tu sobrenombre y tu correo. Tus gustos harán el resto.</p>
 
             <div class="contenedorFormulario w-100">

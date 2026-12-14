@@ -17,8 +17,8 @@ $enlacesCliente = [
 <nav class="navbar navbar-expand-xl navbar-cliente sticky-top" id="navCliente">
     <div class="container-fluid px-xl-4">
         <a class="navbar-brand" href="index.php?vista=<?= $usuarioActivo ? 'cliente' : 'login' ?>">
-            <span class="marca-logo" aria-hidden="true"></span>
-            <span class="marca-texto">CitaMatch</span>
+            <img class="marca-logo" src="imagenes/logo-icono.png" alt="" width="38" height="38">
+            <span class="marca-texto">Cita<span class="marca-match">Match</span></span>
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú">

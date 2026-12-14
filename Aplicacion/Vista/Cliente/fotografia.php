@@ -16,6 +16,7 @@ $retoSeleccionadoId = (int) ($_GET['reto'] ?? 0);
     <title>CitaMatch - Club de Fotografía</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     <link rel="stylesheet" href="css/estilos.css">
+    <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <style>
         .foto-card {
             border-radius: var(--radio-tarjeta);
@@ -34,7 +35,7 @@ $retoSeleccionadoId = (int) ($_GET['reto'] ?? 0);
         .foto-img-container {
             width: 100%;
             height: 240px;
-            background-color: #222C3E;
+            background-color: var(--color-oscuro);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -124,7 +125,7 @@ $retoSeleccionadoId = (int) ($_GET['reto'] ?? 0);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #faf8fa;
+            background: var(--color-fondo);
             overflow: hidden;
             position: relative;
         }
