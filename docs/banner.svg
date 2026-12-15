@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-label="CitaMatch, app de citas en PHP y MySQL">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12040a"/><stop offset=".5" stop-color="#2e0812"/><stop offset="1" stop-color="#1a0508"/></linearGradient>
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-600" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe4e6"/><stop offset=".4" stop-color="#fb7185"/><stop offset=".7" stop-color="#fdba74"/><stop offset="1" stop-color="#ffe4e6"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1100 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fda4af"/><stop offset=".45" stop-color="#e11d48"/><stop offset="1" stop-color="#3b0a14"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#e11d48" stop-opacity=".4"/><stop offset="1" stop-color="#e11d48" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f97316" stop-opacity="0"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48" stop-opacity="0"/></linearGradient>
+    <filter id="shadow" x="-10%" y="-40%" width="120%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="b"/>
+      <feOffset in="b" dx="0" dy="4" result="o"/>
+      <feFlood flood-color="#000000" flood-opacity=".75"/>
+      <feComposite in2="o" operator="in" result="s"/>
+      <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect x="6" y="6" width="908" height="328" rx="26"/></clipPath>
+  </defs>
+  <style>
+    .serif{font-family:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif}
+    .sans{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+    .in{opacity:0;animation:in .9s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+    .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 1.4s .8s ease forwards}
+    @keyframes draw{to{stroke-dashoffset:0}}
+  </style>
+  <rect x="6" y="6" width="908" height="328" rx="26" fill="url(#bg)"/>
+  <g clip-path="url(#frame)">
+    <ellipse cx="460" cy="170" rx="380" ry="130" fill="url(#glow)"><animate attributeName="ry" values="115;145;115" dur="6s" repeatCount="indefinite"/></ellipse>
+    <path d="M-230,316 q57.5,-6 115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0" fill="none" stroke="#fb7185" stroke-opacity="0.4" stroke-width="1.2"><animateTransform attributeName="transform" type="translate" from="0 0" to="230 0" dur="9s" repeatCount="indefinite"/></path><path d="M-230,323 q57.5,-5 115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0" fill="none" stroke="#f97316" stroke-opacity="0.3" stroke-width="1"><animateTransform attributeName="transform" type="translate" from="0 0" to="230 0" dur="13s" repeatCount="indefinite"/></path><path d="M-230,329 q57.5,-6 115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0 t115,0" fill="none" stroke="#fecdd3" stroke-opacity="0.18" stroke-width="1"><animateTransform attributeName="transform" type="translate" from="0 0" to="230 0" dur="17s" repeatCount="indefinite"/></path>
+  </g>
+  <rect x="6.5" y="6.5" width="907" height="327" rx="26" fill="none" stroke="#fb7185" stroke-opacity=".3"/>
+  <g fill="none" stroke="#fb7185" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"><path d="M22,46 V24 Q22,22 24,22 H46"/><path d="M874,22 H896 Q898,22 898,24 V46"/><path d="M22,294 V316 Q22,318 24,318 H46"/><path d="M898,294 V316 Q898,318 896,318 H874"/></g>
+  <g fill="none" stroke="#fda4af" stroke-opacity=".4" stroke-linecap="round"><g transform="translate(100 60)"><path d="M-4,0 H4 M0,-4 V4"/></g><g transform="translate(820 60)"><path d="M-4,0 H4 M0,-4 V4"/></g><g transform="translate(100 280)"><path d="M-4,0 H4 M0,-4 V4"/></g><g transform="translate(820 280)"><path d="M-4,0 H4 M0,-4 V4"/></g></g>
+  <circle cx="34" cy="36" r="1" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.7s" begin="-1.3s" repeatCount="indefinite"/></circle><circle cx="72" cy="22" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="-3.1s" repeatCount="indefinite"/></circle><circle cx="886" cy="34" r="1.3" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="-4.2s" repeatCount="indefinite"/></circle><circle cx="850" cy="20" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.4s" begin="-2.9s" repeatCount="indefinite"/></circle><circle cx="30" cy="300" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.1s" begin="-1.7s" repeatCount="indefinite"/></circle><circle cx="70" cy="316" r="1" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="4.6s" begin="-5.0s" repeatCount="indefinite"/></circle><circle cx="890" cy="304" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="4.2s" begin="-3.5s" repeatCount="indefinite"/></circle><circle cx="846" cy="318" r="1.3" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="4.9s" begin="-4.5s" repeatCount="indefinite"/></circle><circle cx="18" cy="170" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="2.8s" begin="-3.3s" repeatCount="indefinite"/></circle><circle cx="902" cy="170" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="4.6s" begin="-2.9s" repeatCount="indefinite"/></circle><circle cx="150" cy="14" r="1.3" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="2.8s" begin="-2.4s" repeatCount="indefinite"/></circle><circle cx="770" cy="326" r="1.6" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="5.0s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="300" cy="328" r="1" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.5s" begin="-0.8s" repeatCount="indefinite"/></circle><circle cx="620" cy="12" r="1.3" fill="#fecdd3"><animate attributeName="opacity" values=".1;.9;.1" dur="3.6s" begin="-2.1s" repeatCount="indefinite"/></circle>
+  <g fill="none" stroke="#fda4af" stroke-opacity=".28">
+    <ellipse cx="460" cy="170" rx="410" ry="128"/><ellipse cx="460" cy="170" rx="428" ry="140" stroke-dasharray="3 7"/><ellipse cx="460" cy="170" rx="446" ry="152"/>
+  </g>
+<g><animateMotion dur="34s" begin="0s" repeatCount="indefinite" path="M870,170 a410,128 0 1,1 -820,0 a410,128 0 1,1 820,0"/><rect x="-28.0" y="-11" width="56" height="22" rx="11" fill="#14070b" stroke="#fb7185" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="700">MySQL</text></g>
+<g><animateMotion dur="34s" begin="-17s" repeatCount="indefinite" path="M870,170 a410,128 0 1,1 -820,0 a410,128 0 1,1 820,0"/><rect x="-20.0" y="-11" width="40" height="22" rx="11" fill="#14070b" stroke="#fda4af" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fda4af" font-size="11" font-weight="700">MVC</text></g>
+<g><animateMotion dur="58s" begin="0s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M888,170 a428,140 0 1,1 -856,0 a428,140 0 1,1 856,0"/><rect x="-20.0" y="-11" width="40" height="22" rx="11" fill="#14070b" stroke="#fdba74" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fdba74" font-size="11" font-weight="700">PHP</text></g>
+<g><animateMotion dur="58s" begin="-19.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M888,170 a428,140 0 1,1 -856,0 a428,140 0 1,1 856,0"/><rect x="-16.0" y="-11" width="32" height="22" rx="11" fill="#14070b" stroke="#fde047" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700">JS</text></g>
+<g><animateMotion dur="58s" begin="-38.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M888,170 a428,140 0 1,1 -856,0 a428,140 0 1,1 856,0"/><rect x="-44.0" y="-11" width="88" height="22" rx="11" fill="#14070b" stroke="#f87171" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">Bootstrap</text></g>
+<g><animateMotion dur="76s" begin="0s" repeatCount="indefinite" path="M906,170 a446,152 0 1,1 -892,0 a446,152 0 1,1 892,0"/><rect x="-32.0" y="-11" width="64" height="22" rx="11" fill="#14070b" stroke="#fb923c" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fb923c" font-size="11" font-weight="700">Face++</text></g>
+<g><animateMotion dur="76s" begin="-25.3s" repeatCount="indefinite" path="M906,170 a446,152 0 1,1 -892,0 a446,152 0 1,1 892,0"/><rect x="-28.0" y="-11" width="56" height="22" rx="11" fill="#14070b" stroke="#fecdd3" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fecdd3" font-size="11" font-weight="700">Brevo</text></g>
+<g><animateMotion dur="76s" begin="-50.6s" repeatCount="indefinite" path="M906,170 a446,152 0 1,1 -892,0 a446,152 0 1,1 892,0"/><rect x="-20.0" y="-11" width="40" height="22" rx="11" fill="#14070b" stroke="#fcd34d" stroke-opacity=".85"/><text class="sans" x="0" y="4" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="700">SQL</text></g>
+<g><animateMotion dur="58s" begin="-10s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M888,170 a428,140 0 1,1 -856,0 a428,140 0 1,1 856,0"/><circle r="22" fill="#e11d48" opacity=".28"><animate attributeName="r" values="19;26;19" dur="4s" repeatCount="indefinite"/></circle><circle r="15" fill="url(#planet)"/><circle r="15" fill="none" stroke="#fecdd3" stroke-opacity=".6"/></g>
+<g><animateMotion dur="26s" begin="-6s" repeatCount="indefinite" path="M870,170 a410,128 0 1,1 -820,0 a410,128 0 1,1 820,0"/><circle r="6" fill="#fecdd3"/><circle r="6" fill="none" stroke="#fb7185"/></g>
+  <g class="in sans" style="animation-delay:.2s"><text x="460" y="110" text-anchor="middle" fill="#fdba74" font-size="12" font-weight="700" letter-spacing="6">PROYECTO</text></g>
+  <g class="in" style="animation-delay:.45s"><g filter="url(#shadow)">
+    <text class="serif" x="460" y="152" text-anchor="middle" fill="url(#shine)" font-size="52" font-weight="700">Cita<tspan font-style="italic" font-weight="400">Match</tspan></text>
+  </g></g>
+  <path class="draw" d="M340 168 H580" stroke="url(#rule)" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <g class="in" style="animation-delay:1.1s"><rect x="456" y="164" width="8" height="8" transform="rotate(45 460 168)" fill="#fb7185"/></g>
+  <g class="in sans" style="animation-delay:1.2s" text-anchor="middle">
+    <text x="460" y="194" fill="#ffe4e6" font-size="17" font-weight="600">App de citas por gustos en común</text>
+    <text x="460" y="214" fill="#fda4af" font-size="13.5">Música, comida y deporte convertidos en estadísticas SQL</text>
+  </g>
+  <g class="in sans" style="animation-delay:1.7s">
+    <text x="460" y="240" text-anchor="middle" fill="#fecdd3" font-size="10.5" font-weight="700" letter-spacing="1.6">PHP · MVC<tspan dx="12" fill="#fb7185">/</tspan><tspan dx="12">MYSQL · MARIADB</tspan><tspan dx="12" fill="#fb7185">/</tspan><tspan dx="12">APIS EXTERNAS</tspan></text>
+  </g>
+</svg>

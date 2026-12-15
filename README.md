@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="CitaMatch, app de citas en PHP y MySQL" width="100%" />
+</p>
+
 # CitaMatch
 
 App de citas en PHP (MVC) con MySQL/MariaDB. Recopila la actividad de los usuarios (música, comida, deporte, mensajes) y la convierte en información con estadísticas en SQL; las tareas especializadas se delegan a APIs externas.
