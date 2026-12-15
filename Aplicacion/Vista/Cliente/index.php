@@ -28,11 +28,10 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
         <section class="bienvenida">
             <div class="bienvenida-texto">
                 <h1>Hola, <?= htmlspecialchars($usuarioActivo) ?></h1>
-                <p>Tus gustos te conectan con otras personas. Empieza por quienes ya tienen algo en común contigo.</p>
+                <p>Tus gustos te conectan con otras personas. Escucha, elige y conversa: CitaMatch encuentra a quienes ya tienen algo en común contigo.</p>
                 <div class="bienvenida-acciones">
                     <a class="btn btn-primary btn-lg" href="index.php?vista=chat">Ver personas afines</a>
-                    <a class="btn btn-claro" href="index.php?vista=descubrircomida">Descubrir comida</a>
-                    <a class="btn btn-claro" href="index.php?vista=descubrirdeporte">Descubrir deporte</a>
+                    <a class="btn btn-claro" href="index.php?vista=musica">Escuchar música</a>
                 </div>
             </div>
             <div class="bienvenida-venn" aria-hidden="true">
@@ -42,67 +41,55 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
             </div>
         </section>
 
-        <section class="musica-seccion" id="seccionMusica">
-            <div class="musica-cabecera">
-                <h2>La banda sonora de tu próxima cita</h2>
-                <p>Elige un género y escucha. Lo que reproduces también cuenta para encontrar afinidades.</p>
-            </div>
+        <section class="inicio-seccion">
+            <h2 class="inicio-titulo revelar">Así funciona</h2>
+            <ol class="pasos">
+                <li class="paso revelar">
+                    <span class="paso-numero">1</span>
+                    <h3>Cuéntanos qué te gusta</h3>
+                    <p>Escucha canciones y desliza en Comida y Deporte. Cada elección dibuja tu perfil de gustos.</p>
+                </li>
+                <li class="paso revelar">
+                    <span class="paso-numero">2</span>
+                    <h3>Encontramos coincidencias</h3>
+                    <p>Comparamos tu perfil con el de otras personas y te mostramos con quién tienes más en común.</p>
+                </li>
+                <li class="paso revelar">
+                    <span class="paso-numero">3</span>
+                    <h3>Empieza a conversar</h3>
+                    <p>Escribe a quien te llame la atención, únete a comunidades o acepta invitaciones a grupos.</p>
+                </li>
+            </ol>
+        </section>
 
-            <div id="contenedorGeneros" class="grid-generos">
-            </div>
-
-            <div id="contenedorPlaylist" style="display:none;">
-                <button id="btnVolverGeneros" class="btn btn-sm btn-outline-secondary mb-3" onclick="volverGeneros()">← Volver a géneros</button>
-                <h4 id="tituloPlaylist" class="mb-3"></h4>
-                <div class="carrusel-canciones" id="carruselCanciones">
-                </div>
+        <section class="inicio-seccion">
+            <h2 class="inicio-titulo revelar">Todo lo que puedes hacer</h2>
+            <div class="modulos">
+<?php
+$modulos = [
+    ['musica', '🎧', 'Música', 'Busca entre todas las canciones y escúchalas mientras chateas en vivo con quien escucha lo mismo.'],
+    ['chat', '💬', 'Personas afines', 'Mira quién comparte tus gustos de música, comida y deporte, y háblale directamente.'],
+    ['descubrircomida', '🍔', 'Comida', 'Desliza a la derecha lo que se te antoja y a la izquierda lo que no.'],
+    ['descubrirdeporte', '⚽', 'Deporte', 'Desliza entre disciplinas y actividades para mostrar cómo te mueves.'],
+    ['comunidades', '🌐', 'Comunidades', 'Salas abiertas por tema (música, comida y deporte) para conversar con todos.'],
+    ['grupos', '👥', 'Grupos', 'Cuando dos o más personas aceptan una afinidad, se crea un grupo para hablar juntos.'],
+    ['fotografia', '📸', 'Retos de foto', 'Propón retos, sube tus fotos y vota con estrellas las de los demás.'],
+    ['notificaciones', '🔔', 'Notificaciones', 'Revisa las afinidades nuevas y las invitaciones a retos que te esperan.'],
+];
+foreach ($modulos as [$vista, $icono, $titulo, $texto]): ?>
+                <a class="modulo revelar" href="index.php?vista=<?= $vista ?>">
+                    <span class="modulo-icono" aria-hidden="true"><?= $icono ?></span>
+                    <h3><?= $titulo ?></h3>
+                    <p><?= $texto ?></p>
+                    <span class="modulo-ir">Abrir</span>
+                </a>
+<?php endforeach; ?>
             </div>
         </section>
     </main>
 
     <?php include APP_PATH . '/Vista/Componentes/footer.php'; ?>
 
-    <!-- Modal reproductor + chat en vivo -->
-    <div class="modal fade" id="modalReproductor" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content modal-reproductor">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title" id="tituloCancionModal">Reproduciendo</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" id="btnCerrarModal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="row g-3">
-                        <div class="col-12 col-md-7">
-                            <div id="reproductorYoutube"></div>
-                        </div>
-                        <div class="col-12 col-md-5 d-flex flex-column">
-                            <div class="cc-panel flex-grow-1 d-flex flex-column">
-                                <div class="cc-cabecera">
-                                    <span class="cc-icono">💬</span> Chat en vivo
-                                </div>
-                                <div id="ccMensajes" class="cc-mensajes flex-grow-1"></div>
-                                <div id="ccEstado" class="cc-estado"></div>
-                                <div class="cc-form">
-                                    <input type="text" id="ccTexto" class="cc-input" placeholder="Escribe algo…" maxlength="300" autocomplete="off">
-                                    <button type="button" id="ccBtnEnviar" class="cc-btn-enviar">Enviar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        window.CC_CONFIG = {
-            perfilId: <?= (int) ($_SESSION['perfil']['tbperfilid'] ?? 0) ?>
-        };
-    </script>
-    <script src="https://www.youtube.com/iframe_api"></script>
-    <script src="js/formato.js"></script>
-    <script src="js/reproductor.js"></script>
-    <script src="js/cancionchat.js"></script>
     <script src="js/ubicacionauto.js"></script>
 
 </body>

@@ -22,21 +22,6 @@ function extraerVideoId(url) {
     return match ? match[1] : null;
 }
 
-function crearTarjetaCancion(c) {
-    const videoId = extraerVideoId(c.tbcancionurl);
-    if (!videoId) return null;
-
-    const div = document.createElement('div');
-    div.className = 'tarjeta-cancion';
-    div.innerHTML = `
-        <img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="${c.tbcancionnombre}">
-        <div class="titulo-cancion">${c.tbcancionnombre}</div>
-        <div class="artista-cancion">${c.tbcancionartista}</div>
-    `;
-    div.onclick = () => reproducirCancion(c, videoId);
-    return div;
-}
-
 const ICONOS_GENERO = {
     1: '🎵', 2: '🎸', 3: '💃', 4: '🥁', 5: '🎧',
     6: '🎷', 7: '🎙️', 8: '🎤', 9: '💎', 10: '🎼',
@@ -49,55 +34,118 @@ const PALETA_ACENTOS = [
     '#FDCB6E', '#27AE60', '#8E44AD', '#2D9CDB', '#E74C3C'
 ];
 
-function cargarGeneros() {
-    peticion('apicancion.php?accion=getGenerosConConteo')
-        .then(res => {
-            if (!res.exito) return;
+const musica = { canciones: [], generos: {}, genero: 0, texto: '' };
 
-            const contenedor = document.getElementById('contenedorGeneros');
-            contenedor.innerHTML = '';
-
-            res.data.forEach(g => {
-                const div = document.createElement('div');
-                div.className = 'tarjeta-genero';
-                div.style.setProperty('--acento', PALETA_ACENTOS[(g.tbgeneroid - 1) % PALETA_ACENTOS.length]);
-                div.innerHTML = `
-                    <div class="icono-genero">${ICONOS_GENERO[g.tbgeneroid] || '🎵'}</div>
-                    <div class="nombre-genero">${g.tbgeneronombre}</div>
-                    <div class="conteo-canciones">${g.total} canción${g.total == 1 ? '' : 'es'}</div>
-                `;
-                div.onclick = () => cargarPlaylistGenero(g.tbgeneroid, g.tbgeneronombre);
-                contenedor.appendChild(div);
-            });
-        });
+function acentoGenero(id) {
+    return PALETA_ACENTOS[(id - 1) % PALETA_ACENTOS.length];
 }
 
-function cargarPlaylistGenero(tbgeneroid, nombreGenero) {
-    peticion(`apicancion.php?accion=getPlaylistPorGenero&tbgeneroid=${tbgeneroid}`)
-        .then(res => {
-            if (!res.exito) return;
-
-            document.getElementById('contenedorGeneros').style.display = 'none';
-            document.getElementById('contenedorPlaylist').style.display = 'block';
-            document.getElementById('tituloPlaylist').textContent = nombreGenero;
-
-            const carrusel = document.getElementById('carruselCanciones');
-            carrusel.innerHTML = '';
-
-            res.data.forEach(c => {
-                const tarjeta = crearTarjetaCancion(c);
-                if (tarjeta) carrusel.appendChild(tarjeta);
-            });
-        });
+// Sin tildes ni mayúsculas, para que "cancion" encuentre "Canción"
+function normalizar(t) {
+    return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-function volverGeneros() {
-    document.getElementById('contenedorPlaylist').style.display = 'none';
-    document.getElementById('contenedorGeneros').style.display = '';
+function crearTarjetaCancion(c) {
+    const videoId = extraerVideoId(c.tbcancionurl);
+    if (!videoId) return null;
+    const genero = musica.generos[c.tbgeneroid] || '';
+
+    const div = document.createElement('button');
+    div.type = 'button';
+    div.className = 'tarjeta-cancion';
+    div.dataset.cancion = c.tbcancionid;
+    div.style.setProperty('--acento', acentoGenero(c.tbgeneroid));
+    div.innerHTML = `
+        <span class="portada"><img loading="lazy" alt=""><span class="boton-play" aria-hidden="true"></span><span class="ecualizador" aria-hidden="true"><i></i><i></i><i></i></span></span>
+        <span class="titulo-cancion"></span>
+        <span class="artista-cancion"></span>
+        <span class="etiqueta-genero"></span>
+    `;
+    div.querySelector('img').src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+    div.querySelector('.titulo-cancion').textContent = c.tbcancionnombre;
+    div.querySelector('.artista-cancion').textContent = c.tbcancionartista;
+    div.querySelector('.etiqueta-genero').textContent = `${ICONOS_GENERO[c.tbgeneroid] || '🎵'} ${genero}`;
+    div.onclick = () => reproducirCancion(c, videoId);
+    return div;
+}
+
+function cargarMusica() {
+    Promise.all([
+        peticion('apicancion.php?accion=getGenerosConConteo'),
+        peticion('apicancion.php?accion=getCanciones')
+    ]).then(([gen, can]) => {
+        if (!gen.exito || !can.exito) return;
+        gen.data.forEach(g => { musica.generos[g.tbgeneroid] = g.tbgeneronombre; });
+        musica.canciones = can.data;
+        pintarFiltros(gen.data);
+        pintarCanciones();
+    });
+
+    document.getElementById('buscarCancion').addEventListener('input', e => {
+        musica.texto = normalizar(e.target.value.trim());
+        pintarCanciones();
+    });
+}
+
+function pintarFiltros(generos) {
+    const cont = document.getElementById('filtroGeneros');
+    const todos = [{ tbgeneroid: 0, tbgeneronombre: 'Todas', total: musica.canciones.length }].concat(generos);
+    cont.innerHTML = '';
+    todos.forEach(g => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip-genero' + (g.tbgeneroid === musica.genero ? ' activo' : '');
+        b.setAttribute('aria-pressed', g.tbgeneroid === musica.genero);
+        if (g.tbgeneroid) b.style.setProperty('--acento', acentoGenero(g.tbgeneroid));
+        b.textContent = (g.tbgeneroid ? (ICONOS_GENERO[g.tbgeneroid] || '🎵') + ' ' : '') + g.tbgeneronombre;
+        b.onclick = () => {
+            musica.genero = g.tbgeneroid;
+            cont.querySelectorAll('.chip-genero').forEach(x => {
+                x.classList.toggle('activo', x === b);
+                x.setAttribute('aria-pressed', x === b);
+            });
+            pintarCanciones();
+        };
+        cont.appendChild(b);
+    });
+}
+
+function pintarCanciones() {
+    const lista = document.getElementById('listaCanciones');
+    const visibles = musica.canciones.filter(c => {
+        if (musica.genero && c.tbgeneroid != musica.genero) return false;
+        if (!musica.texto) return true;
+        return normalizar(c.tbcancionnombre + ' ' + c.tbcancionartista + ' ' + (musica.generos[c.tbgeneroid] || '')).includes(musica.texto);
+    });
+
+    lista.innerHTML = '';
+    visibles.forEach(c => {
+        const t = crearTarjetaCancion(c);
+        if (t) {
+            t.classList.toggle('sonando', c.tbcancionid == cancionActualId);
+            lista.appendChild(t);
+        }
+    });
+
+    document.getElementById('conteoCanciones').textContent =
+        visibles.length ? `${visibles.length} canción${visibles.length === 1 ? '' : 'es'}` : '';
+
+    if (!visibles.length) {
+        const vacio = document.createElement('div');
+        vacio.className = 'musica-vacia';
+        vacio.innerHTML = '<p>No hay canciones que coincidan con tu búsqueda.</p><button type="button" class="btn btn-claro">Ver todas las canciones</button>';
+        vacio.querySelector('button').onclick = () => {
+            document.getElementById('buscarCancion').value = '';
+            musica.texto = '';
+            document.querySelector('.chip-genero').click();
+        };
+        lista.appendChild(vacio);
+    }
 }
 
 function reproducirCancion(cancion, videoId) {
     detenerTracking();
+    document.querySelectorAll('.tarjeta-cancion').forEach(t => t.classList.toggle('sonando', t.dataset.cancion == cancion.tbcancionid));
 
     cancionActualId = cancion.tbcancionid;
     segundosAcumuladosSesion = 0;
@@ -194,10 +242,12 @@ function enviarTiempo(segundos) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    cargarGeneros();
+    cargarMusica();
 
     document.getElementById('modalReproductor').addEventListener('hidden.bs.modal', () => {
         detenerTracking();
+        cancionActualId = null;
+        document.querySelectorAll('.tarjeta-cancion.sonando').forEach(t => t.classList.remove('sonando'));
         if (player && player.stopVideo) {
             player.stopVideo();
         }

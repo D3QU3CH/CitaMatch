@@ -3,7 +3,7 @@
 // Si el sistema pide reducir el movimiento, no se anima nada.
 (function () {
     var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var CON_ONDA = '.btn, .tarjeta-genero, .tarjeta-cancion, .usuario-pill, .chat-conversacion-boton';
+    var CON_ONDA = '.btn, .tarjeta-genero, .tarjeta-cancion, .chip-genero, .modulo, .usuario-pill, .chat-conversacion-boton';
     var COLORES = ['#FF512F', '#DD2476', '#B81E78', '#7A1FA2'];
     var CLAVE_PILDORA = 'citamatch-pildora';
 
@@ -92,7 +92,28 @@
         }).observe(document.querySelector('main, .contenedor-panel') || document.body,{ childList: true, subtree: true });
     });
 
-    ['click', 'submit', 'change'].forEach(function (tipo) {
+    // Lo marcado con .revelar aparece al entrar en pantalla, en cascada si llegan varios a la vez
+    document.addEventListener('DOMContentLoaded', function () {
+        var pendientes = document.querySelectorAll('.revelar');
+        if (!('IntersectionObserver' in window)) {
+            pendientes.forEach(function (el) { el.classList.add('visible'); });
+            return;
+        }
+        var io = new IntersectionObserver(function (entradas) {
+            var i = 0;
+            entradas.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.style.transitionDelay = (i++ * 70) + 'ms';
+                e.target.classList.add('visible');
+                io.unobserve(e.target);
+                // Al terminar, devolverle sus propias transiciones (las del hover)
+                setTimeout(function (el) { el.classList.remove('revelar'); el.style.transitionDelay = ''; }, 700 + i * 70, e.target);
+            });
+        }, { threshold: 0.15 });
+        pendientes.forEach(function (el) { io.observe(el); });
+    });
+
+    ['click', 'submit', 'change', 'input'].forEach(function (tipo) {
         document.addEventListener(tipo, function () { permitir(1500); }, true);
     });
 

@@ -34,7 +34,7 @@ $vistasPublicas = ['login', 'registro', 'ayudapublica'];
 $vistasAdmin = ['perfiles', 'perfilaccesos', 'perfilreproducciones', 'canciones', 'generos', 'perfilado', 'eventos', 'analisisdiscurso', 'comidas', 'deportes'];
 
 // Vistas exclusivas de cliente
-$vistasCliente = ['cliente', 'perfil', 'miperfil', 'cambiarContra', 'descubrircomida', 'descubrirdeporte', 'chat', 'comunidades', 'notificaciones', 'grupos', 'fotografia', 'ayuda'];
+$vistasCliente = ['cliente', 'musica', 'perfil', 'miperfil', 'cambiarContra', 'descubrircomida', 'descubrirdeporte', 'chat', 'comunidades', 'notificaciones', 'grupos', 'fotografia', 'ayuda'];
 
 if (!in_array($vista, $vistasPublicas, true)) {
 
@@ -84,6 +84,9 @@ switch ($vista) {
         break;
     case 'cliente':
         require_once APP_PATH . '/Vista/Cliente/index.php';
+        break;
+    case 'musica':
+        require_once APP_PATH . '/Vista/Cliente/musica.php';
         break;
     case 'perfil':
         require_once APP_PATH . '/Vista/Cliente/perfil.php';
