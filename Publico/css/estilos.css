@@ -256,7 +256,6 @@ body {
 }
 
 
-
 .navbar-cliente .nav-link {
     color: var(--color-texto-suave);
     font-weight: 500;
@@ -303,9 +302,6 @@ body {
     padding-top: 0;
     padding-bottom: 0;
 }
-
-
-
 
 
 .navbar-admin .nav-link {
@@ -418,8 +414,6 @@ body {
 /*  Footers  */
 
 
-
-
 #footerAdmin {
     min-height: 56px;
     display: flex;
@@ -473,7 +467,6 @@ body {
 /*  Login / Registro  */
 
 
-
 #bodyLogin main,
 #bodyLogin > div {
     position: relative;
@@ -488,28 +481,11 @@ body {
 }
 
 
-
-
 /*  Página cliente  */
 
 .cuerpoCliente main {
     flex: 1 0 auto;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 .tarjeta-genero {
@@ -984,8 +960,6 @@ body {
 
 /*  Responsive  */
 
-@media (max-width: 1199.98px) {
-}
 
 @media (max-width: 991.98px) {
     #contenedorPPerfil {
@@ -1011,7 +985,6 @@ body {
 }
 
 @media (max-width: 575.98px) {
-
 
 
     .tarjeta-genero {
@@ -1951,111 +1924,6 @@ h1, h2, h3, h4, h5,
     }
 }
 
-/* Inicio */
-
-.bienvenida {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 2rem;
-    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 4rem);
-    background: var(--degradado);
-    color: #FFFFFF;
-}
-
-.bienvenida h1 {
-    font-weight: 900;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
-    margin-bottom: 1rem;
-}
-
-.bienvenida p {
-    max-width: 46ch;
-    font-size: 1.12rem;
-    line-height: 1.55;
-    color: rgba(255, 255, 255, 0.92);
-    margin-bottom: 1.8rem;
-}
-
-.bienvenida-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem;
-}
-
-/* En el degradado el botón principal es blanco con texto de color */
-.bienvenida .btn-primary {
-    background-image: none;
-    background-color: #FFFFFF;
-    color: var(--color-primario);
-    box-shadow: 0 8px 22px rgba(42, 15, 61, 0.22);
-}
-
-.bienvenida .btn-primary:hover {
-    background-color: var(--color-primario-claro);
-    color: var(--color-primario-oscuro);
-}
-
-/* Diagrama del match: dos gustos que se cruzan */
-.bienvenida-venn {
-    position: relative;
-    width: min(100%, 380px);
-    aspect-ratio: 1.55;
-    justify-self: center;
-}
-
-.venn-circulo {
-    position: absolute;
-    top: 0;
-    width: 64.5%;
-    height: 100%;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.16);
-    border: 2px solid rgba(255, 255, 255, 0.6);
-    display: flex;
-    align-items: center;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #FFFFFF;
-}
-
-.venn-tu {
-    left: 0;
-    padding-left: 12%;
-}
-
-.venn-otro {
-    right: 0;
-    justify-content: flex-end;
-    padding-right: 12%;
-}
-
-.venn-centro {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-family: var(--fuente-titulo);
-    font-weight: 900;
-    font-size: 1.45rem;
-    color: #FFFFFF;
-    z-index: 1;
-}
-
-
-@media (max-width: 860px) {
-    .bienvenida {
-        grid-template-columns: 1fr;
-    }
-
-    .bienvenida-venn {
-        width: min(100%, 300px);
-        justify-self: start;
-    }
-}
 
 /* Mensajes propios en los chats */
 
@@ -2227,30 +2095,6 @@ body.saliendo footer {
     60% { transform: scale(1.1); }
 }
 
-/* Inicio: los dos círculos se juntan y aparece el match */
-.venn-tu {
-    animation: venn-izquierda 900ms cubic-bezier(0.2, 0.9, 0.2, 1) 150ms both;
-}
-
-.venn-otro {
-    animation: venn-derecha 900ms cubic-bezier(0.2, 0.9, 0.2, 1) 150ms both;
-}
-
-.venn-centro {
-    animation: match-aparece 600ms cubic-bezier(0.34, 1.6, 0.5, 1) 950ms both;
-}
-
-@keyframes venn-izquierda {
-    from { opacity: 0; transform: translateX(-40%); }
-}
-
-@keyframes venn-derecha {
-    from { opacity: 0; transform: translateX(40%); }
-}
-
-@keyframes match-aparece {
-    from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
-}
 
 /* Las tarjetas de géneros aparecen una tras otra */
 .tarjeta-genero {
@@ -2611,189 +2455,9 @@ main .card:hover {
 }
 
 /* ================================================================
-   Inicio: pasos y módulos
+   Inicio: carátulas en movimiento y recorrido por secciones
    ================================================================ */
 
-/* El degradado del héroe se mueve muy despacio */
-.bienvenida {
-    background-size: 160% 160%;
-    animation: degradado-vivo 14s ease-in-out infinite alternate;
-}
-
-@keyframes degradado-vivo {
-    from { background-position: 0% 30%; }
-    to { background-position: 100% 70%; }
-}
-
-.inicio-seccion {
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: clamp(2.2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) 0;
-}
-
-.inicio-seccion:last-child {
-    padding-bottom: 3.5rem;
-}
-
-.inicio-titulo {
-    font-weight: 900;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    letter-spacing: -0.02em;
-    margin-bottom: 1.4rem;
-}
-
-.pasos {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    counter-reset: none;
-}
-
-.paso {
-    position: relative;
-}
-
-.paso-numero {
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    margin-bottom: 0.8rem;
-    border-radius: 50%;
-    background-image: var(--degradado-boton);
-    color: #FFFFFF;
-    font-family: var(--fuente-titulo);
-    font-weight: 900;
-    font-size: 1.15rem;
-}
-
-/* Línea que une los pasos y se dibuja al aparecer */
-.paso:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    top: 1.3rem;
-    left: 3.4rem;
-    right: -0.8rem;
-    height: 2px;
-    background: linear-gradient(90deg, #DD2476, transparent);
-    transform-origin: left;
-    transform: scaleX(0);
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s;
-}
-
-.paso.visible::after {
-    transform: scaleX(1);
-}
-
-.paso h3 {
-    font-size: 1.12rem;
-    font-weight: 800;
-    margin-bottom: 0.35rem;
-}
-
-.paso p {
-    color: var(--color-texto-suave);
-    margin: 0;
-    max-width: 38ch;
-}
-
-.modulos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.1rem;
-}
-
-.modulo {
-    display: flex;
-    flex-direction: column;
-    padding: 1.3rem 1.3rem 1.1rem;
-    border-radius: var(--radio-tarjeta);
-    background: var(--color-superficie);
-    border: 1px solid var(--color-borde);
-    box-shadow: var(--sombra-tarjeta);
-    color: inherit;
-    text-decoration: none;
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.modulo:hover,
-.modulo:focus-visible {
-    transform: translateY(-5px);
-    border-color: rgba(221, 36, 118, 0.35);
-    box-shadow: 0 16px 32px rgba(122, 31, 162, 0.16);
-    color: inherit;
-}
-
-.modulo-icono {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 0.8rem;
-    border-radius: 14px;
-    background: #FFE9F2;
-    font-size: 1.6rem;
-    line-height: 1;
-}
-
-.modulo:hover .modulo-icono {
-    animation: icono-salta 600ms cubic-bezier(0.34, 1.6, 0.5, 1);
-}
-
-@keyframes icono-salta {
-    30% { transform: translateY(-6px) rotate(-10deg) scale(1.1); }
-    60% { transform: translateY(0) rotate(6deg); }
-}
-
-.modulo h3 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin-bottom: 0.3rem;
-}
-
-.modulo p {
-    flex: 1;
-    font-size: 0.92rem;
-    color: var(--color-texto-suave);
-    margin-bottom: 0.9rem;
-}
-
-.modulo-ir {
-    align-self: flex-start;
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--color-primario);
-}
-
-.modulo-ir::after {
-    content: "";
-    display: inline-block;
-    width: 0.45em;
-    height: 0.45em;
-    margin-left: 0.4em;
-    border-top: 2px solid currentColor;
-    border-right: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-1px);
-    transition: margin-left 0.25s ease;
-}
-
-.modulo:hover .modulo-ir::after {
-    margin-left: 0.8em;
-}
-
-@media (max-width: 767.98px) {
-    .pasos {
-        grid-template-columns: 1fr;
-    }
-
-    .paso:not(:last-child)::after {
-        display: none;
-    }
-}
 
 /* Aparece al llegar con el scroll (lo activa js/animaciones.js) */
 .revelar {
@@ -2853,8 +2517,207 @@ main .card:hover {
     background: #FFFFFF;
 }
 
-/* Íconos de Bootstrap Icons dentro de los módulos y comunidades */
-.modulo-icono .bi {
-    font-size: 1.45rem;
+
+.portada-inicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    min-height: min(560px, calc(100vh - 80px));
+    padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+    background: var(--degradado);
+    color: #FFFFFF;
+    overflow: hidden;
+}
+
+.portada-texto {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+}
+
+.portada-texto h1 {
+    font-weight: 900;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    max-width: 11ch;
+    margin-bottom: 1.2rem;
+}
+
+.portada-texto p {
+    max-width: 44ch;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+}
+
+.portada-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.portada-inicio .btn-primary {
+    background-image: none;
+    background-color: #FFFFFF;
+    color: var(--color-primario);
+    box-shadow: 0 10px 26px rgba(42, 15, 61, 0.25);
+}
+
+.portada-inicio .btn-primary:hover {
+    background-color: #FFE9F2;
+    color: var(--color-primario-oscuro);
+}
+
+/* Tres columnas de carátulas que suben y bajan a distinto ritmo */
+.portada-discos {
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    height: min(560px, calc(100vh - 80px));
+    transform: rotate(-5deg) scale(1.08);
+    -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.disco-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: discos-suben 46s linear infinite;
+}
+
+.disco-columna:nth-child(2) {
+    animation-name: discos-bajan;
+    animation-duration: 54s;
+}
+
+.disco-columna:nth-child(3) {
+    animation-duration: 40s;
+}
+
+.disco-columna img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(42, 15, 61, 0.35);
+}
+
+.portada-discos:hover .disco-columna {
+    animation-play-state: paused;
+}
+
+@keyframes discos-suben {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-50% - 7px)); }
+}
+
+@keyframes discos-bajan {
+    from { transform: translateY(calc(-50% - 7px)); }
+    to { transform: translateY(0); }
+}
+
+/* Recorrido: de descubrir tus gustos a conocer gente y compartir */
+.recorrido {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2.5rem) 4rem;
+}
+
+.recorrido-grupo h2 {
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+}
+
+.recorrido-grupo > p {
+    color: var(--color-texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.recorrido-grupo ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.recorrido-grupo li + li {
+    border-top: 1px solid var(--color-borde);
+}
+
+.recorrido-grupo a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.85rem 0.7rem;
+    margin: 0 -0.7rem;
+    border-radius: 14px;
+    color: var(--color-texto);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.recorrido-grupo a .bi {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 12px;
+    background: #FFE9F2;
     color: #C81E6A;
+    font-size: 1.2rem;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.3s cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+.recorrido-grupo a span {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.88rem;
+    color: var(--color-texto-suave);
+    line-height: 1.35;
+}
+
+.recorrido-grupo a strong {
+    font-size: 1rem;
+    color: var(--color-texto);
+}
+
+.recorrido-grupo a:hover,
+.recorrido-grupo a:focus-visible {
+    background-color: #FFF0F6;
+}
+
+.recorrido-grupo a:hover .bi,
+.recorrido-grupo a:focus-visible .bi {
+    background: var(--degradado-boton);
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+
+@media (max-width: 991.98px) {
+    .portada-inicio {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .portada-discos {
+        height: 260px;
+        margin: 0 -1.5rem 1.5rem;
+        transform: rotate(-4deg);
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* En pantallas angostas los tres grupos van uno debajo del otro */
+    .recorrido {
+        grid-template-columns: 1fr;
+    }
 }

@@ -4,7 +4,6 @@ if (!isset($_SESSION['perfil'])) {
     header('Location: index.php?vista=login');
     exit;
 }
-$usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
 ?>
 
 <!DOCTYPE html>
@@ -25,72 +24,59 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
 
     <?php include APP_PATH . '/Vista/Componentes/navbar.php'; ?>
 
-    <main>
-        <section class="bienvenida">
-            <div class="bienvenida-texto">
-                <h1>Hola, <?= htmlspecialchars($usuarioActivo) ?></h1>
-                <p>Tus gustos te conectan con otras personas. Escucha, elige y conversa: CitaMatch encuentra a quienes ya tienen algo en común contigo.</p>
-                <div class="bienvenida-acciones">
+    <main class="inicio">
+        <section class="portada-inicio">
+            <div class="portada-texto">
+                <h1>Conecta por lo que te gusta.</h1>
+                <p>La música que escuchas, la comida que se te antoja y el deporte que practicas te acercan a personas con tus mismos gustos.</p>
+                <div class="portada-acciones">
                     <a class="btn btn-primary btn-lg" href="index.php?vista=chat">Ver personas afines</a>
-                    <a class="btn btn-claro" href="index.php?vista=musica">Escuchar música</a>
+                    <a class="btn btn-claro btn-lg" href="index.php?vista=musica">Explorar música</a>
                 </div>
             </div>
-            <div class="bienvenida-venn" aria-hidden="true">
-                <span class="venn-circulo venn-tu">Tus gustos</span>
-                <span class="venn-circulo venn-otro">Sus gustos</span>
-                <span class="venn-centro">Match</span>
-            </div>
+            <div class="portada-discos" id="portadaDiscos" aria-hidden="true"></div>
         </section>
 
-        <section class="inicio-seccion">
-            <h2 class="inicio-titulo revelar">Así funciona</h2>
-            <ol class="pasos">
-                <li class="paso revelar">
-                    <span class="paso-numero">1</span>
-                    <h3>Cuéntanos qué te gusta</h3>
-                    <p>Escucha canciones y desliza en Comida y Deporte. Cada elección dibuja tu perfil de gustos.</p>
-                </li>
-                <li class="paso revelar">
-                    <span class="paso-numero">2</span>
-                    <h3>Encontramos coincidencias</h3>
-                    <p>Comparamos tu perfil con el de otras personas y te mostramos con quién tienes más en común.</p>
-                </li>
-                <li class="paso revelar">
-                    <span class="paso-numero">3</span>
-                    <h3>Empieza a conversar</h3>
-                    <p>Escribe a quien te llame la atención, únete a comunidades o acepta invitaciones a grupos.</p>
-                </li>
-            </ol>
-        </section>
-
-        <section class="inicio-seccion">
-            <h2 class="inicio-titulo revelar">Todo lo que puedes hacer</h2>
-            <div class="modulos">
+        <section class="recorrido" aria-label="Secciones de CitaMatch">
 <?php
-$modulos = [
-    ['musica', 'headphones', 'Música', 'Busca entre todas las canciones y escúchalas mientras chateas en vivo con quien escucha lo mismo.'],
-    ['chat', 'chat-heart', 'Personas afines', 'Mira quién comparte tus gustos de música, comida y deporte, y háblale directamente.'],
-    ['descubrircomida', 'egg-fried', 'Comida', 'Desliza a la derecha lo que se te antoja y a la izquierda lo que no.'],
-    ['descubrirdeporte', 'bicycle', 'Deporte', 'Desliza entre disciplinas y actividades para mostrar cómo te mueves.'],
-    ['comunidades', 'globe2', 'Comunidades', 'Salas abiertas por tema (música, comida y deporte) para conversar con todos.'],
-    ['grupos', 'people', 'Grupos', 'Cuando dos o más personas aceptan una afinidad, se crea un grupo para hablar juntos.'],
-    ['fotografia', 'camera', 'Retos de foto', 'Propón retos, sube tus fotos y vota con estrellas las de los demás.'],
-    ['notificaciones', 'bell', 'Notificaciones', 'Revisa las afinidades nuevas y las invitaciones a retos que te esperan.'],
+$grupos = [
+    ['Descubre tus gustos', 'Cada canción y cada elección forman tu perfil.', [
+        ['musica', 'headphones', 'Música', 'Busca canciones y chatea con quien escucha lo mismo'],
+        ['descubrircomida', 'egg-fried', 'Comida', 'Desliza los platos que se te antojan'],
+        ['descubrirdeporte', 'bicycle', 'Deporte', 'Elige las actividades que practicas'],
+    ]],
+    ['Conoce personas', 'Te mostramos con quién tienes más en común.', [
+        ['chat', 'chat-heart', 'Personas afines', 'Coincidencias en música, comida y deporte'],
+        ['notificaciones', 'bell', 'Notificaciones', 'Afinidades nuevas e invitaciones'],
+        ['grupos', 'people', 'Grupos', 'Chats que nacen de una afinidad aceptada'],
+    ]],
+    ['Comparte', 'Conversa y participa con toda la comunidad.', [
+        ['comunidades', 'globe2', 'Comunidades', 'Salas abiertas por tema'],
+        ['fotografia', 'camera', 'Retos de foto', 'Sube fotos y vota las de los demás'],
+    ]],
 ];
-foreach ($modulos as [$vista, $icono, $titulo, $texto]): ?>
-                <a class="modulo revelar" href="index.php?vista=<?= $vista ?>">
-                    <span class="modulo-icono" aria-hidden="true"><i class="bi bi-<?= $icono ?>"></i></span>
-                    <h3><?= $titulo ?></h3>
-                    <p><?= $texto ?></p>
-                    <span class="modulo-ir">Abrir</span>
-                </a>
+foreach ($grupos as [$titulo, $resumen, $items]): ?>
+            <div class="recorrido-grupo">
+                <h2><?= $titulo ?></h2>
+                <p><?= $resumen ?></p>
+                <ul>
+<?php foreach ($items as [$vista, $icono, $nombre, $texto]): ?>
+                    <li>
+                        <a href="index.php?vista=<?= $vista ?>">
+                            <i class="bi bi-<?= $icono ?>" aria-hidden="true"></i>
+                            <span><strong><?= $nombre ?></strong><?= $texto ?></span>
+                        </a>
+                    </li>
 <?php endforeach; ?>
+                </ul>
             </div>
+<?php endforeach; ?>
         </section>
     </main>
 
     <?php include APP_PATH . '/Vista/Componentes/footer.php'; ?>
 
+    <script src="js/inicio.js"></script>
     <script src="js/ubicacionauto.js"></script>
 
 </body>

@@ -54,7 +54,7 @@ function crearTarjetaCancion(c) {
         <span class="artista-cancion"></span>
         <span class="etiqueta-genero"></span>
     `;
-    div.querySelector('img').src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+    div.querySelector('img').src = `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
     div.querySelector('.titulo-cancion').textContent = c.tbcancionnombre;
     div.querySelector('.artista-cancion').textContent = c.tbcancionartista;
     div.querySelector('.etiqueta-genero').textContent = genero;
@@ -126,7 +126,7 @@ function pintarCanciones() {
     if (!visibles.length) {
         const vacio = document.createElement('div');
         vacio.className = 'musica-vacia';
-        vacio.innerHTML = '<p>No hay canciones que coincidan con tu búsqueda.</p><button type="button" class="btn btn-claro">Ver todas las canciones</button>';
+        vacio.innerHTML = '<p>No hay canciones que coincidan con tu búsqueda.</p><button type="button" class="btn btn-outline-primary">Ver todas las canciones</button>';
         vacio.querySelector('button').onclick = () => {
             document.getElementById('buscarCancion').value = '';
             musica.texto = '';
