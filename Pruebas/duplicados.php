@@ -67,8 +67,8 @@ $cancionId = null;
 
 try {
     // Perfil: nombre y correo únicos sin distinguir mayúsculas.
-    $nombre = "rubrica_$sufijo";
-    $correo = "rubrica_$sufijo@test.com";
+    $nombre = "prueba_$sufijo";
+    $correo = "prueba_$sufijo@test.com";
     $ubicacionId = $ubicacionModelo->insert(null, null, null, null, null);
     $perfil = new Perfil(null, $nombre, 'bcdf1234', $correo, 1, $ubicacionId, 'cliente', true);
     $perfilId = $perfilModelo->insert($perfil);
@@ -79,7 +79,7 @@ try {
     assertTrue($perfilModelo->existeCorreo(strtoupper($correo)) === true, 'Perfil: detecta correo sin distinguir mayúsculas');
     assertTrue($perfilModelo->existeNombre($nombre, $perfilId) === false, 'Perfil: al editarse a sí mismo no se marca duplicado');
     assertTrue($perfilModelo->existeCorreo($correo, $perfilId) === false, 'Perfil: su propio correo no se marca duplicado');
-    assertTrue($perfilModelo->existeNombre("rubrica_no_existe_$sufijo") === false, 'Perfil: nombre inexistente no se marca duplicado');
+    assertTrue($perfilModelo->existeNombre("prueba_no_existe_$sufijo") === false, 'Perfil: nombre inexistente no se marca duplicado');
 
     // Género.
     $nombreGenero = "Genero_$sufijo";

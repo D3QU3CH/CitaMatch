@@ -34,4 +34,4 @@ Base de datos en el navegador: http://localhost/phpmyadmin (con Apache encendido
 | Vista previa de recetas | API de Microlink (plan gratuito sin clave). |
 | Correos | API de Brevo (clave en `.env`). |
 
-Pruebas: `php Pruebas/pruebas.php`
+Pruebas: `php Pruebas/pruebas.php`, `php Pruebas/duplicados.php` y `node Pruebas/duplicados_harness.js`.

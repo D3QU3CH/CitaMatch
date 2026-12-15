@@ -661,7 +661,7 @@ VALUES
   (70604, 706, 'Río Jiménez');
 
 
--- SEMANA 3
+-- Música: géneros, canciones y reproducciones
 
 USE `dbrrsscita`;
 
@@ -927,7 +927,7 @@ INSERT INTO `tbcancion`
 (20, 'Heat Waves', 'Glass Animals', 'https://www.youtube.com/watch?v=mRD0-GxqHVo'),
 (20, 'Electric Feel', 'MGMT', 'https://www.youtube.com/watch?v=MmZexg8sxyk');
 
--- Semana 4
+-- Accesos a la plataforma
 
 USE `dbrrsscita`;
 
@@ -959,7 +959,7 @@ VALUES
   (1, 1, '2026-01-15 08:00:00', '2026-01-15 08:00:00'),
   (2, 2, '2026-01-15 08:00:00', '2026-01-15 08:00:00');
 
--- Semana 5
+-- Historial de ubicaciones
 
 USE `dbrrsscita`;
 
@@ -1010,7 +1010,7 @@ CREATE TABLE IF NOT EXISTS `tbferiados` (
 );
 
 
--- Semana 8
+-- Gustos de comida y deporte
 
 USE `dbrrsscita`;
 
