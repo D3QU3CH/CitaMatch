@@ -2379,3 +2379,62 @@ body.saliendo footer {
     from { opacity: 0; transform: translateY(8px) scale(0.98); }
 }
 
+
+/* Ventanas emergentes: aparecen con un pequeño rebote en vez de caer desde arriba */
+.modal.fade .modal-dialog {
+    transform: scale(0.92) translateY(12px);
+    transition: transform 320ms cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.modal.show .modal-dialog {
+    transform: none;
+}
+
+/* Pestañas (retos de foto): el panel nuevo entra deslizándose */
+.tab-pane.active {
+    animation: pestana-entra 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes pestana-entra {
+    from { opacity: 0; transform: translateX(14px); }
+}
+
+/* Filas de tablas y tarjetas reaccionan al pasar el cursor */
+.tabla-panel tbody tr {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.tabla-panel tbody tr:hover {
+    transform: translateX(3px);
+}
+
+.tarjeta-panel,
+main .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+main .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(122, 31, 162, 0.14);
+}
+
+/* Al escribir, el campo se ilumina con el color de la marca */
+.form-control,
+.form-select {
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #DD2476;
+    box-shadow: 0 0 0 4px rgba(221, 36, 118, 0.15);
+}
+
+/* Interruptores y casillas saltan al marcarse */
+.form-check-input:checked {
+    animation: marca-salta 300ms cubic-bezier(0.34, 1.6, 0.5, 1);
+}
+
+@keyframes marca-salta {
+    50% { transform: scale(1.25); }
+}

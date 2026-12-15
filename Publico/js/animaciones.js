@@ -1,5 +1,5 @@
 // Animaciones de CitaMatch: salida entre páginas, posición de la píldora del menú,
-// onda al pulsar y corazones al dar "me gusta".
+// listas en cascada, onda al pulsar y corazones al dar "me gusta".
 // Si el sistema pide reducir el movimiento, no se anima nada.
 (function () {
     var reducido = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,6 +54,46 @@
         onda.style.top = (e.clientY - r.top - d / 2) + 'px';
         el.appendChild(onda);
         onda.addEventListener('animationend', function () { onda.remove(); });
+    });
+
+    // Listas, tablas y tarjetas entran en cascada: las que trae la página y las que pintan los
+    // scripts al cargar o tras una acción del usuario. Lo que llega solo (el refresco periódico
+    // de chats y avisos) no se anima, para que no parpadee.
+    var EXCLUIR = '.onda, .corazon-vuela, .alert, .chat-fila, .cc-fila, .juego-tarjeta, .modal, .modal-backdrop, .dropdown-menu, script, style, option';
+    var hastaCuando = 0;
+
+    function permitir(ms) { hastaCuando = Math.max(hastaCuando, Date.now() + ms); }
+
+    function cascada(elementos) {
+        if (reducido.matches) return;
+        elementos.forEach(function (el, i) {
+            el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+                { duration: 360, delay: Math.min(i, 10) * 40, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' });
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        permitir(2500);
+        cascada(Array.prototype.slice.call(document.querySelectorAll('main tbody tr, .contenedor-panel tbody tr, .tarjeta-panel, .ayuda-tarjeta, main .card')));
+
+        new MutationObserver(function (registros) {
+            if (Date.now() > hastaCuando) return;
+            var porPadre = new Map();
+            registros.forEach(function (r) {
+                var g = porPadre.get(r.target) || { nuevos: [], antes: '' };
+                r.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !n.matches(EXCLUIR)) g.nuevos.push(n); });
+                r.removedNodes.forEach(function (n) { g.antes += n.textContent; });
+                porPadre.set(r.target, g);
+            });
+            porPadre.forEach(function (g) {
+                var ahora = g.nuevos.map(function (n) { return n.textContent; }).join('');
+                if (g.nuevos.length && ahora !== g.antes) cascada(g.nuevos); // mismo contenido repintado: no animar
+            });
+        }).observe(document.querySelector('main, .contenedor-panel') || document.body,{ childList: true, subtree: true });
+    });
+
+    ['click', 'submit', 'change'].forEach(function (tipo) {
+        document.addEventListener(tipo, function () { permitir(1500); }, true);
     });
 
     // Lo usa swipe.js al dar "me gusta" (con el botón o deslizando a la derecha).
