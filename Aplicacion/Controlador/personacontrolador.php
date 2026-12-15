@@ -84,6 +84,7 @@ switch ($accion) {
             $preferencias = $guardado['preferencias'] ?? [];
             arsort($preferencias);
             $lista = [];
+            $preferencias = array_filter($preferencias, fn($peso) => $peso >= 0.01); // no mostrar gustos de 0 %
             foreach (array_slice($preferencias, 0, 6, true) as $etiqueta => $peso) {
                 $lista[] = ['etiqueta' => (string) $etiqueta, 'porcentaje' => (int) round($peso * 100)];
             }

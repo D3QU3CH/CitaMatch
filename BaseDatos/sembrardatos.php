@@ -185,7 +185,7 @@ $apellidos = ['mora', 'solis', 'vargas', 'rojas', 'jimenez', 'castro', 'araya', 
 $formatos = ['%s_%s', '%s.%s', '%s%s', '%s_%s%d'];
 
 $insPerfil = $db->prepare("INSERT INTO tbperfil (tbubicacionid, tbperfilnombre, tbperfilcontra, tbperfilcorreo, tbperfilcambiocontra, tbperfilrol, tbperfilactivo)
-                           VALUES (?, ?, ?, ?, 0, 'cliente', 1)");
+                           VALUES (?, ?, ?, ?, 1, 'cliente', 1)"); // 1 = ya tiene contraseña definitiva
 $insUbic = $db->prepare("INSERT INTO tbubicacion (tbubicacionprovincia, tbubicacioncanton, tbubicaciondistrito, tbubicacionlatitud, tbubicacionlongitud) VALUES (?, ?, ?, ?, ?)");
 
 $personas = [];

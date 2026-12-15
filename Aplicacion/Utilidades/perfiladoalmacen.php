@@ -112,7 +112,9 @@ class PerfiladoAlmacen
             }
         }
         arsort($comunes);
-        return ['score' => round(array_sum($comunes), 4), 'comunes' => array_map('strval', array_keys($comunes))];
+        // La afinidad suma todo, pero solo se nombran los gustos compartidos con algo de peso (1 % o más)
+        $visibles = array_filter($comunes, fn($peso) => $peso >= 0.01);
+        return ['score' => round(array_sum($comunes), 4), 'comunes' => array_map('strval', array_keys($visibles))];
     }
 
     // Perfiles con gustos más parecidos: score = porcentaje de preferencias en común (0 a 1).

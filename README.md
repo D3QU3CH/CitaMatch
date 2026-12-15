@@ -2,6 +2,12 @@
 
 App de citas en PHP (MVC) con MySQL/MariaDB. Recopila la actividad de los usuarios (música, comida, deporte, mensajes) y la convierte en información con estadísticas en SQL; las tareas especializadas se delegan a APIs externas.
 
+## Capturas
+
+| Inicio | Chat | Perfil y afinidad |
+|---|---|---|
+| ![Inicio](docs/capturas/inicio.png) | ![Chat](docs/capturas/chat.png) | ![Perfil y afinidad](docs/capturas/perfil.png) |
+
 ## Requisitos en Windows
 
 - **PHP 8.3 o superior** con las extensiones `pdo_mysql`, `mysqli`, `curl`, `mbstring`, `gd`, `openssl` y `fileinfo` activadas en `php.ini`.
