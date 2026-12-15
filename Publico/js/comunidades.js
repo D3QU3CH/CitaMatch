@@ -9,9 +9,9 @@
     var intervaloPolling = 3000;
 
     var CATEGORIAS = [
-        { clave: 'genero', titulo: 'Musica', icono: '🎵' },
-        { clave: 'comida', titulo: 'Comida', icono: '🍔' },
-        { clave: 'deporte', titulo: 'Deporte', icono: '⚽' }
+        { clave: 'genero', titulo: 'Musica', icono: 'music-note-beamed' },
+        { clave: 'comida', titulo: 'Comida', icono: 'egg-fried' },
+        { clave: 'deporte', titulo: 'Deporte', icono: 'bicycle' }
     ];
 
     var PALETA_ACENTOS = [
@@ -150,7 +150,7 @@
 
                 var icono = document.createElement('div');
                 icono.className = 'icono-genero';
-                icono.textContent = categoria.icono;
+                icono.innerHTML = '<i class="bi bi-' + categoria.icono + '" aria-hidden="true"></i>';
                 tarjeta.appendChild(icono);
 
                 var nombre = document.createElement('div');

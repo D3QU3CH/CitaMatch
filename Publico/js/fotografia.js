@@ -66,7 +66,7 @@
                     if (r.estado === 'participacion') {
                         accionBtn = '<button type="button" class="btn btn-primary btn-sm btn-ver-reto" data-id="' + r.tbretoid + '">Inscribir Fotografías (' + r.misFotosCount + '/3)</button>';
                     } else if (r.estado === 'votacion') {
-                        accionBtn = '<button type="button" class="btn btn-warning text-dark btn-sm btn-ver-reto" data-id="' + r.tbretoid + '">Votar Fotografías ★</button>';
+                        accionBtn = '<button type="button" class="btn btn-warning text-dark btn-sm btn-ver-reto" data-id="' + r.tbretoid + '">Votar Fotografías <i class="bi bi-star-fill"></i></button>';
                     }
 
                     html += '<div class="col-12 col-md-6 col-lg-4">' +
@@ -257,11 +257,11 @@
         fotos.forEach(function (foto) {
             var badgePos = '';
             if (foto.posicion === 1) {
-                badgePos = '<span class="badge badge-podio-1 px-3 py-1 shadow-sm">🥇 1° Lugar</span>';
+                badgePos = '<span class="badge badge-podio-1 px-3 py-1 shadow-sm"><i class="bi bi-trophy-fill"></i> 1° Lugar</span>';
             } else if (foto.posicion === 2) {
-                badgePos = '<span class="badge badge-podio-2 px-3 py-1 shadow-sm">🥈 2° Lugar</span>';
+                badgePos = '<span class="badge badge-podio-2 px-3 py-1 shadow-sm"><i class="bi bi-award-fill"></i> 2° Lugar</span>';
             } else if (foto.posicion === 3) {
-                badgePos = '<span class="badge badge-podio-3 px-3 py-1 shadow-sm">🥉 3° Lugar</span>';
+                badgePos = '<span class="badge badge-podio-3 px-3 py-1 shadow-sm"><i class="bi bi-award-fill"></i> 3° Lugar</span>';
             } else {
                 badgePos = '<span class="badge bg-light text-dark border px-2 py-1">Posición #' + foto.posicion + '</span>';
             }
@@ -271,16 +271,16 @@
                 if (foto.esPropia) {
                     widgetVotacion = '<span class="badge bg-light text-secondary border">Foto propia (no puedes votar)</span>';
                 } else if (foto.miVoto) {
-                    widgetVotacion = '<div class="small fw-semibold text-warning mb-1">Tu voto: ' + foto.miVoto + ' ★</div>' +
+                    widgetVotacion = '<div class="small fw-semibold text-warning mb-1">Tu voto: ' + foto.miVoto + ' <i class="bi bi-star-fill"></i></div>' +
                         generarEstrellasHtml(foto.miVoto, true);
                 } else {
                     widgetVotacion = '<div class="small text-muted mb-1">Haz clic para votar:</div>' +
                         '<div class="estrellas-widget" data-foto-id="' + foto.tbretofotoid + '">' +
-                            '<span class="estrella" data-val="1">★</span>' +
-                            '<span class="estrella" data-val="2">★</span>' +
-                            '<span class="estrella" data-val="3">★</span>' +
-                            '<span class="estrella" data-val="4">★</span>' +
-                            '<span class="estrella" data-val="5">★</span>' +
+                            '<span class="estrella" data-val="1"><i class="bi bi-star-fill"></i></span>' +
+                            '<span class="estrella" data-val="2"><i class="bi bi-star-fill"></i></span>' +
+                            '<span class="estrella" data-val="3"><i class="bi bi-star-fill"></i></span>' +
+                            '<span class="estrella" data-val="4"><i class="bi bi-star-fill"></i></span>' +
+                            '<span class="estrella" data-val="5"><i class="bi bi-star-fill"></i></span>' +
                         '</div>';
                 }
             } else if (reto.estado === 'finalizado') {
@@ -298,7 +298,7 @@
                     '<div class="p-3 d-flex flex-column flex-grow-1">' +
                         '<div class="d-flex justify-content-between align-items-center mb-1">' +
                             '<h4 class="h6 mb-0 fw-bold text-truncate">' + escapeHtml(foto.tbretofototitulo) + '</h4>' +
-                            '<span class="badge bg-warning text-dark fw-bold">★ ' + (foto.promediovotos > 0 ? foto.promediovotos : '0.00') + '</span>' +
+                            '<span class="badge bg-warning text-dark fw-bold"><i class="bi bi-star-fill"></i> ' + (foto.promediovotos > 0 ? foto.promediovotos : '0.00') + '</span>' +
                         '</div>' +
                         '<div class="small text-muted mb-2">Por: <a href="' + (foto.esPropia ? 'index.php?vista=miperfil' : 'index.php?vista=perfil&id=' + foto.tbperfilid) + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(foto.autornombre) + '</a></div>' +
                         (foto.tbretofotodescripcion ? '<p class="small text-secondary mb-2">' + escapeHtml(foto.tbretofotodescripcion) + '</p>' : '') +
@@ -306,7 +306,7 @@
                             '<span class="badge bg-light text-dark border" style="font-size:0.7rem;">' + escapeHtml(foto.tbretofotocomposicion || 'Horizontal') + '</span>' +
                             '<span class="badge bg-light text-dark border" style="font-size:0.7rem;">' + escapeHtml(foto.tbretofotoestilo || 'Natural') + '</span>' +
                             '<span class="badge bg-light text-dark border" style="font-size:0.7rem;">' + escapeHtml(foto.tbretofotocolordominante || 'Equilibrado') + '</span>' +
-                            '<span class="badge bg-light text-secondary border" style="font-size:0.7rem;">' + foto.totalvotos + ' votos (' + foto.votoscincoestrellas + ' de 5★)</span>' +
+                            '<span class="badge bg-light text-secondary border" style="font-size:0.7rem;">' + foto.totalvotos + ' votos (' + foto.votoscincoestrellas + ' de 5 estrellas)</span>' +
                         '</div>' +
                         '<div class="mt-auto border-top pt-2 text-center">' +
                             widgetVotacion +
@@ -333,7 +333,7 @@
         var cl = 'estrellas-widget' + (bloqueada ? ' bloqueada' : '');
         var res = '<div class="' + cl + '">';
         for (var i = 1; i <= 5; i++) {
-            res += '<span class="estrella' + (i <= num ? ' activa' : '') + '">★</span>';
+            res += '<span class="estrella' + (i <= num ? ' activa' : '') + '"><i class="bi bi-star-fill"></i></span>';
         }
         res += '</div>';
         return res;
@@ -596,7 +596,7 @@
                     if (r.podio && r.podio.length > 0) {
                         podioHtml = '<div class="row g-3 mt-1">';
                         r.podio.forEach(function (pf) {
-                            var med = pf.posicion === 1 ? '🥇 Ganador' : (pf.posicion === 2 ? '🥈 2° Lugar' : '🥉 3° Lugar');
+                            var med = pf.posicion === 1 ? '<i class="bi bi-trophy-fill"></i> Ganador' : (pf.posicion === 2 ? '<i class="bi bi-award-fill"></i> 2° Lugar' : '<i class="bi bi-award-fill"></i> 3° Lugar');
                             var bClass = pf.posicion === 1 ? 'badge-podio-1' : (pf.posicion === 2 ? 'badge-podio-2' : 'badge-podio-3');
 
                             podioHtml += '<div class="col-12 col-md-4">' +
@@ -606,7 +606,7 @@
                                     '</div>' +
                                     '<span class="badge ' + bClass + ' mb-1">' + med + '</span>' +
                                     '<div class="fw-semibold text-truncate small">' + escapeHtml(pf.tbretofototitulo) + '</div>' +
-                                    '<small class="text-secondary">Por <a href="index.php?vista=perfil&id=' + pf.tbperfilid + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(pf.autornombre) + '</a> (★ ' + pf.promediovotos + ')</small>' +
+                                    '<small class="text-secondary">Por <a href="index.php?vista=perfil&id=' + pf.tbperfilid + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(pf.autornombre) + '</a> (<i class="bi bi-star-fill"></i> ' + pf.promediovotos + ')</small>' +
                                 '</div>' +
                             '</div>';
                         });
@@ -669,7 +669,7 @@
                     '<div class="col-6 col-md-3"><div class="p-3 border rounded bg-white shadow-sm"><div class="h3 mb-0 text-primary fw-bold">' + pf.totalRetos + '</div><small class="text-muted">Retos Participados</small></div></div>' +
                     '<div class="col-6 col-md-3"><div class="p-3 border rounded bg-white shadow-sm"><div class="h3 mb-0 text-success fw-bold">' + pf.totalFotos + '</div><small class="text-muted">Fotos Inscritas</small></div></div>' +
                     '<div class="col-6 col-md-3"><div class="p-3 border rounded bg-white shadow-sm"><div class="h3 mb-0 text-warning fw-bold">' + pf.totalPodios + '</div><small class="text-muted">Podios Obtenidos (' + pf.totalVictorias + ' Victorias)</small></div></div>' +
-                    '<div class="col-6 col-md-3"><div class="p-3 border rounded bg-white shadow-sm"><div class="h3 mb-0 text-info fw-bold">★ ' + pf.promedioGeneral + '</div><small class="text-muted">Calificación Promedio</small></div></div>' +
+                    '<div class="col-6 col-md-3"><div class="p-3 border rounded bg-white shadow-sm"><div class="h3 mb-0 text-info fw-bold"><i class="bi bi-star-fill"></i> ' + pf.promedioGeneral + '</div><small class="text-muted">Calificación Promedio</small></div></div>' +
                 '</div>';
 
                 if (pf.perfilEstructural) {
@@ -689,11 +689,11 @@
                 pf.fotos.forEach(function (f) {
                     var badgePos = '';
                     if (f.posicionEnReto === 1) {
-                        badgePos = '<span class="badge badge-podio-1">🥇 Ganador</span>';
+                        badgePos = '<span class="badge badge-podio-1"><i class="bi bi-trophy-fill"></i> Ganador</span>';
                     } else if (f.posicionEnReto === 2) {
-                        badgePos = '<span class="badge badge-podio-2">🥈 2° Lugar</span>';
+                        badgePos = '<span class="badge badge-podio-2"><i class="bi bi-award-fill"></i> 2° Lugar</span>';
                     } else if (f.posicionEnReto === 3) {
-                        badgePos = '<span class="badge badge-podio-3">🥉 3° Lugar</span>';
+                        badgePos = '<span class="badge badge-podio-3"><i class="bi bi-award-fill"></i> 3° Lugar</span>';
                     } else if (f.posicionEnReto) {
                         badgePos = '<span class="badge bg-light text-dark border">Posición #' + f.posicionEnReto + '</span>';
                     }
@@ -708,7 +708,7 @@
                                 '<h4 class="h6 mb-1 fw-bold text-truncate">' + escapeHtml(f.tbretofototitulo) + '</h4>' +
                                 '<small class="text-muted mb-2">Reto: ' + escapeHtml(f.tbretotematica) + '</small>' +
                                 '<div class="mt-auto d-flex justify-content-between align-items-center">' +
-                                    '<span class="badge bg-warning text-dark">★ ' + f.promediovotos + '</span>' +
+                                    '<span class="badge bg-warning text-dark"><i class="bi bi-star-fill"></i> ' + f.promediovotos + '</span>' +
                                     '<small class="text-muted">' + f.totalvotos + ' votos</small>' +
                                 '</div>' +
                             '</div>' +

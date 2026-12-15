@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CitaMatch - Guía y Ayuda</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <script src="js/animaciones.js" defer></script>
@@ -58,9 +59,9 @@
                         <h2>3. Perfil y descubrimiento de gustos</h2>
                         <p>Tus afinidades se construyen a partir de tres pilares:</p>
                         <ul>
-                            <li><strong>🎵 Música:</strong> Al escuchar canciones en la sección <em>Inicio</em>, el sistema registra el tiempo reproducido y genera tu perfil musical.</li>
-                            <li><strong>🍔 Comida:</strong> En la sección <em>Comida</em>, desliza (swipe) a la derecha si te gusta o a la izquierda si no, para calcular tus preferencias gastronómicas. Además, compartir un link de recetas de Cookpad o Kiwilimón en cualquier chat la agrega automáticamente al catálogo.</li>
-                            <li><strong>⚽ Deporte:</strong> En la sección <em>Deporte</em>, haz swipe sobre disciplinas y actividades para determinar tus gustos deportivos.</li>
+                            <li><strong><i class="bi bi-music-note-beamed" aria-hidden="true"></i> Música:</strong> Al escuchar canciones en la sección <em>Música</em>, el sistema registra el tiempo reproducido y genera tu perfil musical.</li>
+                            <li><strong><i class="bi bi-egg-fried" aria-hidden="true"></i> Comida:</strong> En la sección <em>Comida</em>, desliza (swipe) a la derecha si te gusta o a la izquierda si no, para calcular tus preferencias gastronómicas. Además, compartir un link de recetas de Cookpad o Kiwilimón en cualquier chat la agrega automáticamente al catálogo.</li>
+                            <li><strong><i class="bi bi-bicycle" aria-hidden="true"></i> Deporte:</strong> En la sección <em>Deporte</em>, haz swipe sobre disciplinas y actividades para determinar tus gustos deportivos.</li>
                         </ul>
                         <p class="small mb-0">En tu perfil puedes consultar en un solo lugar el resumen de tus gustos musicales, gastronómicos y deportivos.</p>
                     </div>

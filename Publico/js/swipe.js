@@ -83,7 +83,7 @@
             el.progreso.textContent = texto;
         }
         if (el.racha) {
-            el.racha.textContent = estado.racha > 0 ? '🔥 ' + estado.racha + ' en fila' : 'Sin racha';
+            el.racha.innerHTML = estado.racha > 0 ? '<i class="bi bi-fire" aria-hidden="true"></i> ' + estado.racha + ' en fila' : 'Sin racha';
         }
     }
 
@@ -184,7 +184,7 @@
                 if (!respuesta.exito) {
                     throw new Error(respuesta.mensaje || 'Error al registrar tu elección.');
                 }
-                mostrarMensaje(gusto === 'like' ? '¡Te encanta! ❤️' : 'Descartado');
+                mostrarMensaje(gusto === 'like' ? '¡Te encanta!' : 'Descartado');
             })
             .catch(function (error) {
                 mostrarMensaje(error.message || 'Error al registrar tu elección.');

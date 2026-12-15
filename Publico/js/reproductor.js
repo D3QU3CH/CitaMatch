@@ -22,13 +22,6 @@ function extraerVideoId(url) {
     return match ? match[1] : null;
 }
 
-const ICONOS_GENERO = {
-    1: '🎵', 2: '🎸', 3: '💃', 4: '🥁', 5: '🎧',
-    6: '🎷', 7: '🎙️', 8: '🎤', 9: '💎', 10: '🎼',
-    11: '🌴', 12: '🤠', 13: '🤘', 14: '🌹', 15: '🎺',
-    16: '🥳', 17: '🎻', 18: '🕺', 19: '⚡', 20: '🌈'
-};
-
 const PALETA_ACENTOS = [
     '#E84393', '#0984E3', '#6C5CE7', '#00B894', '#E17055',
     '#FDCB6E', '#27AE60', '#8E44AD', '#2D9CDB', '#E74C3C'
@@ -64,7 +57,7 @@ function crearTarjetaCancion(c) {
     div.querySelector('img').src = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
     div.querySelector('.titulo-cancion').textContent = c.tbcancionnombre;
     div.querySelector('.artista-cancion').textContent = c.tbcancionartista;
-    div.querySelector('.etiqueta-genero').textContent = `${ICONOS_GENERO[c.tbgeneroid] || '🎵'} ${genero}`;
+    div.querySelector('.etiqueta-genero').textContent = genero;
     div.onclick = () => reproducirCancion(c, videoId);
     return div;
 }
@@ -97,7 +90,7 @@ function pintarFiltros(generos) {
         b.className = 'chip-genero' + (g.tbgeneroid === musica.genero ? ' activo' : '');
         b.setAttribute('aria-pressed', g.tbgeneroid === musica.genero);
         if (g.tbgeneroid) b.style.setProperty('--acento', acentoGenero(g.tbgeneroid));
-        b.textContent = (g.tbgeneroid ? (ICONOS_GENERO[g.tbgeneroid] || '🎵') + ' ' : '') + g.tbgeneronombre;
+        b.textContent = g.tbgeneronombre;
         b.onclick = () => {
             musica.genero = g.tbgeneroid;
             cont.querySelectorAll('.chip-genero').forEach(x => {

@@ -48,7 +48,8 @@
         items.forEach(function (texto) {
             var item = document.createElement('li');
             item.className = 'gustoMusicalItem';
-            item.textContent = icono + ' ' + texto;
+            item.innerHTML = '<i class="bi bi-' + icono + ' me-1" aria-hidden="true"></i>';
+            item.appendChild(document.createTextNode(texto));
             lista.appendChild(item);
         });
 
@@ -71,14 +72,14 @@
             data.gustosMusicalesDisponible,
             data.gustosMusicales,
             data.gustosMusicalesMensaje,
-            '🎵'
+            'music-note-beamed'
         );
         pintarListaGustos(
             'gustosGastronomicosLista',
             data.gustosGastronomicosDisponible,
             data.gustosGastronomicos,
             data.gustosGastronomicosMensaje,
-            '🍔',
+            'egg-fried',
             'index.php?vista=descubrircomida',
             'Descubre tus gustos en Comida.'
         );
@@ -87,7 +88,7 @@
             data.gustosDeportivosDisponible,
             data.gustosDeportivos,
             data.gustosDeportivosMensaje,
-            '⚽',
+            'bicycle',
             'index.php?vista=descubrirdeporte',
             'Descubre tus gustos en Deporte.'
         );
@@ -116,7 +117,7 @@
         var html = '<div class="row g-2 mb-3 text-center">' +
             '<div class="col-4"><div class="p-2 border rounded bg-white"><div class="fw-bold text-primary">' + pf.totalRetos + '</div><small class="text-secondary" style="font-size:0.75rem;">Retos</small></div></div>' +
             '<div class="col-4"><div class="p-2 border rounded bg-white"><div class="fw-bold text-success">' + pf.totalPodios + '</div><small class="text-secondary" style="font-size:0.75rem;">Podios</small></div></div>' +
-            '<div class="col-4"><div class="p-2 border rounded bg-white"><div class="fw-bold text-warning">★ ' + pf.promedioGeneral + '</div><small class="text-secondary" style="font-size:0.75rem;">Promedio</small></div></div>' +
+            '<div class="col-4"><div class="p-2 border rounded bg-white"><div class="fw-bold text-warning"><i class="bi bi-star-fill"></i> ' + pf.promedioGeneral + '</div><small class="text-secondary" style="font-size:0.75rem;">Promedio</small></div></div>' +
         '</div>';
 
         if (pf.perfilEstructural) {
@@ -136,13 +137,13 @@
                 var medalla = 'Participante';
                 var badgeClass = 'bg-secondary';
                 if (r.miPosicion === 1) {
-                    medalla = '🥇 1° Lugar (Ganador)';
+                    medalla = '<i class="bi bi-trophy-fill"></i> 1° Lugar (Ganador)';
                     badgeClass = 'bg-warning text-dark';
                 } else if (r.miPosicion === 2) {
-                    medalla = '🥈 2° Lugar';
+                    medalla = '<i class="bi bi-award-fill"></i> 2° Lugar';
                     badgeClass = 'bg-secondary text-white';
                 } else if (r.miPosicion === 3) {
-                    medalla = '🥉 3° Lugar';
+                    medalla = '<i class="bi bi-award-fill"></i> 3° Lugar';
                     badgeClass = 'bg-danger text-white';
                 } else if (r.miPosicion) {
                     medalla = 'Posición #' + r.miPosicion;

@@ -14,6 +14,7 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CitaMatch - Descubre tu deporte</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <script src="js/animaciones.js" defer></script>
@@ -54,9 +55,9 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
             </div>
 
             <div class="juego-botones">
-                <button type="button" class="btn btn-juego-dislike" id="btnDislike" aria-label="No me gusta">✕</button>
+                <button type="button" class="btn btn-juego-dislike" id="btnDislike" aria-label="No me gusta"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                 <button type="button" class="btn btn-outline-primary" id="btnResultado">Ver mi resultado</button>
-                <button type="button" class="btn btn-juego-like" id="btnLike" aria-label="Me gusta">♥</button>
+                <button type="button" class="btn btn-juego-like" id="btnLike" aria-label="Me gusta"><i class="bi bi-heart-fill" aria-hidden="true"></i></button>
             </div>
 
             <div id="juegoMensaje" class="juego-mensaje text-center mt-3"></div>

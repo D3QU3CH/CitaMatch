@@ -14,6 +14,7 @@ if (!isset($_SESSION['perfil'])) {
     <title>CitaMatch - Cambiar contraseña</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <script src="js/animaciones.js" defer></script>

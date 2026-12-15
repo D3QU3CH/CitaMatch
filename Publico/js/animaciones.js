@@ -125,7 +125,7 @@
             var c = document.createElement('span');
             c.className = 'corazon-vuela';
             c.setAttribute('aria-hidden', 'true');
-            c.textContent = '♥';
+            c.innerHTML = '<i class="bi bi-heart-fill"></i>';
             c.style.left = (r.left + r.width / 2) + 'px';
             c.style.top = (r.top + r.height / 2) + 'px';
             c.style.color = COLORES[i % COLORES.length];

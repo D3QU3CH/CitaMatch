@@ -15,6 +15,7 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CitaMatch - Inicio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="icon" href="imagenes/favicon.png" type="image/png">
     <script src="js/animaciones.js" defer></script>
@@ -67,18 +68,18 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? 'Hola';
             <div class="modulos">
 <?php
 $modulos = [
-    ['musica', '🎧', 'Música', 'Busca entre todas las canciones y escúchalas mientras chateas en vivo con quien escucha lo mismo.'],
-    ['chat', '💬', 'Personas afines', 'Mira quién comparte tus gustos de música, comida y deporte, y háblale directamente.'],
-    ['descubrircomida', '🍔', 'Comida', 'Desliza a la derecha lo que se te antoja y a la izquierda lo que no.'],
-    ['descubrirdeporte', '⚽', 'Deporte', 'Desliza entre disciplinas y actividades para mostrar cómo te mueves.'],
-    ['comunidades', '🌐', 'Comunidades', 'Salas abiertas por tema (música, comida y deporte) para conversar con todos.'],
-    ['grupos', '👥', 'Grupos', 'Cuando dos o más personas aceptan una afinidad, se crea un grupo para hablar juntos.'],
-    ['fotografia', '📸', 'Retos de foto', 'Propón retos, sube tus fotos y vota con estrellas las de los demás.'],
-    ['notificaciones', '🔔', 'Notificaciones', 'Revisa las afinidades nuevas y las invitaciones a retos que te esperan.'],
+    ['musica', 'headphones', 'Música', 'Busca entre todas las canciones y escúchalas mientras chateas en vivo con quien escucha lo mismo.'],
+    ['chat', 'chat-heart', 'Personas afines', 'Mira quién comparte tus gustos de música, comida y deporte, y háblale directamente.'],
+    ['descubrircomida', 'egg-fried', 'Comida', 'Desliza a la derecha lo que se te antoja y a la izquierda lo que no.'],
+    ['descubrirdeporte', 'bicycle', 'Deporte', 'Desliza entre disciplinas y actividades para mostrar cómo te mueves.'],
+    ['comunidades', 'globe2', 'Comunidades', 'Salas abiertas por tema (música, comida y deporte) para conversar con todos.'],
+    ['grupos', 'people', 'Grupos', 'Cuando dos o más personas aceptan una afinidad, se crea un grupo para hablar juntos.'],
+    ['fotografia', 'camera', 'Retos de foto', 'Propón retos, sube tus fotos y vota con estrellas las de los demás.'],
+    ['notificaciones', 'bell', 'Notificaciones', 'Revisa las afinidades nuevas y las invitaciones a retos que te esperan.'],
 ];
 foreach ($modulos as [$vista, $icono, $titulo, $texto]): ?>
                 <a class="modulo revelar" href="index.php?vista=<?= $vista ?>">
-                    <span class="modulo-icono" aria-hidden="true"><?= $icono ?></span>
+                    <span class="modulo-icono" aria-hidden="true"><i class="bi bi-<?= $icono ?>"></i></span>
                     <h3><?= $titulo ?></h3>
                     <p><?= $texto ?></p>
                     <span class="modulo-ir">Abrir</span>

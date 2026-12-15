@@ -2835,3 +2835,26 @@ main .card:hover {
         transform: none;
     }
 }
+
+/* Punto de color del género (en lugar de un ícono por género) */
+.etiqueta-genero::before,
+.chip-genero[style]::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.4em;
+    border-radius: 50%;
+    background: var(--acento);
+    vertical-align: 0.08em;
+}
+
+.chip-genero.activo::before {
+    background: #FFFFFF;
+}
+
+/* Íconos de Bootstrap Icons dentro de los módulos y comunidades */
+.modulo-icono .bi {
+    font-size: 1.45rem;
+    color: #C81E6A;
+}
