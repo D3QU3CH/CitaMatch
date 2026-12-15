@@ -41,3 +41,7 @@ Base de datos en el navegador: http://localhost/phpmyadmin (con Apache encendido
 | Correos | API de Brevo (clave en `.env`). |
 
 Pruebas: `php Pruebas/pruebas.php`, `php Pruebas/duplicados.php` y `node Pruebas/duplicados_harness.js`.
+
+## Colaboradores
+
+Agradecimiento a **Keylor Garcia** y **Andres Baltodano**, quienes ayudaron en una versión inicial del proyecto.
