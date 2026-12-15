@@ -31,7 +31,6 @@ if (!isset($_SESSION['perfil'])) {
                 <p>La música que escuchas, la comida que se te antoja y el deporte que practicas te acercan a personas con tus mismos gustos.</p>
                 <div class="portada-acciones">
                     <a class="btn btn-primary btn-lg" href="index.php?vista=chat">Ver personas afines</a>
-                    <a class="btn btn-claro btn-lg" href="index.php?vista=musica">Explorar música</a>
                 </div>
             </div>
             <div class="portada-discos" id="portadaDiscos" aria-hidden="true"></div>

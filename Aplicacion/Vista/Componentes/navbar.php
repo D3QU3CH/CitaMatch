@@ -6,8 +6,8 @@ $usuarioActivo = $_SESSION['perfil']['tbperfilnombre'] ?? null;
 // Orden por importancia: conocer gente primero, luego descubrir gustos y, al final, la vida social.
 $enlacesCliente = [
     'cliente' => 'Inicio',
-    'musica' => 'Música',
     'chat' => 'Chat',
+    'musica' => 'Música',
     'descubrircomida' => 'Comida',
     'descubrirdeporte' => 'Deporte',
     'grupos' => 'Grupos',
