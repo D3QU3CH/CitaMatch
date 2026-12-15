@@ -18,7 +18,6 @@
         enviar: document.getElementById('chatEnviar'),
         estado: document.getElementById('chatEstado'),
         avatar: document.getElementById('chatAvatar'),
-        verPerfil: document.getElementById('chatVerPerfil'),
         buscar: document.getElementById('chatBuscar'),
         resultados: document.getElementById('chatResultados'),
         secciones: document.getElementById('chatSecciones')
@@ -333,12 +332,11 @@
         var nombreOtro = conversacion.tbperfilnombreotro || ('Perfil ' + conversacion.tbperfilidotro);
         if (el.nombre) el.nombre.textContent = nombreOtro;
         if (el.avatar) {
+            // Tocar el avatar abre el perfil de la otra persona
             el.avatar.textContent = nombreOtro.charAt(0).toUpperCase();
+            el.avatar.href = 'index.php?vista=persona&id=' + conversacion.tbperfilidotro;
+            el.avatar.setAttribute('aria-label', 'Ver el perfil de ' + nombreOtro);
             el.avatar.classList.remove('d-none');
-        }
-        if (el.verPerfil) {
-            el.verPerfil.href = 'index.php?vista=persona&id=' + conversacion.tbperfilidotro;
-            el.verPerfil.classList.remove('d-none');
         }
         if (el.mensajes) el.mensajes.innerHTML = '';
         if (el.mensajesVacio) el.mensajesVacio.classList.add('d-none');
@@ -377,6 +375,14 @@
     }
 
     function abrirConOtroPerfil(perfilIdOtro) {
+        // Si ya hay un chat con esa persona se abre ese: solo existe uno por pareja
+        var abierta = estado.conversaciones.filter(function (c) {
+            return c.tbperfilidotro === parseInt(perfilIdOtro, 10);
+        })[0];
+        if (abierta) {
+            abrirConversacion(abierta);
+            return Promise.resolve();
+        }
         return enviar({ accion: 'obtenerOCrearConversacion', perfilId: perfilIdOtro })
             .then(function (respuesta) {
                 if (!respuesta.exito) {

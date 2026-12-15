@@ -1312,7 +1312,9 @@ CREATE TABLE IF NOT EXISTS `tbconversacion` (
   `tbperfilid2` int NOT NULL,
   `tbconversacionfechacreacion` datetime NOT NULL,
   PRIMARY KEY (`tbconversacionid`),
-  UNIQUE KEY `uq_conversacion_perfiles` (`tbperfilid1`, `tbperfilid2`)
+  UNIQUE KEY `uq_conversacion_perfiles` (`tbperfilid1`, `tbperfilid2`),
+  -- Un solo chat por pareja: el id menor siempre va primero
+  CONSTRAINT `chk_conversacion_orden` CHECK (`tbperfilid1` < `tbperfilid2`)
 );
 
 CREATE TABLE IF NOT EXISTS `tbmensaje` (

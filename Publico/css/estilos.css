@@ -3262,3 +3262,16 @@ a.persona-fila-enlace:hover strong {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* El avatar de la cabecera del chat abre el perfil */
+.chat-avatar-enlace {
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-avatar-enlace:hover,
+.chat-avatar-enlace:focus-visible {
+    color: #FFFFFF;
+    transform: scale(1.08);
+    box-shadow: 0 0 0 3px #FFE9F2, 0 0 0 5px #DD2476;
+}

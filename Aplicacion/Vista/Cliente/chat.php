@@ -57,9 +57,8 @@ $conversacionSolicitada = (int) ($_GET['con'] ?? 0);
 
             <section class="chat-ventana" id="chatVentana">
                 <header class="chat-cabecera">
-                    <span class="chat-avatar d-none" id="chatAvatar" aria-hidden="true"></span>
+                    <a class="chat-avatar chat-avatar-enlace d-none" id="chatAvatar" href="#" title="Ver perfil"></a>
                     <h1 class="chat-cabecera-nombre" id="chatNombre">Tus mensajes</h1>
-                    <a class="btn btn-sm btn-outline-primary d-none" id="chatVerPerfil" href="#"><i class="bi bi-person" aria-hidden="true"></i> Ver perfil</a>
                 </header>
 
                 <div class="chat-mensajes" id="chatMensajes">

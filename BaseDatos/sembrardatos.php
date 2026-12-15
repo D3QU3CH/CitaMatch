@@ -404,7 +404,8 @@ function conversar(array $a, array $b, $leidoHasta = 1.0)
 
     $inicio = new DateTime('-' . mt_rand(1, 20) . ' days');
     $inicio->setTime(mt_rand(8, 21), mt_rand(0, 59));
-    $insConv->execute([$a['id'], $b['id'], $inicio->format('Y-m-d H:i:s')]);
+    // Siempre el id menor primero: así la app reconoce que ya existe un chat entre ambas personas
+    $insConv->execute([min($a['id'], $b['id']), max($a['id'], $b['id']), $inicio->format('Y-m-d H:i:s')]);
     $conv = (int) $db->lastInsertId();
 
     $cantidad = mt_rand(4, 12);

@@ -43,11 +43,16 @@ class ConversacionModelo
                 FROM tbconversacion c
                 INNER JOIN tbperfil o
                     ON o.tbperfilid = CASE WHEN c.tbperfilid1 = :perfilCaso THEN c.tbperfilid2 ELSE c.tbperfilid1 END
-                WHERE c.tbperfilid1 = :menor AND c.tbperfilid2 = :mayor";
+                WHERE (c.tbperfilid1 = :menor AND c.tbperfilid2 = :mayor)
+                   OR (c.tbperfilid1 = :mayor2 AND c.tbperfilid2 = :menor2)
+                ORDER BY c.tbconversacionid
+                LIMIT 1";
         $stmt = $this->conexion->prepare($sql);
         $stmt->bindValue(':perfilCaso', (int) $perfilId, PDO::PARAM_INT);
         $stmt->bindValue(':menor', (int) $menor, PDO::PARAM_INT);
         $stmt->bindValue(':mayor', (int) $mayor, PDO::PARAM_INT);
+        $stmt->bindValue(':menor2', (int) $menor, PDO::PARAM_INT);
+        $stmt->bindValue(':mayor2', (int) $mayor, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetch();
     }
@@ -90,7 +95,7 @@ class ConversacionModelo
             if ($e->getCode() !== '23000') {
                 throw $e;
             }
-            return ['exito' => false, 'mensaje' => 'No se pudo crear la conversación.'];
+            // Otra petición la creó al mismo tiempo: se usa esa, nunca una segunda
         }
 
         $creada = $this->buscar($menor, $mayor, $perfilId1);
