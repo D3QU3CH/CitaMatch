@@ -17,6 +17,8 @@ La primera vez, `iniciar.bat` crea `.env` a partir de `.env.example`. Ahí se co
 
 Usuarios de ejemplo: `admin` y `cliente`, con contraseña `B7K2M9R4`.
 
+Datos de demostración (60 personas con escuchas, swipes, conversaciones, grupos y retos): `php BaseDatos/sembrardatos.php`. Se puede repetir sin duplicar; `--borrar` los quita. Todas usan la contraseña `B7K2M9R4`.
+
 Base de datos en el navegador: http://localhost/phpmyadmin (con Apache encendido en XAMPP).
 
 ## Cómo funciona cada módulo
