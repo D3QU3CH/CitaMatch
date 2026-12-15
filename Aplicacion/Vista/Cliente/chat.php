@@ -26,50 +26,57 @@ $conversacionSolicitada = (int) ($_GET['con'] ?? 0);
 
     <?php include APP_PATH . '/Vista/Componentes/navbar.php'; ?>
 
-    <main>
-        <div class="container-lg px-lg-4 py-4">
-            <div class="chat-panel">
-                <div class="chat-lista" id="chatLista">
-                    <h3 class="h6 mb-2 fw-semibold" style="color:var(--color-texto)">Conversaciones</h3>
-                    <p class="small mb-2" style="color:var(--color-texto-suave)" id="chatListaVacia">
-                        Cargando conversaciones...
-                    </p>
+    <main class="chat-pagina">
+        <div class="chat-panel">
+            <aside class="chat-lista" id="chatLista">
+                <div class="chat-buscador">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" id="chatBuscar" class="form-control" placeholder="Buscar personas por nombre de usuario" autocomplete="off" aria-label="Buscar personas por nombre de usuario">
+                </div>
+
+                <section class="chat-resultados d-none" id="chatResultados" aria-live="polite"></section>
+
+                <div id="chatSecciones">
+                    <h2 class="chat-lista-titulo">Mensajes</h2>
+                    <p class="chat-vacio mb-2" id="chatListaVacia">Cargando conversaciones...</p>
                     <ul class="chat-conversaciones list-unstyled mb-0" id="chatConversaciones"></ul>
 
-                    <div class="chat-busqueda-afinidades mt-4 pt-3 border-top" id="chatAfinidadesSeccion">
-                        <h3 class="h6 mb-1 fw-semibold" style="color:var(--color-texto)">Descubrir afinidades</h3>
-                        <p class="small mb-2" style="color:var(--color-texto-suave)">Conecta con personas afines a tus gustos:</p>
-                        <div class="btn-group btn-group-sm w-100 mb-2" role="group" aria-label="Categoría de afinidad">
-                            <button type="button" class="btn btn-outline-primary active" id="btnAfinidadComida" data-cat="comida"><i class="bi bi-egg-fried" aria-hidden="true"></i> Comida</button>
-                            <button type="button" class="btn btn-outline-primary" id="btnAfinidadDeporte" data-cat="deporte"><i class="bi bi-bicycle" aria-hidden="true"></i> Deporte</button>
-                            <button type="button" class="btn btn-outline-primary" id="btnAfinidadMusica" data-cat="musica"><i class="bi bi-music-note-beamed" aria-hidden="true"></i> Música</button>
+                    <section class="chat-sugeridas" id="chatAfinidadesSeccion">
+                        <h2 class="chat-lista-titulo">Sugeridas para ti</h2>
+                        <div class="chat-pestanas" role="group" aria-label="Categoría de afinidad">
+                            <button type="button" class="active" data-cat="musica">Música</button>
+                            <button type="button" data-cat="comida">Comida</button>
+                            <button type="button" data-cat="deporte">Deporte</button>
                         </div>
                         <div id="chatListaCoincidencias" class="coincidencias-contenedor">
-                            <p class="small mb-0" style="color:var(--color-texto-suave)" id="chatCoincidenciasEstado">Cargando afinidades...</p>
+                            <p class="chat-vacio mb-0">Cargando sugerencias...</p>
                         </div>
+                    </section>
+                </div>
+            </aside>
+
+            <section class="chat-ventana" id="chatVentana">
+                <header class="chat-cabecera">
+                    <span class="chat-avatar d-none" id="chatAvatar" aria-hidden="true"></span>
+                    <h1 class="chat-cabecera-nombre" id="chatNombre">Tus mensajes</h1>
+                    <a class="btn btn-sm btn-outline-primary d-none" id="chatVerPerfil" href="#"><i class="bi bi-person" aria-hidden="true"></i> Ver perfil</a>
+                </header>
+
+                <div class="chat-mensajes" id="chatMensajes">
+                    <div class="chat-bienvenida" id="chatMensajesVacio">
+                        <i class="bi bi-chat-heart" aria-hidden="true"></i>
+                        <p>Elige una conversación o busca a alguien por su nombre de usuario para empezar.</p>
                     </div>
                 </div>
 
-                <div class="chat-ventana d-flex flex-column" id="chatVentana">
-                    <div class="chat-cabecera">
-                        <h2 class="h6 mb-0" id="chatNombre" style="color:var(--color-texto)">Selecciona una conversación</h2>
-                    </div>
+                <form class="chat-form" id="chatForm">
+                    <input type="text" class="form-control" id="chatTexto" maxlength="1000"
+                        placeholder="Escribe un mensaje" autocomplete="off" disabled aria-label="Mensaje">
+                    <button type="submit" class="btn btn-primary chat-enviar" id="chatEnviar" disabled aria-label="Enviar"><i class="bi bi-send-fill" aria-hidden="true"></i></button>
+                </form>
 
-                    <div class="chat-mensajes flex-grow-1" id="chatMensajes">
-                        <p class="chat-vacio mb-0" id="chatMensajesVacio">
-                            Los mensajes aparecerán aquí.
-                        </p>
-                    </div>
-
-                    <form class="chat-form" id="chatForm">
-                        <input type="text" class="form-control" id="chatTexto" maxlength="1000"
-                            placeholder="Escribe un mensaje..." autocomplete="off" disabled>
-                        <button type="submit" class="btn btn-primary" id="chatEnviar" disabled>Enviar</button>
-                    </form>
-
-                    <p class="chat-estado small mb-0" id="chatEstado"></p>
-                </div>
-            </div>
+                <p class="chat-estado small mb-0" id="chatEstado"></p>
+            </section>
         </div>
     </main>
 

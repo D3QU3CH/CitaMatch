@@ -36,7 +36,7 @@ class ComidaLinkModelo
               KEY `idx_microlink_perfil_fecha` (`tbperfilid`, `tbmicrolinkcontrolfecha`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
-            $tablas = ['tbmensaje', 'tbcomunidadmensaje', 'tbgrupomensaje', 'tbcancionchat'];
+            $tablas = ['tbmensaje', 'tbgrupomensaje', 'tbcancionchat'];
             foreach ($tablas as $tabla) {
                 $colsChat = $this->conexion->query("SHOW COLUMNS FROM `{$tabla}` LIKE 'tbcomidaid'")->fetchAll();
                 if (empty($colsChat)) {

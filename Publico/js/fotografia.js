@@ -300,7 +300,7 @@
                             '<h4 class="h6 mb-0 fw-bold text-truncate">' + escapeHtml(foto.tbretofototitulo) + '</h4>' +
                             '<span class="badge bg-warning text-dark fw-bold"><i class="bi bi-star-fill"></i> ' + (foto.promediovotos > 0 ? foto.promediovotos : '0.00') + '</span>' +
                         '</div>' +
-                        '<div class="small text-muted mb-2">Por: <a href="' + (foto.esPropia ? 'index.php?vista=miperfil' : 'index.php?vista=perfil&id=' + foto.tbperfilid) + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(foto.autornombre) + '</a></div>' +
+                        '<div class="small text-muted mb-2">Por: <a href="' + (foto.esPropia ? 'index.php?vista=miperfil' : 'index.php?vista=persona&id=' + foto.tbperfilid) + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(foto.autornombre) + '</a></div>' +
                         (foto.tbretofotodescripcion ? '<p class="small text-secondary mb-2">' + escapeHtml(foto.tbretofotodescripcion) + '</p>' : '') +
                         '<div class="d-flex flex-wrap gap-1 mb-3">' +
                             '<span class="badge bg-light text-dark border" style="font-size:0.7rem;">' + escapeHtml(foto.tbretofotocomposicion || 'Horizontal') + '</span>' +
@@ -606,7 +606,7 @@
                                     '</div>' +
                                     '<span class="badge ' + bClass + ' mb-1">' + med + '</span>' +
                                     '<div class="fw-semibold text-truncate small">' + escapeHtml(pf.tbretofototitulo) + '</div>' +
-                                    '<small class="text-secondary">Por <a href="index.php?vista=perfil&id=' + pf.tbperfilid + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(pf.autornombre) + '</a> (<i class="bi bi-star-fill"></i> ' + pf.promediovotos + ')</small>' +
+                                    '<small class="text-secondary">Por <a href="index.php?vista=persona&id=' + pf.tbperfilid + '" class="text-decoration-none fw-semibold" style="color: var(--color-primario);">' + escapeHtml(pf.autornombre) + '</a> (<i class="bi bi-star-fill"></i> ' + pf.promediovotos + ')</small>' +
                                 '</div>' +
                             '</div>';
                         });

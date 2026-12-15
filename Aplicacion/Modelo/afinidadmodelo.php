@@ -67,7 +67,7 @@ class AfinidadModelo
         $miembrosNuevos = 0;
 
         foreach ($cohortes as $cohorte) {
-            $origen = $this->origenCohorte($cohorte['tipo'], $cohorte['categoria'], $cohorte['tema'], $cohorte['perfiles']);
+            $origen = 'chat';
 
             [$afinidadId, $estado] = $this->asegurarAfinidad(
                 $cohorte['tipo'],
@@ -131,32 +131,6 @@ class AfinidadModelo
 
         // Solo cohortes con dos o mas perfiles distintos.
         return array_values(array_filter($agrupadas, fn ($c) => count($c['perfiles']) >= 2));
-    }
-
-    private function origenCohorte($tipo, $categoria, $tema, array $perfiles)
-    {
-        if (empty($perfiles)) {
-            return 'comunidad';
-        }
-
-        $marcadores = implode(',', array_fill(0, count($perfiles), '?'));
-        $sql = "SELECT COUNT(*) FROM tbperfiltema
-                WHERE tbperfiltematipo = ? AND tbperfiltemacategoria = ? AND tbperfiltematema = ?
-                  AND tbperfiltemaorigen = 'chat' AND tbperfilid IN ($marcadores)";
-        $stmt = $this->conexion->prepare($sql);
-
-        $indice = 1;
-        $stmt->bindValue($indice++, $tipo);
-        $stmt->bindValue($indice++, $categoria);
-        $stmt->bindValue($indice++, $tema);
-
-        foreach ($perfiles as $perfilId) {
-            $stmt->bindValue($indice++, (int) $perfilId, PDO::PARAM_INT);
-        }
-
-        $stmt->execute();
-
-        return ((int) $stmt->fetchColumn()) > 0 ? 'chat' : 'comunidad';
     }
 
     private function asegurarAfinidad($tipo, $categoria, $tema, $origen, $ahora)

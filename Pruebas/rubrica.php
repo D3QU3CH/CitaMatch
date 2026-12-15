@@ -5,7 +5,6 @@ require_once APP_PATH . '/Utilidades/validacion.php';
 require_once APP_PATH . '/Utilidades/autenticacion.php';
 require_once APP_PATH . '/Modelo/perfilmodelo.php';
 require_once APP_PATH . '/Modelo/generomodelo.php';
-require_once APP_PATH . '/Modelo/eventomodelo.php';
 require_once APP_PATH . '/Modelo/cancionmodelo.php';
 require_once APP_PATH . '/Modelo/ubicacionmodelo.php';
 
@@ -59,13 +58,11 @@ $sufijo = substr(bin2hex(random_bytes(4)), 0, 6);
 
 $perfilModelo = new PerfilModelo();
 $generoModelo = new GeneroModelo();
-$eventoModelo = new EventoModelo();
 $cancionModelo = new CancionModelo();
 $ubicacionModelo = new UbicacionModelo();
 
 $perfilId = null;
 $generoId = null;
-$eventoId = null;
 $cancionId = null;
 
 try {
@@ -91,15 +88,6 @@ try {
     assertTrue($generoModelo->existeNombre(strtolower($nombreGenero)) === true, 'Género: detecta duplicado sin distinguir mayúsculas');
     assertTrue($generoModelo->existeNombre($nombreGenero, $generoId) === false, 'Género: al editarse a sí mismo no se marca duplicado');
 
-    // Evento (nombre + fecha).
-    $nombreEvento = "Evento_$sufijo";
-    $fechaEvento = '2000-01-01';
-    $eventoId = $eventoModelo->insert(new Evento(null, $generoId, $nombreEvento, 'Artista', 'Lugar', 9.93, -84.08, $fechaEvento, '20:00'));
-    assertTrue($eventoId > 0, 'Evento: se crea un registro de prueba');
-    assertTrue($eventoModelo->existeEvento(strtoupper($nombreEvento), $fechaEvento) === true, 'Evento: detecta duplicado sin distinguir mayúsculas');
-    assertTrue($eventoModelo->existeEvento($nombreEvento, $fechaEvento, $eventoId) === false, 'Evento: al editarse a sí mismo no se marca duplicado');
-    assertTrue($eventoModelo->existeEvento($nombreEvento, '2001-02-02') === false, 'Evento: distinta fecha no se marca duplicado');
-
     // Canción (nombre + artista).
     $nombreCancion = "Cancion_$sufijo";
     $cancionId = $cancionModelo->insert(new Cancion(null, $generoId, $nombreCancion, 'Artista', 'https://ejemplo.com/a.mp3', true));
@@ -111,11 +99,6 @@ try {
     if ($cancionId !== null) {
         $stmt = $conexion->prepare("DELETE FROM tbcancion WHERE tbcancionid = :id");
         $stmt->bindValue(':id', (int) $cancionId, PDO::PARAM_INT);
-        $stmt->execute();
-    }
-    if ($eventoId !== null) {
-        $stmt = $conexion->prepare("DELETE FROM tbevento WHERE tbeventoid = :id");
-        $stmt->bindValue(':id', (int) $eventoId, PDO::PARAM_INT);
         $stmt->execute();
     }
     if ($generoId !== null) {

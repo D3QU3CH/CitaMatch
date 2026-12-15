@@ -16,8 +16,21 @@
         form: document.getElementById('chatForm'),
         texto: document.getElementById('chatTexto'),
         enviar: document.getElementById('chatEnviar'),
-        estado: document.getElementById('chatEstado')
+        estado: document.getElementById('chatEstado'),
+        avatar: document.getElementById('chatAvatar'),
+        verPerfil: document.getElementById('chatVerPerfil'),
+        buscar: document.getElementById('chatBuscar'),
+        resultados: document.getElementById('chatResultados'),
+        secciones: document.getElementById('chatSecciones')
     };
+
+    function crearAvatar(nombre) {
+        var a = document.createElement('span');
+        a.className = 'chat-avatar';
+        a.setAttribute('aria-hidden', 'true');
+        a.textContent = String(nombre || '?').charAt(0).toUpperCase();
+        return a;
+    }
 
     var estado = {
         conversaciones: [],
@@ -75,7 +88,7 @@
             if (el.listaVacia) {
                 el.listaVacia.className = 'chat-vacio mb-2';
                 el.listaVacia.style.color = '';
-                el.listaVacia.textContent = 'Todavía no tienes conversaciones. Envía un mensaje desde tus afinidades abajo.';
+                el.listaVacia.textContent = 'Todavía no tienes conversaciones. Busca a alguien arriba o escribe a una persona sugerida.';
                 el.listaVacia.classList.remove('d-none');
             }
             return;
@@ -94,16 +107,22 @@
             boton.type = 'button';
             boton.className = 'chat-conversacion-boton';
 
+            var nombreOtro = conversacion.tbperfilnombreotro || ('Perfil ' + conversacion.tbperfilidotro);
+            boton.appendChild(crearAvatar(nombreOtro));
+            var cuerpo = document.createElement('span');
+            cuerpo.className = 'chat-conversacion-cuerpo';
+            boton.appendChild(cuerpo);
+
             var nombre = document.createElement('span');
             nombre.className = 'chat-conversacion-nombre';
-            nombre.textContent = conversacion.tbperfilnombreotro || ('Perfil ' + conversacion.tbperfilidotro);
-            boton.appendChild(nombre);
+            nombre.textContent = nombreOtro;
+            cuerpo.appendChild(nombre);
 
             if (conversacion.tbmensajenoleidos > 0) {
                 var badge = document.createElement('span');
                 badge.className = 'chat-badge';
                 badge.textContent = conversacion.tbmensajenoleidos;
-                boton.appendChild(badge);
+                nombre.appendChild(badge);
             }
 
             var previo = document.createElement('span');
@@ -112,7 +131,7 @@
             previo.textContent = (conversacion.tbmensajetextoultimo
                 ? (emisorYo ? 'Tú: ' : '') + conversacion.tbmensajetextoultimo
                 : 'Sin mensajes todavía');
-            boton.appendChild(previo);
+            cuerpo.appendChild(previo);
 
             boton.addEventListener('click', function () {
                 abrirConversacion(conversacion);
@@ -311,9 +330,15 @@
         estado.consultando = false;
         estado.vistos = {};
 
-        if (el.nombre) {
-            el.nombre.textContent = conversacion.tbperfilnombreotro
-                || ('Perfil ' + conversacion.tbperfilidotro);
+        var nombreOtro = conversacion.tbperfilnombreotro || ('Perfil ' + conversacion.tbperfilidotro);
+        if (el.nombre) el.nombre.textContent = nombreOtro;
+        if (el.avatar) {
+            el.avatar.textContent = nombreOtro.charAt(0).toUpperCase();
+            el.avatar.classList.remove('d-none');
+        }
+        if (el.verPerfil) {
+            el.verPerfil.href = 'index.php?vista=persona&id=' + conversacion.tbperfilidotro;
+            el.verPerfil.classList.remove('d-none');
         }
         if (el.mensajes) el.mensajes.innerHTML = '';
         if (el.mensajesVacio) el.mensajesVacio.classList.add('d-none');
@@ -413,6 +438,7 @@
         activarEnvio(false);
         if (el.form) el.form.addEventListener('submit', enviarMensaje);
         configurarBotonesAfinidad();
+        configurarBuscador();
 
         cargarConversaciones().then(function () {
             if (conversacionInicial > 0 && conversacionInicial !== perfilId) {
@@ -459,7 +485,7 @@
                         'Juega el mini-juego de <a href="index.php?vista=descubrir' + escapeHtml(categoria) + '" style="color:var(--color-primario)">' + escapeHtml(catNombre) + '</a> para generarlas.';
                 } else {
                     p.innerHTML = 'Aún no tienes afinidades de <strong>Música</strong>. ' +
-                        'Escucha canciones en <a href="index.php?vista=cliente" style="color:var(--color-primario)">Inicio</a> para generar tu perfil musical.';
+                        'Escucha canciones en <a href="index.php?vista=musica" style="color:var(--color-primario)">Música</a> para generar tu perfil musical.';
                 }
             } else {
                 p.textContent = msgErr;
@@ -479,33 +505,15 @@
         }
 
         var lista = document.createElement('ul');
-        lista.className = 'coincidencias-lista mt-2';
+        lista.className = 'personas-lista';
         datos.forEach(function (coincidencia) {
-            var li = document.createElement('li');
-            li.className = 'd-flex justify-content-between align-items-center gap-2';
-
-            var nombreMostrar = coincidencia.tbperfilnombre || ('Perfil ' + coincidencia.tbperfilid);
-            if (coincidencia.mostrarNombres === false) {
-                nombreMostrar = 'Perfil reservado';
-            }
-
-            var info = document.createElement('div');
-            info.className = 'small fw-semibold text-truncate';
-            info.style.color = 'var(--color-texto)';
-            info.textContent = nombreMostrar;
-
-            var boton = document.createElement('button');
-            boton.type = 'button';
-            boton.className = 'btn btn-sm';
-            boton.style.cssText = 'background:var(--color-primario);color:#fff;border:none;border-radius:var(--radio-control);font-size:0.8rem;padding:0.25rem 0.65rem;white-space:nowrap;flex-shrink:0;';
-            boton.textContent = 'Enviar mensaje';
-            boton.addEventListener('click', function () {
-                abrirConOtroPerfil(coincidencia.tbperfilid);
-            });
-
-            li.appendChild(info);
-            li.appendChild(boton);
-            lista.appendChild(li);
+            var reservado = coincidencia.mostrarNombres === false;
+            lista.appendChild(filaPersona({
+                tbperfilid: coincidencia.tbperfilid,
+                tbperfilnombre: reservado ? 'Perfil reservado' : (coincidencia.tbperfilnombre || ('Perfil ' + coincidencia.tbperfilid)),
+                afinidad: typeof coincidencia.score === 'number' ? Math.round(coincidencia.score * 100) : null,
+                reservado: reservado
+            }));
         });
         contenedor.appendChild(lista);
     }
@@ -531,8 +539,10 @@
     }
 
     function configurarBotonesAfinidad() {
-        var botones = document.querySelectorAll('#chatAfinidadesSeccion [data-cat]');
+        var seccion = document.getElementById('chatAfinidadesSeccion');
         var contenedor = document.getElementById('chatListaCoincidencias');
+        if (!seccion) return;
+        var botones = seccion.querySelectorAll('[data-cat]');
 
         botones.forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -544,7 +554,7 @@
                     renderAfinidades(cat, _cacheCatChat[cat]);
                 } else {
                     if (contenedor) {
-                        contenedor.innerHTML = '<p class="small mb-0" style="color:var(--color-texto-suave)">Cargando afinidades...</p>';
+                        contenedor.innerHTML = '<p class="chat-vacio mb-0">Cargando sugerencias...</p>';
                     }
                     cargarAfinidadesCat(cat);
                 }
@@ -553,10 +563,94 @@
 
         // Pre-cargar las 3 categorías en paralelo al abrir el chat
         if (contenedor) {
-            contenedor.innerHTML = '<p class="small mb-0" style="color:var(--color-texto-suave)">Cargando afinidades...</p>';
+            contenedor.innerHTML = '<p class="chat-vacio mb-0">Cargando sugerencias...</p>';
         }
         ['comida', 'deporte', 'musica'].forEach(function (cat) {
             cargarAfinidadesCat(cat);
+        });
+    }
+
+    // Fila de una persona (sugerida o resultado de búsqueda): abre su perfil o le escribe directo
+    function filaPersona(p) {
+        var li = document.createElement('li');
+        li.className = 'persona-fila';
+        var enlace = document.createElement(p.reservado ? 'span' : 'a');
+        enlace.className = 'persona-fila-enlace';
+        if (!p.reservado) enlace.href = 'index.php?vista=persona&id=' + p.tbperfilid;
+        enlace.appendChild(crearAvatar(p.tbperfilnombre));
+        var cuerpo = document.createElement('span');
+        cuerpo.className = 'persona-fila-cuerpo';
+        var nombre = document.createElement('strong');
+        nombre.textContent = p.tbperfilnombre;
+        cuerpo.appendChild(nombre);
+        var detalle = document.createElement('small');
+        var partes = [];
+        if (p.afinidad !== null && p.afinidad !== undefined) partes.push(p.afinidad + '% de afinidad');
+        if (p.ubicacion) partes.push(p.ubicacion);
+        detalle.textContent = partes.length ? partes.join(', ') : 'Sin datos de afinidad todavía';
+        cuerpo.appendChild(detalle);
+        enlace.appendChild(cuerpo);
+        li.appendChild(enlace);
+
+        var boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'persona-fila-mensaje';
+        boton.setAttribute('aria-label', 'Enviar mensaje a ' + p.tbperfilnombre);
+        boton.title = 'Enviar mensaje';
+        boton.innerHTML = '<i class="bi bi-chat-dots" aria-hidden="true"></i>';
+        boton.addEventListener('click', function () {
+            if (el.buscar && el.buscar.value) {
+                el.buscar.value = '';
+                mostrarBusqueda(false);
+            }
+            abrirConOtroPerfil(p.tbperfilid);
+        });
+        li.appendChild(boton);
+        return li;
+    }
+
+    function mostrarBusqueda(activa) {
+        if (el.resultados) el.resultados.classList.toggle('d-none', !activa);
+        if (el.secciones) el.secciones.classList.toggle('d-none', activa);
+    }
+
+    function configurarBuscador() {
+        if (!el.buscar || !el.resultados) return;
+        var espera = null;
+        var ultima = '';
+        el.buscar.addEventListener('input', function () {
+            var texto = el.buscar.value.trim();
+            clearTimeout(espera);
+            if (texto === '') {
+                mostrarBusqueda(false);
+                return;
+            }
+            mostrarBusqueda(true);
+            espera = setTimeout(function () {
+                ultima = texto;
+                peticion('apipersona.php?accion=buscar&q=' + encodeURIComponent(texto)).then(function (res) {
+                    if (texto !== ultima) return; // llegó tarde una búsqueda anterior
+                    el.resultados.innerHTML = '';
+                    var titulo = document.createElement('h2');
+                    titulo.className = 'chat-lista-titulo';
+                    titulo.textContent = 'Personas';
+                    el.resultados.appendChild(titulo);
+                    var datos = (res && res.exito && res.data) || [];
+                    if (!datos.length) {
+                        var vacio = document.createElement('p');
+                        vacio.className = 'chat-vacio mb-0';
+                        vacio.textContent = 'No hay nadie con el usuario "' + texto + '". Revisa cómo está escrito.';
+                        el.resultados.appendChild(vacio);
+                        return;
+                    }
+                    var lista = document.createElement('ul');
+                    lista.className = 'personas-lista';
+                    datos.forEach(function (p) { lista.appendChild(filaPersona(p)); });
+                    el.resultados.appendChild(lista);
+                }).catch(function () {
+                    el.resultados.innerHTML = '<p class="chat-vacio mb-0">Sin conexión con el servidor.</p>';
+                });
+            }, 250);
         });
     }
 

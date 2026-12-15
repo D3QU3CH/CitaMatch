@@ -210,4 +210,23 @@ class PerfilModelo
 
         return $stmt->fetchAll();
     }
+
+    // Clientes activos cuyo nombre contiene el texto; primero la coincidencia exacta y los que empiezan igual.
+    public function buscarClientes($texto, $excluirId, $limite = 20)
+    {
+        $literal = addcslashes($texto, '\\%_');
+        $sql = "SELECT tbperfilid, tbperfilnombre, tbubicacionid FROM tbperfil
+                WHERE tbperfilactivo = TRUE AND tbperfilrol = 'cliente' AND tbperfilid <> :excluirId
+                  AND tbperfilnombre LIKE :contiene
+                ORDER BY LOWER(tbperfilnombre) = LOWER(:exacto) DESC, tbperfilnombre LIKE :empieza DESC, tbperfilnombre
+                LIMIT " . (int) $limite;
+        $stmt = $this->conexion->prepare($sql);
+        $stmt->bindValue(':excluirId', (int) $excluirId, PDO::PARAM_INT);
+        $stmt->bindValue(':contiene', '%' . $literal . '%');
+        $stmt->bindValue(':exacto', $texto);
+        $stmt->bindValue(':empieza', $literal . '%');
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
 }

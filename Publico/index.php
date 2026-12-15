@@ -31,10 +31,10 @@ if ($vista === 'logout') {
 $vistasPublicas = ['login', 'registro', 'ayudapublica'];
 
 // Vistas exclusivas de admin
-$vistasAdmin = ['perfiles', 'perfilaccesos', 'perfilreproducciones', 'canciones', 'generos', 'perfilado', 'eventos', 'analisisdiscurso', 'comidas', 'deportes'];
+$vistasAdmin = ['perfiles', 'perfilaccesos', 'perfilreproducciones', 'canciones', 'generos', 'perfilado', 'analisisdiscurso', 'comidas', 'deportes'];
 
 // Vistas exclusivas de cliente
-$vistasCliente = ['cliente', 'musica', 'perfil', 'miperfil', 'cambiarContra', 'descubrircomida', 'descubrirdeporte', 'chat', 'comunidades', 'notificaciones', 'grupos', 'fotografia', 'ayuda'];
+$vistasCliente = ['cliente', 'musica', 'persona', 'perfil', 'miperfil', 'cambiarContra', 'descubrircomida', 'descubrirdeporte', 'chat', 'notificaciones', 'grupos', 'fotografia', 'ayuda'];
 
 if (!in_array($vista, $vistasPublicas, true)) {
 
@@ -85,6 +85,9 @@ switch ($vista) {
     case 'cliente':
         require_once APP_PATH . '/Vista/Cliente/index.php';
         break;
+    case 'persona':
+        require_once APP_PATH . '/Vista/Cliente/persona.php';
+        break;
     case 'musica':
         require_once APP_PATH . '/Vista/Cliente/musica.php';
         break;
@@ -106,9 +109,6 @@ switch ($vista) {
     case 'chat':
         require_once APP_PATH . '/Vista/Cliente/chat.php';
         break;
-    case 'comunidades':
-        require_once APP_PATH . '/Vista/Cliente/comunidades.php';
-        break;
     case 'notificaciones':
         require_once APP_PATH . '/Vista/Cliente/notificaciones.php';
         break;
@@ -129,9 +129,6 @@ switch ($vista) {
         break;
     case 'generos':
         require_once APP_PATH . '/Vista/Admin/generos.php';
-        break;
-    case 'eventos':
-        require_once APP_PATH . '/Vista/Admin/eventos.php';
         break;
     case 'analisisdiscurso':
         require_once APP_PATH . '/Vista/Admin/analisisdiscurso.php';

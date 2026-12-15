@@ -45,13 +45,12 @@ $grupos = [
         ['descubrircomida', 'egg-fried', 'Comida', 'Desliza los platos que se te antojan'],
         ['descubrirdeporte', 'bicycle', 'Deporte', 'Elige las actividades que practicas'],
     ]],
-    ['Conoce personas', 'Te mostramos con quién tienes más en común.', [
-        ['chat', 'chat-heart', 'Personas afines', 'Coincidencias en música, comida y deporte'],
+    ['Conoce personas', 'Busca a alguien o mira con quién tienes más en común.', [
+        ['chat', 'chat-heart', 'Chat y personas', 'Busca por nombre de usuario y revisa tus sugeridos'],
         ['notificaciones', 'bell', 'Notificaciones', 'Afinidades nuevas e invitaciones'],
-        ['grupos', 'people', 'Grupos', 'Chats que nacen de una afinidad aceptada'],
     ]],
-    ['Comparte', 'Conversa y participa con toda la comunidad.', [
-        ['comunidades', 'globe2', 'Comunidades', 'Salas abiertas por tema'],
+    ['Comparte', 'Conversa en grupo y participa en retos.', [
+        ['grupos', 'people', 'Grupos', 'Chats que nacen de una afinidad aceptada'],
         ['fotografia', 'camera', 'Retos de foto', 'Sube fotos y vota las de los demás'],
     ]],
 ];

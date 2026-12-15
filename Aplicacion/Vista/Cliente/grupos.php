@@ -48,7 +48,7 @@ $grupoSolicitado = (int) ($_GET['grupo'] ?? 0);
                 </p>
             </div>
 
-            <div class="chat-panel comunidad-panel d-none" id="grupoSala">
+            <div class="chat-panel grupo-panel d-none" id="grupoSala">
                 <div class="chat-ventana d-flex flex-column">
                     <div class="chat-cabecera border-bottom d-flex align-items-center gap-2">
                         <button type="button" class="btn btn-sm btn-outline-secondary" id="grupoVolver">

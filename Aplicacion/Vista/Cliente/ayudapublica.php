@@ -143,16 +143,15 @@
 
             <!-- 5. Chat y afinidades -->
             <div class="ayuda-publica-card">
-                <h2>5. Chat directo y búsqueda de afinidades</h2>
-                <p>En la pestaña <em>Chat</em> encontrarás el buscador de afinidades por categoría (Comida, Deporte y Música).</p>
-                <p class="mb-0 small text-secondary">El algoritmo compara tus vectores de gustos con los de otros usuarios y te muestra el porcentaje de afinidad. Con solo presionar <em>"Enviar mensaje"</em>, se abrirá una conversación privada.</p>
+                <h2>5. Chat, búsqueda de personas y perfiles</h2>
+                <p>En la pestaña <em>Chat</em> puedes buscar personas por su nombre de usuario y ver sugerencias según tus gustos de Comida, Deporte y Música.</p>
+                <p class="mb-0 small text-secondary">En el perfil de cada persona verás cuánta afinidad tienen y qué gustos comparten. Con <em>"Enviar mensaje"</em> se abre una conversación privada.</p>
             </div>
 
-            <!-- 6. Comunidades, Grupos y Notificaciones -->
+            <!-- 6. Grupos y Notificaciones -->
             <div class="ayuda-publica-card">
-                <h2>6. Comunidades, Grupos y Notificaciones</h2>
+                <h2>6. Grupos y Notificaciones</h2>
                 <ul>
-                    <li><strong>Comunidades:</strong> salas abiertas organizadas por temática (Música, Comida y Deporte) con moderación automática.</li>
                     <li><strong>Grupos:</strong> se crean automáticamente cuando el analizador de discurso detecta intereses compartidos entre dos o más usuarios.</li>
                     <li><strong>Notificaciones:</strong> el ícono de campana te alerta sobre nuevas propuestas de afinidad y mensajes no leídos.</li>
                 </ul>

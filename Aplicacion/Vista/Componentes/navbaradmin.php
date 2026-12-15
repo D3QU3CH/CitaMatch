@@ -31,9 +31,6 @@ $esVistaPerfiles = in_array($vistaActual, ['perfiles', 'perfilaccesos', 'perfilr
                     <a class="nav-link <?= $vistaActual === 'generos' ? 'activo' : '' ?>" href="index.php?vista=generos">Géneros</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= $vistaActual === 'eventos' ? 'activo' : '' ?>" href="index.php?vista=eventos">Eventos</a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link <?= $vistaActual === 'comidas' ? 'activo' : '' ?>" href="index.php?vista=comidas">Comidas</a>
                 </li>
                 <li class="nav-item">

@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../Modelo/ubicacionmodelo.php';
 require_once __DIR__ . '/../Modelo/perfilubicacionmodelo.php';
 require_once __DIR__ . '/../Modelo/perfilmodelo.php';
-require_once __DIR__ . '/../Modelo/eventomodelo.php';
 require_once __DIR__ . '/../Utilidades/geolocalizacion.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -356,20 +355,6 @@ switch ($accion) {
 
             $_SESSION['perfil']['tbubicacionid'] = (int) $nuevoUbicacionId;
 
-            $coincidencias = [];
-            try {
-                $eventoModelo = new EventoModelo();
-                $fechaHoraCaptura = date('Y-m-d H:i:s');
-                $coincidencias = $eventoModelo->registrarPosibleAsistencia(
-                    $perfilId,
-                    $coordenadas['lat'],
-                    $coordenadas['lng'],
-                    $fechaHoraCaptura
-                );
-            } catch (Exception $e) {
-                error_log("registrarPosibleAsistencia: " . $e->getMessage());
-            }
-
             echo json_encode([
                 "exito" => true,
                 "guardado" => true,
@@ -380,8 +365,7 @@ switch ($accion) {
                     "provincia" => $ubicacion['provincia'],
                     "canton" => $ubicacion['canton'],
                     "distrito" => $ubicacion['distrito'],
-                    "origen" => $ubicacion['origen'],
-                    "eventosCoincidentes" => $coincidencias
+                    "origen" => $ubicacion['origen']
                 ]
             ]);
         } catch (Exception $e) {

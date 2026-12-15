@@ -68,48 +68,34 @@
 
                     <!-- 4. Chat 1 a 1 y búsqueda de afinidades -->
                     <div class="ayuda-tarjeta">
-                        <h2>4. Chat directo y búsqueda de afinidades</h2>
-                        <p>En la pestaña <em>Chat</em> encontrarás el buscador de afinidades por categoría (Comida, Deporte y Música), que se carga automáticamente al entrar.</p>
-                        <p class="small mb-0">El algoritmo de recomendación compara tus vectores de gustos con los de otros usuarios y te muestra el porcentaje de afinidad. Con solo presionar <em>"Enviar mensaje"</em>, se abrirá una conversación privada directa.</p>
+                        <h2>4. Chat, búsqueda de personas y perfiles</h2>
+                        <p>En la pestaña <em>Chat</em> puedes buscar a cualquier persona por su nombre de usuario y ver las personas sugeridas por tus gustos de Comida, Deporte y Música.</p>
+                        <p class="small mb-0">Al abrir el perfil de alguien verás sus gustos y cuánta afinidad tienen en cada categoría, con los gustos que comparten. Desde ahí, con <em>"Enviar mensaje"</em>, se abre una conversación privada.</p>
                     </div>
 
                     <!-- 5. Afinidades automáticas y Grupos -->
                     <div class="ayuda-tarjeta">
                         <h2>5. Afinidades automáticas y Grupos</h2>
-                        <p>Cuando participas en comunidades o chats, el analizador de discurso identifica intereses compartidos.</p>
+                        <p>Cuando conversas en los chats, el analizador de discurso identifica intereses compartidos.</p>
                         <p class="small mb-0">Al haber coincidencia, recibirás una notificación. Si dos o más miembros aceptan la recomendación, se crea automáticamente un grupo en la sección <em>Grupos</em> para conversar entre todos.</p>
                     </div>
 
-                    <!-- 6. Comunidades temáticas -->
+                    <!-- 6. Notificaciones -->
                     <div class="ayuda-tarjeta">
-                        <h2>6. Comunidades temáticas</h2>
-                        <p>Son salas abiertas de conversación organizadas por temática: Música, Comida y Deporte.</p>
-                        <p class="small mb-0">Cualquier usuario puede ingresar, leer mensajes y compartir opiniones. Todos los mensajes pasan por un filtro de moderación automática para mantener un ambiente seguro.</p>
-                    </div>
-
-                    <!-- 7. Eventos sociales -->
-                    <div class="ayuda-tarjeta">
-                        <h2>7. Detección automática de eventos</h2>
-                        <p>CitaMatch detecta automáticamente si asistes a un evento mediante tu ubicación geográfica. No necesitas confirmar ni hacer nada: cuando el sistema identifica que estás en la zona de un evento registrado en la plataforma, lo registra de forma silenciosa en segundo plano.</p>
-                        <p class="small mb-0">A partir de esa asistencia detectada, el sistema genera automáticamente afinidades con otros usuarios que también estuvieron en el mismo evento, tomando en cuenta el género musical, el tipo de actividad y otras preferencias relacionadas. Es una forma de conectar personas sin que tengan que hacer nada manual.</p>
-                    </div>
-
-                    <!-- 8. Notificaciones -->
-                    <div class="ayuda-tarjeta">
-                        <h2>8. Notificaciones</h2>
+                        <h2>6. Notificaciones</h2>
                         <p>El ícono de campana en la barra superior te alerta sobre nuevas propuestas de afinidad y mensajes no leídos.</p>
                         <p class="small mb-0">Desde allí puedes aceptar o posponer propuestas de conexión.</p>
                     </div>
 
-                    <!-- 9. Chat en vivo de canciones -->
+                    <!-- 7. Chat en vivo de canciones -->
                     <div class="ayuda-tarjeta">
-                        <h2>9. Chat en vivo por canción</h2>
-                        <p>Al reproducir cualquier canción en la sección <em>Inicio</em>, se despliega a la derecha del reproductor un chat en vivo exclusivo para esa pista.</p>
+                        <h2>7. Chat en vivo por canción</h2>
+                        <p>Al reproducir cualquier canción en la sección <em>Música</em>, se despliega a la derecha del reproductor un chat en vivo exclusivo para esa pista.</p>
                         <p class="small mb-0">Cualquiera que esté escuchando la misma canción al mismo tiempo puede chatear en tiempo real sin necesidad de haber hecho match previo.</p>
                     </div>
 
                     <div class="ayuda-tarjeta" style="margin-bottom: 2rem;">
-                        <h2>10. Club de Fotografía y Retos</h2>
+                        <h2>8. Club de Fotografía y Retos</h2>
                         <p>En la sección <em>Fotografía</em> puedes proponer y participar en retos temáticos subiendo tus fotos favoritas desde tu dispositivo y votando con una escala de 1 a 5 estrellas por las imágenes de la comunidad.</p>
                         <p class="small mb-0">Las fotografías pasan por análisis de moderación y un estudio estructural que define tu perfil artístico. Al aperturarse un reto, se invita automáticamente a usuarios con intereses afines.</p>
                     </div>

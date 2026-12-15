@@ -10,7 +10,6 @@ $enlacesCliente = [
     'chat' => 'Chat',
     'descubrircomida' => 'Comida',
     'descubrirdeporte' => 'Deporte',
-    'comunidades' => 'Comunidades',
     'grupos' => 'Grupos',
     'fotografia' => 'Retos de foto',
 ];

@@ -982,84 +982,7 @@ CREATE TABLE IF NOT EXISTS `tbperfilregistrossemanal` (
 );
 
 
--- semana 7
--- Módulo Eventos
-
 USE `dbrrsscita`;
-
-CREATE TABLE IF NOT EXISTS `tbevento` (
-  `tbeventoid` int NOT NULL AUTO_INCREMENT,
-  `tbgeneroid` int NOT NULL,
-  `tbeventonombre` varchar(150) NOT NULL,
-  `tbeventoartista` varchar(150) NOT NULL,
-  `tbeventoubicaciongeneral` varchar(200) NOT NULL,
-  `tbeventolatitud` decimal(10,8) NOT NULL,
-  `tbeventolongitud` decimal(10,8) NOT NULL,
-  `tbeventofecha` date NOT NULL,
-  `tbeventohora` time NOT NULL,
-  `tbeventoestado` boolean NOT NULL DEFAULT TRUE,
-  PRIMARY KEY (`tbeventoid`)
-);
-
-INSERT INTO tbevento
-(tbgeneroid, tbeventonombre, tbeventoartista, tbeventoubicaciongeneral,
-tbeventolatitud, tbeventolongitud, tbeventofecha, tbeventohora)
-VALUES
-(3, 'Wisin en Costa Rica', 'Wisin', 'Estadio Nacional, San José',
-9.93500000, -84.10670000, '2026-09-12', '19:00:00'),
-
-(3, 'Arcángel - La 8va Maravilla', 'Arcángel', 'Parque Viva, Alajuela',
-10.00040000, -84.25800000, '2026-09-26', '19:00:00'),
-
-(2, 'Noche de Rock', 'Rock Fest CR', 'Estadio Nacional, San José',
-9.93500000, -84.10670000, '2026-10-03', '18:00:00'),
-
-(4, 'Festival de Salsa', 'Salsa Costa Rica', 'Centro de Eventos Pedregal, Heredia',
-9.99810000, -84.16150000, '2026-10-10', '19:00:00'),
-
-(5, 'Electronic Night', 'DJ Martin Garrix', 'Parque Viva, Alajuela',
-10.00040000, -84.25800000, '2026-10-17', '20:00:00'),
-
-(14, 'Noche de Bachata', 'Romeo Santos', 'Estadio Nacional, San José',
-9.93500000, -84.10670000, '2026-10-24', '20:00:00'),
-
-(1, 'Pop Night Costa Rica', 'Greeicy', 'Estadio Nacional, San José',
-9.93500000, -84.10670000, '2026-10-31', '20:00:00'),
-
-(7, 'Hip Hop Fest', 'Trueno', 'Centro de Eventos Pedregal, Heredia',
-9.99810000, -84.16150000, '2026-11-07', '19:00:00');
-
-CREATE TABLE IF NOT EXISTS `tbeventoasistencia` (
-  `tbeventoasistenciaid` int NOT NULL AUTO_INCREMENT,
-  `tbperfilid` int NOT NULL,
-  `tbeventoid` int NOT NULL,
-  `tbeventoasistenciafechahora` datetime NOT NULL,
-  `tbeventoasistencialatitud` decimal(10,8) NOT NULL,
-  `tbeventoasistencialongitud` decimal(10,8) NOT NULL,
-  `tbeventoasistenciacoincide` boolean NOT NULL DEFAULT FALSE,
-  PRIMARY KEY (`tbeventoasistenciaid`)
-);
-
-CREATE TABLE IF NOT EXISTS `tbeventoubicacion` (
-  `tbeventoubicacionid` int NOT NULL AUTO_INCREMENT,
-  `tbeventoid` int NOT NULL,
-  `tbeventoubicacioncategoria` varchar(50) NOT NULL,
-  `tbeventoubicacionreferenciaid` int NULL,
-  `tbeventoubicacionnombre` varchar(200) NOT NULL,
-  `tbeventoubicacionlatitud` decimal(10,8) NULL,
-  `tbeventoubicacionlongitud` decimal(10,8) NULL,
-  `tbeventoubicacionestado` boolean NOT NULL DEFAULT TRUE,
-  PRIMARY KEY (`tbeventoubicacionid`)
-);
-
-INSERT INTO tbeventoubicacion
-(tbeventoid, tbeventoubicacioncategoria, tbeventoubicacionreferenciaid, tbeventoubicacionnombre, tbeventoubicacionlatitud, tbeventoubicacionlongitud)
-VALUES
-(1, 'comida', 16, 'Soda Doña Rosa', 9.93510000, -84.10680000),
-(1, 'comida', 10, 'Puesto de hamburguesas', 9.93520000, -84.10650000),
-(2, 'comida', 1, 'Food truck de tacos', 10.00050000, -84.25790000),
-(4, 'comida', 14, 'Café Pedregal', 9.99800000, -84.16140000),
-(6, 'comida', 16, 'Casados El Estadio', 9.93490000, -84.10660000);
 
 --FRANJAS HORARIAS PERSONALIZADAS
 
@@ -1406,28 +1329,6 @@ CREATE TABLE IF NOT EXISTS `tbmensaje` (
 );
 
 
-CREATE TABLE IF NOT EXISTS `tbcomunidad` (
-  `tbcomunidadid` int NOT NULL AUTO_INCREMENT,
-  `tbcomunidadcategoria` varchar(20) NOT NULL,
-  `tbcomunidadreferenciaid` int NOT NULL,
-  `tbcomunidadnombre` varchar(150) NOT NULL,
-  `tbcomunidadestado` boolean NOT NULL DEFAULT TRUE,
-  PRIMARY KEY (`tbcomunidadid`),
-  UNIQUE KEY `uq_comunidad_categoria_ref` (`tbcomunidadcategoria`, `tbcomunidadreferenciaid`)
-);
-
-CREATE TABLE IF NOT EXISTS `tbcomunidadmensaje` (
-  `tbcomunidadmensajeid` int NOT NULL AUTO_INCREMENT,
-  `tbcomunidadid` int NOT NULL,
-  `tbperfilidemisor` int NOT NULL,
-  `tbcomunidadmensajetexto` text NOT NULL,
-  `tbcomunidadmensajefechahora` datetime NOT NULL,
-  `tbcomunidadmensajebloqueado` boolean NOT NULL DEFAULT FALSE,
-  `tbcomunidadmensajecategoria` varchar(20) DEFAULT NULL,
-  `tbcomunidadmensajescore` decimal(6,4) DEFAULT NULL,
-  PRIMARY KEY (`tbcomunidadmensajeid`)
-);
-
 
 SET @col := (
   SELECT COUNT(*) FROM information_schema.COLUMNS
@@ -1453,97 +1354,15 @@ PREPARE stmt FROM @sql;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
 
-SET @col := (
-  SELECT COUNT(*) FROM information_schema.COLUMNS
-  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tbcomunidadmensaje'
-    AND COLUMN_NAME = 'tbcomunidadmensajecategoria'
-);
-SET @sql := IF(@col = 0,
-  'ALTER TABLE `tbcomunidadmensaje` ADD COLUMN `tbcomunidadmensajecategoria` varchar(20) DEFAULT NULL AFTER `tbcomunidadmensajebloqueado`',
-  'DO 0');
-PREPARE stmt FROM @sql;
-EXECUTE stmt;
-DEALLOCATE PREPARE stmt;
-
-SET @col := (
-  SELECT COUNT(*) FROM information_schema.COLUMNS
-  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tbcomunidadmensaje'
-    AND COLUMN_NAME = 'tbcomunidadmensajescore'
-);
-SET @sql := IF(@col = 0,
-  'ALTER TABLE `tbcomunidadmensaje` ADD COLUMN `tbcomunidadmensajescore` decimal(6,4) DEFAULT NULL AFTER `tbcomunidadmensajecategoria`',
-  'DO 0');
-PREPARE stmt FROM @sql;
-EXECUTE stmt;
-DEALLOCATE PREPARE stmt;
-
--- Verificacion: lista las 4 columnas de moderacion (2 por tabla).
+-- Verificacion: lista las columnas de moderacion.
 SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE
 FROM information_schema.COLUMNS
 WHERE TABLE_SCHEMA = DATABASE()
-  AND TABLE_NAME IN ('tbmensaje', 'tbcomunidadmensaje')
+  AND TABLE_NAME IN ('tbmensaje')
   AND COLUMN_NAME IN (
-    'tbmensajecategoria', 'tbmensajescore',
-    'tbcomunidadmensajecategoria', 'tbcomunidadmensajescore'
+    'tbmensajecategoria', 'tbmensajescore'
   )
 ORDER BY TABLE_NAME, COLUMN_NAME;
-
--- Una comunidad por cada genero, tipo de comida y tipo de deporte activo.
--- INSERT IGNORE para que esta seccion sea re-ejecutable sin duplicar.
-INSERT IGNORE INTO `tbcomunidad` (`tbcomunidadcategoria`, `tbcomunidadreferenciaid`, `tbcomunidadnombre`) VALUES
--- SEED GENERADO: 52 comunidades
-('genero', 1, 'Comunidad de Pop'),
-('genero', 2, 'Comunidad de Rock'),
-('genero', 3, 'Comunidad de Reggaetón'),
-('genero', 4, 'Comunidad de Salsa'),
-('genero', 5, 'Comunidad de Electrónica'),
-('genero', 6, 'Comunidad de Jazz'),
-('genero', 7, 'Comunidad de Hip Hop'),
-('genero', 8, 'Comunidad de Rap'),
-('genero', 9, 'Comunidad de Trap'),
-('genero', 10, 'Comunidad de R&B'),
-('genero', 11, 'Comunidad de Reggae'),
-('genero', 12, 'Comunidad de Country'),
-('genero', 13, 'Comunidad de Metal'),
-('genero', 14, 'Comunidad de Bachata'),
-('genero', 15, 'Comunidad de Merengue'),
-('genero', 16, 'Comunidad de Cumbia'),
-('genero', 17, 'Comunidad de Clásica'),
-('genero', 18, 'Comunidad de Funk'),
-('genero', 19, 'Comunidad de Punk'),
-('genero', 20, 'Comunidad de Indie'),
-('comida', 1, 'Comunidad de Mexicana'),
-('comida', 2, 'Comunidad de Italiana'),
-('comida', 3, 'Comunidad de Japonesa'),
-('comida', 4, 'Comunidad de China'),
-('comida', 5, 'Comunidad de Tailandesa'),
-('comida', 6, 'Comunidad de India'),
-('comida', 7, 'Comunidad de Mediterránea'),
-('comida', 8, 'Comunidad de Vegana'),
-('comida', 9, 'Comunidad de Postres'),
-('comida', 10, 'Comunidad de Comida rápida'),
-('comida', 11, 'Comunidad de Mariscos'),
-('comida', 12, 'Comunidad de Parrilla'),
-('comida', 13, 'Comunidad de Pizza'),
-('comida', 14, 'Comunidad de Café y brunch'),
-('comida', 15, 'Comunidad de Saludable'),
-('comida', 16, 'Comunidad de Costarricense'),
-('deporte', 1, 'Comunidad de Fútbol'),
-('deporte', 2, 'Comunidad de Baloncesto'),
-('deporte', 3, 'Comunidad de Yoga'),
-('deporte', 4, 'Comunidad de Ciclismo'),
-('deporte', 5, 'Comunidad de Running'),
-('deporte', 6, 'Comunidad de Artes marciales'),
-('deporte', 7, 'Comunidad de Natación'),
-('deporte', 8, 'Comunidad de Crossfit'),
-('deporte', 9, 'Comunidad de Senderismo'),
-('deporte', 10, 'Comunidad de Tenis'),
-('deporte', 11, 'Comunidad de Voleibol'),
-('deporte', 12, 'Comunidad de Entrenamiento de fuerza'),
-('deporte', 13, 'Comunidad de Baile'),
-('deporte', 14, 'Comunidad de Skateboarding'),
-('deporte', 15, 'Comunidad de Surf'),
-('deporte', 16, 'Comunidad de Escalada');
 
 
 CREATE TABLE IF NOT EXISTS `tbperfiltema` (
@@ -1657,10 +1476,6 @@ CREATE TABLE IF NOT EXISTS `tbmicrolinkcontrol` (
 
 SET @col := (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tbmensaje' AND COLUMN_NAME = 'tbcomidaid');
 SET @sql := IF(@col = 0, 'ALTER TABLE `tbmensaje` ADD COLUMN `tbcomidaid` int DEFAULT NULL AFTER `tbmensajescore`', 'DO 0');
-PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
-
-SET @col := (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tbcomunidadmensaje' AND COLUMN_NAME = 'tbcomidaid');
-SET @sql := IF(@col = 0, 'ALTER TABLE `tbcomunidadmensaje` ADD COLUMN `tbcomidaid` int DEFAULT NULL AFTER `tbcomunidadmensajescore`', 'DO 0');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
 SET @col := (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'tbgrupomensaje' AND COLUMN_NAME = 'tbcomidaid');

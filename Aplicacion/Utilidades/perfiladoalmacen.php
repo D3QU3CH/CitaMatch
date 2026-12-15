@@ -95,6 +95,26 @@ class PerfiladoAlmacen
         ]);
     }
 
+    // Afinidad entre dos perfiles en este tipo (misma fórmula que buscarSimilares) y las etiquetas que comparten,
+    // de la más fuerte a la más débil. null si alguno aún no tiene gustos calculados.
+    public function comparar($perfilId, $otroId)
+    {
+        $propio = $this->obtener($perfilId);
+        $otro = $this->obtener($otroId);
+        if (empty($propio['preferencias']) || empty($otro['preferencias'])) {
+            return null;
+        }
+
+        $comunes = [];
+        foreach ($propio['preferencias'] as $etiqueta => $peso) {
+            if (isset($otro['preferencias'][$etiqueta])) {
+                $comunes[$etiqueta] = min($peso, $otro['preferencias'][$etiqueta]);
+            }
+        }
+        arsort($comunes);
+        return ['score' => round(array_sum($comunes), 4), 'comunes' => array_map('strval', array_keys($comunes))];
+    }
+
     // Perfiles con gustos más parecidos: score = porcentaje de preferencias en común (0 a 1).
     // shortcut: compara contra todos los perfilados en PHP; con miles de usuarios conviene precalcularlo en una tabla.
     public function buscarSimilares($perfilId, $limite = 5)
